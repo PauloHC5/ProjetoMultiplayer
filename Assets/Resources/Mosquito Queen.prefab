@@ -118,6 +118,8 @@ MonoBehaviour:
   points: 300
   type: 2
   positionInterpolationDuration: 2
+  positionFromDengueSourceInterpolationDuration: 2
+  defaultCollider2D: {fileID: 3497139317639815403}
   zigZagMovement:
     zigZagMovementSettings: {fileID: 11400000, guid: 801680464c590ac4e84747340bb595bf, type: 2}
     bInterpolateMovement: 1

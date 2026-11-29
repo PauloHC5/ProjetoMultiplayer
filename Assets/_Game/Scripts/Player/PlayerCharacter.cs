@@ -669,6 +669,12 @@ public class PlayerCharacter : MonoBehaviourPun
         
         for(int i = 0; i < playerSprites.Length; i++)
         {
+            if(i == 3 && !photonView.IsMine) 
+            {
+                playerSprites[i].enabled = false;
+                continue;
+            }
+            
             playerSprites[i].enabled = true;
         }
 

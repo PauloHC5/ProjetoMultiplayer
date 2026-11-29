@@ -108,6 +108,10 @@ namespace _Game.Scripts.Enemies
                 defaultCollider2D.enabled = false;
                 MoveArrivedCallback += EnableColliderOnArrive;
             }
+            else
+            {
+                defaultCollider2D.enabled = true;
+            }
         }
 
         private void EnableColliderOnArrive()
