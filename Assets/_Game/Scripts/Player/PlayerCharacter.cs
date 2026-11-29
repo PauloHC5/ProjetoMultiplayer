@@ -150,6 +150,8 @@ public class PlayerCharacter : MonoBehaviourPun
         }
         
         InitializePlusScoreTextPool();
+        
+        playerSprites[3].enabled = photonView.IsMine;
     }
     
     private void InitializePlusScoreTextPool()
@@ -569,6 +571,12 @@ public class PlayerCharacter : MonoBehaviourPun
     {   
         for(int i = 0; i < playerSprites.Length; i++)
         {
+            if(i == 3) 
+            {
+                playerSprites[i].enabled = false;
+                continue;
+            }
+            
             playerSprites[i].enabled = true;
         }
 
@@ -590,6 +598,12 @@ public class PlayerCharacter : MonoBehaviourPun
 
         for(int i = 0; i < playerSprites.Length; i++)
         {
+            if(i == 3 && !photonView.IsMine) 
+            {
+                playerSprites[i].enabled = false;
+                continue;
+            }
+            
             playerSprites[i].enabled = true;
         }
 
@@ -605,6 +619,11 @@ public class PlayerCharacter : MonoBehaviourPun
         {
             for(int i = 0; i < playerSprites.Length; i++)
             {
+                if(i == 3) 
+                {
+                    continue;
+                }
+
                 playerSprites[i].enabled = !playerSprites[i].enabled;
             }
             yield return new WaitForSeconds(interval);
@@ -634,6 +653,12 @@ public class PlayerCharacter : MonoBehaviourPun
         
         for(int i = 0; i < playerSprites.Length; i++)
         {
+            if(i == 3 && !photonView.IsMine) 
+            {
+                playerSprites[i].enabled = false;
+                continue;
+            }
+            
             playerSprites[i].enabled = true;
         }
     }
@@ -655,6 +680,12 @@ public class PlayerCharacter : MonoBehaviourPun
                 
                 for(int i = 0; i < playerSprites.Length; i++)
                 {
+                    if(i == 3 && !photonView.IsMine) 
+                    {
+                        playerSprites[i].enabled = false;
+                        continue;
+                    }
+                    
                     playerSprites[i].enabled = !playerSprites[i].enabled;
                 }
 
@@ -670,6 +701,12 @@ public class PlayerCharacter : MonoBehaviourPun
 
         for(int i = 0; i < playerSprites.Length; i++)
         {
+            if(i == 3 && !photonView.IsMine) 
+            {
+                playerSprites[i].enabled = false;
+                continue;
+            }
+            
             playerSprites[i].enabled = true;
         }
         
