@@ -145,6 +145,11 @@ public class AudioManager
 
         _musicSource.volume = targetVolume;
     }
+    
+    public void MuteMusicMixer()
+    {
+        _audioMixer.SetFloat("MusicVolume", -80f);
+    }
 
     public void PlaySfx(AudioClip clip, float pitch, float volume)
     {

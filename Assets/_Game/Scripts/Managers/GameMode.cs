@@ -8,6 +8,7 @@ using AYellowpaper.SerializedCollections;
 using Photon.Pun;
 using Photon.Realtime;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
 
 public enum PlayerTypes
@@ -185,6 +186,12 @@ namespace _Game.Scripts
             MosquitosLimit.OnMosquitosReachedLimit += OnMosquitosReachedLimit;
 
             StartCoroutine(WaitForRoomBeReady());
+        }
+
+        private void Update()
+        {
+            if (Keyboard.current.leftShiftKey.isPressed && Keyboard.current.mKey.wasPressedThisFrame)
+                GameManager.Instance.AudioManager.MuteMusicMixer();
         }
 
         private IEnumerator WaitForRoomBeReady()
