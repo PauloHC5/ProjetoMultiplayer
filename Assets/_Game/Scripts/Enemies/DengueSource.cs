@@ -12,6 +12,9 @@ public class DengueSource : MonoBehaviour
     [SerializeField] private int chanceToSoawnMosquitoOnSpawn = 50; // Percentage chance to spawn a mosquito when the DengueSource spawns
     [SerializeField] private float minSpawnInterval = 3f;
     [SerializeField] private float maxSpawnInterval = 6f;
+    public float scaleUpDuration = 0.5f;
+    public SpriteRenderer alerIconSpriteRenderer;
+    public float alertBlinkingInterval = 0.5f;
     
     [Header("SFX")]
     public AudioCue dengueSourceDestroyedSfx;
@@ -21,12 +24,14 @@ public class DengueSource : MonoBehaviour
     
     private MosquitosHorde _mosquitosHorde;
     private PhotonView _photonView;
+    private Vector3 _originalScale;
 
     public Action<DengueSource, int, int> OnDengueSourceDestroyed;
 
     private void Awake()
     {
         _photonView = GetComponent<PhotonView>();
+        _originalScale = transform.localScale;
     }
 
     private void Start()
@@ -55,6 +60,9 @@ public class DengueSource : MonoBehaviour
         }
 
         Invoke(nameof(RequestSpawnMosquito), UnityEngine.Random.Range(minSpawnInterval, maxSpawnInterval));
+        
+        StartCoroutine(ScaleFrom0T1Interpolation());
+        StartCoroutine(AlertBlinkingCoroutine());
     }
 
     private void RequestSpawnMosquito()
@@ -99,5 +107,32 @@ public class DengueSource : MonoBehaviour
     {
         if(_mosquitosHorde != null)
             _mosquitosHorde.AllMosquitosDestroyedEvent -= DestroyWhenAllMosquitosDestroyed;
+    }
+
+    private IEnumerator ScaleFrom0T1Interpolation()
+    {
+        
+        float elapsedTime = 0f;
+
+        transform.localScale = Vector3.zero;
+
+        while (elapsedTime < scaleUpDuration)
+        {
+            float t = elapsedTime / scaleUpDuration;
+            transform.localScale = Vector3.LerpUnclamped(Vector3.zero, _originalScale, EasyCurves.OutElastic(t));
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        transform.localScale = _originalScale;
+    }
+    
+    private IEnumerator AlertBlinkingCoroutine()
+    {
+        while (true)
+        {
+            alerIconSpriteRenderer.enabled = !alerIconSpriteRenderer.enabled;
+            yield return new WaitForSeconds(alertBlinkingInterval);
+        }
     }
 }

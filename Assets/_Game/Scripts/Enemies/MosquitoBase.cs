@@ -12,6 +12,7 @@ namespace _Game.Scripts.Enemies
         [SerializeField] protected MosquitoType type;
         public float positionInterpolationDuration = 0.5f;
         public float positionFromDengueSourceInterpolationDuration = 2f;
+        [SerializeField] protected Collider2D defaultCollider2D;
         
         [Header("Zig Zag Movement Settings")]
         [SerializeField] protected MosquitoZigZagMovement zigZagMovement;
@@ -30,7 +31,6 @@ namespace _Game.Scripts.Enemies
         protected double MoveStartTime;
         protected bool IsMoving;
         protected Action MoveArrivedCallback;
-        protected Collider2D Collider2D;
         protected int ProjectilesLayer;
         protected int BarrierLayer;
         protected Rigidbody2D Rigidbody2D;
@@ -45,7 +45,6 @@ namespace _Game.Scripts.Enemies
 
         protected virtual void Awake()
         {
-            Collider2D = GetComponent<Collider2D>();
             BarrierLayer = LayerMask.NameToLayer("Barrier");
             ProjectilesLayer = LayerMask.NameToLayer("Projectiles");
             Rigidbody2D = GetComponent<Rigidbody2D>();
@@ -103,18 +102,18 @@ namespace _Game.Scripts.Enemies
             
             _positionInterpolationDurationCached = bFromDengueSource ? positionFromDengueSourceInterpolationDuration : positionInterpolationDuration;
 
-            /*if (bFromDengueSource)
+            if (bFromDengueSource)
             {
                 _movingFromDengueSource = true;
-                Collider2D.enabled = false;
+                defaultCollider2D.enabled = false;
                 MoveArrivedCallback += EnableColliderOnArrive;
-            }*/
+            }
         }
 
         private void EnableColliderOnArrive()
         {
             MoveArrivedCallback -= EnableColliderOnArrive;
-            Collider2D.enabled = true;
+            defaultCollider2D.enabled = true;
             _movingFromDengueSource = false;
         }
         
@@ -123,10 +122,6 @@ namespace _Game.Scripts.Enemies
         {
             zigZagMovement.OnValidate();
             lissajousCurve.SwitchCurveSettings(lissajousCurve.Settings);
-        
-            //double now = PhotonNetwork.IsConnected || PhotonNetwork.OfflineMode ? PhotonNetwork.Time : Time.timeAsDouble;
-        
-            //GoToNewPosition(debugGoToPosition, now);
         }
 #endif
     }

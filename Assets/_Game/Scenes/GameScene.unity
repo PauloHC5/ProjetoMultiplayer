@@ -2578,7 +2578,7 @@ GameObject:
   - component: {fileID: 380685518}
   - component: {fileID: 380685519}
   - component: {fileID: 380685520}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Boundaries
   m_TagString: Untagged
   m_Icon: {fileID: 0}

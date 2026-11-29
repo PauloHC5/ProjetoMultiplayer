@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: 2f77bd7f16fefa9409a750fe3fcc9637
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8433408337905098049
+    second: Dengue Source Circle_0
+  - first:
+      213: 5541262193262429378
+    second: Dengue Source Circle_1
+  - first:
+      213: 2448663694623076343
+    second: Dengue Source Circle_2
+  - first:
+      213: -2888040411787005360
+    second: Dengue Source Circle_3
+  - first:
+      213: 5025042226601483053
+    second: Dengue Source Circle_4
+  - first:
+      213: -5946623860623035839
+    second: Dengue Source Circle_5
+  - first:
+      213: -6369286387125770291
+    second: Dengue Source Circle_6
+  - first:
+      213: 4015484368040297194
+    second: Dengue Source Circle_7
+  - first:
+      213: -7986330254770716079
+    second: Dengue Source Circle_8
+  - first:
+      213: 1135323693040806791
+    second: Dengue Source Circle_9
+  - first:
+      213: 6244043635062651912
+    second: Dengue Source Circle_10
+  - first:
+      213: 2988185918379998147
+    second: Dengue Source Circle_11
+  - first:
+      213: -107556476324051833
+    second: Dengue Source Circle_12
+  - first:
+      213: -7745380256518340677
+    second: Dengue Source Circle_13
+  - first:
+      213: -6466519016107728477
+    second: Dengue Source Circle_14
+  - first:
+      213: 7289510059284855702
+    second: Dengue Source Circle_15
+  - first:
+      213: 731014880600075291
+    second: Dengue Source Circle_16
+  - first:
+      213: -6931839960486537467
+    second: Dengue Source Circle_17
+  - first:
+      213: -3108811983317799465
+    second: Dengue Source Circle_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 1
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dengue Source Circle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 807
+        width: 130
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb2695d7cc386fa80800000000000000
+      internalID: -8433408337905098049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 27
+        width: 1751
+        height: 832
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c485bc1b9486ec40800000000000000
+      internalID: 5541262193262429378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_2
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 773
+        width: 74
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ff676c18a66bf120800000000000000
+      internalID: 2448663694623076343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_3
+      rect:
+        serializedVersion: 2
+        x: 1588
+        y: 702
+        width: 120
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05276760c8e9be7d0800000000000000
+      internalID: -2888040411787005360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_4
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 737
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2b5be108498cb540800000000000000
+      internalID: 5025042226601483053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_5
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 764
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 142b3b6fa19597da0800000000000000
+      internalID: -5946623860623035839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_6
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 749
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc723aed6cfbb97a0800000000000000
+      internalID: -6369286387125770291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_7
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 741
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae20d2ef1cdd9b730800000000000000
+      internalID: 4015484368040297194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_8
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 743
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 152cf6952fada2190800000000000000
+      internalID: -7986330254770716079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_9
+      rect:
+        serializedVersion: 2
+        x: 1399
+        y: 680
+        width: 23
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78b28c432ea71cf00800000000000000
+      internalID: 1135323693040806791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_10
+      rect:
+        serializedVersion: 2
+        x: 1588
+        y: 604
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80cb2fd8a9c47a650800000000000000
+      internalID: 6244043635062651912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_11
+      rect:
+        serializedVersion: 2
+        x: 1570
+        y: 579
+        width: 42
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cb3ddbb24b287920800000000000000
+      internalID: 2988185918379998147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_12
+      rect:
+        serializedVersion: 2
+        x: 1613
+        y: 427
+        width: 148
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 784896364f1e18ef0800000000000000
+      internalID: -107556476324051833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_13
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 553
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbf76e781b1e28490800000000000000
+      internalID: -7745380256518340677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_14
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 535
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a12797473f4246a0800000000000000
+      internalID: -6466519016107728477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_15
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 489
+        width: 31
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69b7f4607ca892560800000000000000
+      internalID: 7289510059284855702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_16
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 505
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1c21bb2926152a00800000000000000
+      internalID: 731014880600075291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_17
+      rect:
+        serializedVersion: 2
+        x: 1588
+        y: 285
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 507975b48482dcf90800000000000000
+      internalID: -6931839960486537467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dengue Source Circle_18
+      rect:
+        serializedVersion: 2
+        x: 1433
+        y: 119
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dd6ddce8f74bd4d0800000000000000
+      internalID: -3108811983317799465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Dengue Source Circle_0: -8433408337905098049
+      Dengue Source Circle_1: 5541262193262429378
+      Dengue Source Circle_10: 6244043635062651912
+      Dengue Source Circle_11: 2988185918379998147
+      Dengue Source Circle_12: -107556476324051833
+      Dengue Source Circle_13: -7745380256518340677
+      Dengue Source Circle_14: -6466519016107728477
+      Dengue Source Circle_15: 7289510059284855702
+      Dengue Source Circle_16: 731014880600075291
+      Dengue Source Circle_17: -6931839960486537467
+      Dengue Source Circle_18: -3108811983317799465
+      Dengue Source Circle_2: 2448663694623076343
+      Dengue Source Circle_3: -2888040411787005360
+      Dengue Source Circle_4: 5025042226601483053
+      Dengue Source Circle_5: -5946623860623035839
+      Dengue Source Circle_6: -6369286387125770291
+      Dengue Source Circle_7: 4015484368040297194
+      Dengue Source Circle_8: -7986330254770716079
+      Dengue Source Circle_9: 1135323693040806791
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

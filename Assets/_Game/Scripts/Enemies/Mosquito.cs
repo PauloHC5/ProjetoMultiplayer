@@ -15,7 +15,7 @@ public class Mosquito : MosquitoBase
     public float scaleUpDuration = 0.5f;
     
     private Vector3 _originalScale;
-    private int _defaultLayer;
+    private int _boundariesLayer;
     
     [HideInInspector]
     public MosquitosHorde.HordePositionKey hordePositionKey;
@@ -27,7 +27,7 @@ public class Mosquito : MosquitoBase
     {
         base.Awake();
         
-        _defaultLayer = LayerMask.NameToLayer("Default");
+        _boundariesLayer = LayerMask.NameToLayer("Boundaries");
         _originalScale = transform.localScale;
     }
 
@@ -40,7 +40,7 @@ public class Mosquito : MosquitoBase
             OnMosquitoKilled?.Invoke(this, laser.InstigatorId);
         }
         
-        if(other.gameObject.layer == _defaultLayer)
+        if(other.gameObject.layer == _boundariesLayer)
         {
             OnMosquitoHitBoundaries?.Invoke();
         }
@@ -54,7 +54,7 @@ public class Mosquito : MosquitoBase
 
     private IEnumerator ScaleFrom0T1Interpolation()
     {
-        Collider2D.enabled = false;
+        defaultCollider2D.enabled = false;
         
         float elapsedTime = 0f;
 
@@ -70,8 +70,8 @@ public class Mosquito : MosquitoBase
 
         transform.localScale = _originalScale;
 
-        //if(!_movingFromDengueSource)
-            Collider2D.enabled = true;
+        if(!_movingFromDengueSource)
+            defaultCollider2D.enabled = true;
     }
 
     private void OnEnable()
