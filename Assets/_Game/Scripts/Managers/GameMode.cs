@@ -188,11 +188,13 @@ namespace _Game.Scripts
             StartCoroutine(WaitForRoomBeReady());
         }
 
+#if UNITY_EDITOR
         private void Update()
         {
             if (Keyboard.current.leftShiftKey.isPressed && Keyboard.current.mKey.wasPressedThisFrame)
                 GameManager.Instance.AudioManager.MuteMusicMixer();
         }
+#endif
 
         private IEnumerator WaitForRoomBeReady()
         {
