@@ -105,10 +105,17 @@ public class GameManager : IPersistentSinglenton<GameManager>
     {
         if (PhotonNetwork.InRoom)
         {
-            // Sai da sala primeiro; o load do menu acontece em OnLeftRoom
-            PhotonNetwork.LeaveRoom();
+            // Sai da sala primeiro; o load do menu acontece em OnLeftRoom.
+            // No offline, desligar o Offline Mode sai da sala local já com o cleanup
+            // dos objetos de rede (o LeaveRoom offline não faz esse cleanup).
+            if (PhotonHandlers.IsOffline)
+                PhotonHandlers.EndOfflineSession();
+            else
+                PhotonNetwork.LeaveRoom();
             return;
         }
+
+        PhotonHandlers.EndOfflineSession();
 
         Instance.LoadScene(Instance.mainMenuSceneName);
     }

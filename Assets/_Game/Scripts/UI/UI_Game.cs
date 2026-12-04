@@ -349,7 +349,8 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     
     public void ReturnToMainMenu()
     {
-        PhotonNetwork.LeaveRoom();                
+        // Trata online (LeaveRoom) e offline (encerra o Offline Mode) no mesmo lugar.
+        GameManager.LoadMainMenu();
     }
     
     private void OnWaveStarted(int waveNumber)

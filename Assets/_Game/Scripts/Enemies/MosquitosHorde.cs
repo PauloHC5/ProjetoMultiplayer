@@ -844,7 +844,7 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
     {
         if(GameManager.Instance == null) return;
 
-        _stopHordeBuzzAudio.Invoke();
+        _stopHordeBuzzAudio?.Invoke();
         GameManager.Instance.AudioManager.PlaySfx(hordeKilledSfx);
     }
 

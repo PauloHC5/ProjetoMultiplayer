@@ -15,13 +15,15 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
     private enum MenuState
     {
         PressAnyKey,
+        ModeSelect, // Escolha entre jogar Online ou Offline
         Login,
         Lobby,
         JoiningRoom
     }
 
-    [Header("Menu States Events")] 
+    [Header("Menu States Events")]
     public UnityEvent onPressAnyKeyState;
+    public UnityEvent onModeSelectState;
     public UnityEvent onLoginState;
     public UnityEvent onLobbyState;
     public UnityEvent onJoiningRoomState;
@@ -43,6 +45,10 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
 
     private void Start()
     {
+        // Garante que uma sessão offline anterior não "vaze" para o menu
+        // (no Offline Mode o PUN reporta IsConnected = true).
+        PhotonHandlers.EndOfflineSession();
+
         if(PhotonNetwork.IsConnected && PhotonNetwork.NickName != null)
         {
             if(PhotonNetwork.InRoom)
@@ -60,7 +66,7 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
     {
         if(_currentMenuState == MenuState.PressAnyKey && (Keyboard.current.anyKey.wasPressedThisFrame || IsMouseButtonPressed()))
         {
-            ChangeMenuState(MenuState.Login);
+            ChangeMenuState(MenuState.ModeSelect);
         }
     }
 
@@ -77,6 +83,9 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
         {
             case MenuState.PressAnyKey:
                 onPressAnyKeyState?.Invoke();
+                break;
+            case MenuState.ModeSelect:
+                onModeSelectState?.Invoke();
                 break;
             case MenuState.Login:
                 onLoginState?.Invoke();
@@ -123,8 +132,45 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
         SceneTransitioner.Instance.PlayTransition(() => PhotonNetwork.JoinRoom(roomName));
     }
 
+    /// <summary>Segue para o fluxo online que já existia (Login -> Lobby -> Sala).</summary>
+    public static void PlayOnline()
+    {
+        if (Instance._currentMenuState != MenuState.ModeSelect) return;
+
+        Instance.ChangeMenuState(MenuState.Login);
+    }
+
+    /// <summary>Wrapper não-estático para ligar no OnClick de um Button pelo Inspector.</summary>
+    public void PlayOnlineButton() => PlayOnline();
+
+    /// <summary>
+    /// Entra no modo offline (sem login, sem lobby e sem internet). Cria uma sala local e,
+    /// via OnJoinedRoom, carrega a cena do jogo como no fluxo online.
+    /// </summary>
+    public static void PlayOffline()
+    {
+        if (Instance._currentMenuState != MenuState.ModeSelect) return;
+
+        if (PhotonHandlers.IsStartingOfflineSession || PhotonNetwork.InRoom)
+        {
+            Debug.LogWarning("MainMenuManager.PlayOffline: already starting or inside a room.");
+            return;
+        }
+
+        Instance.ChangeMenuState(MenuState.JoiningRoom);
+
+        PhotonHandlers.StartOfflineSession(GameManager.Instance.gameSceneName);
+    }
+
+    /// <summary>Wrapper não-estático para ligar no OnClick de um Button pelo Inspector.</summary>
+    public void PlayOfflineButton() => PlayOffline();
+
     public override void OnConnectedToMaster()
     {
+        // Ligar o Offline Mode (ou sair da sala offline) dispara OnConnectedToMaster,
+        // mas no offline não existe lobby.
+        if (PhotonHandlers.IsOffline) return;
+
         PhotonNetwork.JoinLobby();
     }
 
@@ -137,7 +183,7 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
     {
         Debug.Log("MainMenuManager: Joined room " + PhotonNetwork.CurrentRoom.Name);
         
-        string roomSceneName = PhotonNetwork.CurrentRoom.CustomProperties.TryGetValue("sceneName", out object value) ? value.ToString() : null;
+        string roomSceneName = PhotonNetwork.CurrentRoom.CustomProperties.TryGetValue(PhotonHandlers.RoomSceneNameKey, out object value) ? value.ToString() : null;
 
         LoadRoomScene(roomSceneName);
     }
@@ -198,7 +244,7 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
             IsOpen = true,
             CustomRoomProperties = new ExitGames.Client.Photon.Hashtable
             {
-                { "sceneName",  GameManager.Instance.gameSceneName }
+                { PhotonHandlers.RoomSceneNameKey,  GameManager.Instance.gameSceneName }
             }
         };
         

@@ -221,6 +221,10 @@ namespace _Game.Scripts
                 PhotonNetwork.LocalPlayer.CustomProperties.Remove(PlayerScoreKey);
             }
 
+            // Se alguém chamou PhotonNetwork.LeaveRoom() direto no offline, garante que o Offline Mode
+            // seja desligado antes de voltar ao menu (senão o menu acharia que ainda está "conectado").
+            PhotonHandlers.EndOfflineSession();
+
             GameManager.LoadMainMenu();
         }
 

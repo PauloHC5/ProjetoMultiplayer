@@ -1,0 +1,311 @@
+fileFormatVersion: 2
+guid: 023df50e4a677b348849218c911e122a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 530647588620743688
+    second: Chat Button Icons_0
+  - first:
+      213: -4508480230143132578
+    second: Chat Button Icons_1
+  - first:
+      213: -2166384909988793101
+    second: Chat Button Icons_2
+  - first:
+      213: -8485964920510314192
+    second: Chat Button Icons_3
+  - first:
+      213: 6287390261884717100
+    second: Chat Button Icons_4
+  - first:
+      213: -6506792976246787971
+    second: Chat Button Icons_5
+  - first:
+      213: 1029955124629499356
+    second: Chat Button Icons_6
+  - first:
+      213: -9002408750340132845
+    second: Chat Button Icons_7
+  - first:
+      213: 3302190631942757996
+    second: Chat Button Icons_8
+  - first:
+      213: -8399330404056391104
+    second: Chat Button Icons_9
+  - first:
+      213: 3964133563845678930
+    second: Chat Button Icons_10
+  - first:
+      213: 877259229307245343
+    second: Chat Button Icons_11
+  - first:
+      213: -4106647706701456835
+    second: Chat Button Icons_12
+  - first:
+      213: 5110592560997536691
+    second: Chat Button Icons_13
+  - first:
+      213: 5656363268633841665
+    second: Chat Button Icons_14
+  - first:
+      213: 3034002105203281159
+    second: Chat Button Icons_15
+  - first:
+      213: -7945639200389798691
+    second: Chat Button Icons_16
+  - first:
+      213: -4788113102788200909
+    second: Chat Button Icons_17
+  - first:
+      213: 1070543068792671948
+    second: Chat Button Icons_18
+  - first:
+      213: -6440766022028509496
+    second: Chat Button Icons_19
+  - first:
+      213: 4238067930088829420
+    second: Chat Button Icons_20
+  - first:
+      213: 1776207706970924448
+    second: Chat Button Icons_21
+  - first:
+      213: 5438107421241379965
+    second: Chat Button Icons_22
+  - first:
+      213: 1407771620261426069
+    second: Chat Button Icons_23
+  - first:
+      213: 5935416506880073498
+    second: Chat Button Icons_24
+  - first:
+      213: -5431249588310769418
+    second: Chat Button Icons_25
+  - first:
+      213: 7503224414471669418
+    second: Chat Button Icons_26
+  - first:
+      213: -2635254331362242335
+    second: Chat Button Icons_27
+  - first:
+      213: -920077474014593375
+    second: Chat Button Icons_28
+  - first:
+      213: -3771028571914159112
+    second: Chat Button Icons_29
+  - first:
+      213: 6120911029798245079
+    second: Chat Button Icons_30
+  - first:
+      213: -6391510570246319639
+    second: Chat Button Icons_31
+  - first:
+      213: 8442672005988216451
+    second: Chat Button Icons_32
+  - first:
+      213: 615315927904242021
+    second: Chat Button Icons_33
+  - first:
+      213: -6491016145987313165
+    second: Chat Button Icons_34
+  - first:
+      213: 5599340627234904610
+    second: Chat Button Icons_35
+  - first:
+      213: 2545635572875127926
+    second: Chat Button Icons_36
+  - first:
+      213: 7890374424806539097
+    second: Chat Button Icons_37
+  - first:
+      213: -5586201197399577431
+    second: Chat Button Icons_38
+  - first:
+      213: -6377909315540252376
+    second: Chat Button Icons_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 1
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Chat Button Icons_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 887
+        height: 887
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80438ac9b2d3d5700800000000000000
+      internalID: 530647588620743688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chat Button Icons_1
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 96
+        width: 505
+        height: 518
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5c727d1e19ae61c0800000000000000
+      internalID: -4508480230143132578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: aa73c753273affd458e92ffa202ca2d4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":1.0},"gridSpriteSize":{"x":887.0,"y":887.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Chat Button Icons_0: 530647588620743688
+      Chat Button Icons_1: -4508480230143132578
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
