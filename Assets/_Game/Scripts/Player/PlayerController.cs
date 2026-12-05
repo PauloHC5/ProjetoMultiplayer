@@ -1,11 +1,10 @@
 using System;
-using Photon.Pun;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Serialization;
 
 namespace _Game.Scripts.SpaceInvaders
 {
+    [RequireComponent(typeof(PlayerInput))]
     public class PlayerController : MonoBehaviour
     {
         // Every client finds its own controller this way - since this class
@@ -13,14 +12,28 @@ namespace _Game.Scripts.SpaceInvaders
         // someone else's controller.
         public static PlayerController Local { get; private set; }
 
+        /// <summary>
+        /// Disparado quando o jogador local aperta Pause (Esc / Start / botão na tela).
+        /// Ainda não há comportamento de pause ligado a ele.
+        /// </summary>
+        public static event Action OnPausePressed;
+
         [SerializeField]
         private PlayerCharacter possessedPlayerCharacter;
 
         public bool HasPossessedPlayer => possessedPlayerCharacter != null;
 
+        private PlayerInput _playerInput;
+        private InputAction _moveAction;
+        private InputAction _attackAction;
+
         private void Awake()
         {
             Local = this;
+
+            _playerInput = GetComponent<PlayerInput>();
+            _moveAction = _playerInput.actions["Move"];
+            _attackAction = _playerInput.actions["Attack"];
         }
 
         private void OnDestroy()
@@ -43,12 +56,11 @@ namespace _Game.Scripts.SpaceInvaders
 
         private void Update()
         {
-            if (possessedPlayerCharacter != null)
+            // Tiro contínuo: lido a cada frame enquanto o botão estiver pressionado
+            // (o cooldown fica a cargo do PlayerCharacter.TryShoot).
+            if (possessedPlayerCharacter != null && _attackAction.IsPressed())
             {
-                if (Keyboard.current.spaceKey.isPressed || Mouse.current.leftButton.isPressed)
-                {
-                    possessedPlayerCharacter.TryShoot();
-                }
+                possessedPlayerCharacter.TryShoot();
             }
         }
 
@@ -56,54 +68,37 @@ namespace _Game.Scripts.SpaceInvaders
         {
             if (possessedPlayerCharacter == null || possessedPlayerCharacter.bBotMode) return;
 
-            Vector2 direction = Vector2.zero;
-            
+            Vector2 direction = _moveAction.ReadValue<Vector2>();
+
             EightWayMovement(direction);
             //FourWayMovement(direction);
         }
-        
+
+        // Mensagem enviada pelo PlayerInput (Behavior = Send Messages) para a action "Pause".
+        private void OnPause()
+        {
+            OnPausePressed?.Invoke();
+        }
+
         private void EightWayMovement(Vector2 direction)
         {
-            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
-            {
-                direction.x -= 1f;
-            }
-            if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
-            {
-                direction.x += 1f;
-            }
-            if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed)
-            {
-                direction.y += 1f;
-            }
-            if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed)
-            {
-                direction.y -= 1f;
-            }
-
-            possessedPlayerCharacter.Move(direction.normalized);
+            // ClampMagnitude em vez de normalized: teclado continua com velocidade cheia
+            // (o composite já vem normalizado) e o analógico permite andar mais devagar.
+            possessedPlayerCharacter.Move(Vector2.ClampMagnitude(direction, 1f));
         }
-        
+
         private void FourWayMovement(Vector2 direction)
         {
-            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
+            if (Mathf.Abs(direction.x) >= Mathf.Abs(direction.y))
             {
-                direction.x -= 1f;
+                direction.y = 0f;
             }
-            else if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
+            else
             {
-                direction.x += 1f;
-            }
-            else if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed)
-            {
-                direction.y += 1f;
-            }
-            else if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed)
-            {
-                direction.y -= 1f;
+                direction.x = 0f;
             }
 
-            possessedPlayerCharacter.Move(direction);
+            possessedPlayerCharacter.Move(Vector2.ClampMagnitude(direction, 1f));
         }
     }
 }
