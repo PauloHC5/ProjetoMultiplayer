@@ -36,7 +36,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.117000006, y: 0.17500001}
   m_AnchorMax: {x: 0.469, y: 0.3627203}
-  m_AnchoredPosition: {x: 219.54912, y: -0.3869934}
+  m_AnchoredPosition: {x: 219.54913, y: -0.3869934}
   m_SizeDelta: {x: 438.3116, y: -0.327}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &359731829275355765
@@ -755,7 +755,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7767861212971304599
 RectTransform:
   m_ObjectHideFlags: 0
@@ -774,7 +774,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.117000006, y: 0.17500001}
   m_AnchorMax: {x: 0.469, y: 0.3627203}
-  m_AnchoredPosition: {x: 219.54912, y: -0.3869934}
+  m_AnchoredPosition: {x: 219.54913, y: -0.3869934}
   m_SizeDelta: {x: 438.3116, y: -0.327}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2210630339889546495
@@ -1037,7 +1037,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.64238214, y: 0.18300001}
   m_AnchorMax: {x: 0.7726911, y: 0.35500002}
-  m_AnchoredPosition: {x: 295.0556, y: -242.1745}
+  m_AnchoredPosition: {x: 295.0556, y: -242.17421}
   m_SizeDelta: {x: 196.28558, y: 197.09398}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1056204340732864489
@@ -3159,7 +3159,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1296749932264236869
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4028,7 +4028,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.117000006, y: 0.17500001}
   m_AnchorMax: {x: 0.469, y: 0.3627203}
-  m_AnchoredPosition: {x: 219.54912, y: -0.3869934}
+  m_AnchoredPosition: {x: 219.54913, y: -0.3869934}
   m_SizeDelta: {x: 438.3116, y: -0.327}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &8334108851392510266
@@ -4147,6 +4147,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_Tutorial
   tutorialWindow: {fileID: 6448986729378697610}
+  tutorialAnimator: {fileID: 6606684781460003607}
+  movementTutorialText: {fileID: 8288358360772962713}
+  shootingTutorialText: {fileID: 7159165023371252068}
+  movementTutorialKeyboardMouse: Use WASD or Arrow Keys to move.
+  shootingTutorialKeyboardMouse: Press Space or LMB to shoot.
+  movementTutorialXbox: Use Left Stick or directional keys to move.
+  shootingTutorialXbox: Press A or RT to shoot.
+  movementTutorialPlayStation: Use Left Stick or directional keys to move.
+  shootingTutorialPlayStation: Press X or R2 to shoot.
+  movementTutorialTouch: Use the virtual joystick to move.
+  shootingTutorialTouch: Tap the fire button to shoot.
 --- !u!1 &8414052311466198488
 GameObject:
   m_ObjectHideFlags: 0
