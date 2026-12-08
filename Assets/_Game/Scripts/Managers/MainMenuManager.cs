@@ -9,6 +9,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public class MainMenuManager : SceneSingleton<MainMenuManager>
 {
@@ -64,18 +65,22 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
 
     private void Update()
     {
-        if(_currentMenuState == MenuState.PressAnyKey && (Keyboard.current.anyKey.wasPressedThisFrame || IsMouseButtonPressed()))
+        if(_currentMenuState == MenuState.PressAnyKey && (Keyboard.current.anyKey.wasPressedThisFrame || IsMouseButtonPressed() || TouchPressed()))
         {
             ChangeMenuState(MenuState.ModeSelect);
         }
     }
 
-    private bool IsMouseButtonPressed()
-    {
-        return Mouse.current.leftButton.wasPressedThisFrame ||
+    private bool IsMouseButtonPressed() => 
+               Mouse.current.leftButton.wasPressedThisFrame ||
                Mouse.current.rightButton.wasPressedThisFrame ||
                Mouse.current.middleButton.wasPressedThisFrame;
-    }
+    
+
+    private bool TouchPressed() => 
+        Touch.activeTouches.Count > 0 && 
+        Touch.activeTouches[0].phase == 
+        UnityEngine.InputSystem.TouchPhase.Began;
 
     private void ChangeMenuState(MenuState newState)
     {

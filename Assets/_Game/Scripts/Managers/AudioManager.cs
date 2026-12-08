@@ -100,6 +100,16 @@ public class AudioManager
             _musicSource.UnPause();
     }    
 
+    /// <summary>
+    /// Silencia a música sem parar a reprodução (usado pelo menu de pause).
+    /// Não mexe no volume do mixer, então não conflita com as configurações de volume.
+    /// </summary>
+    public void SetMusicMuted(bool bMuted)
+    {
+        if (_musicSource != null)
+            _musicSource.mute = bMuted;
+    }
+
     public bool IsMusicPlaying()
     {
         return _musicSource.isPlaying;
@@ -128,6 +138,57 @@ public class AudioManager
     {
         float dbVolume = Mathf.Log10(Mathf.Clamp(volume, 0.0001f, 1f)) * 20f;
         _audioMixer.SetFloat("MusicVolume", dbVolume);
+    }
+
+    // ---------- Volumes da tela de Options (salvos em PlayerPrefs) ----------
+
+    public enum VolumeChannel
+    {
+        Master,
+        Music,
+        Sfx
+    }
+
+    private const float DefaultVolume = 1f;
+
+    private static string MixerParam(VolumeChannel channel) => channel switch
+    {
+        VolumeChannel.Master => "MasterVolume",
+        VolumeChannel.Music => "MusicVolume",
+        _ => "SFXVolume"
+    };
+
+    private static string PrefsKey(VolumeChannel channel) => $"Options.{MixerParam(channel)}";
+
+    /// <summary>Volume linear salvo (0..1).</summary>
+    public float GetVolume(VolumeChannel channel)
+    {
+        return PlayerPrefs.GetFloat(PrefsKey(channel), DefaultVolume);
+    }
+
+    /// <summary>Aplica no AudioMixer e salva o volume linear (0..1).</summary>
+    public void SetVolume(VolumeChannel channel, float volume)
+    {
+        volume = Mathf.Clamp01(volume);
+        PlayerPrefs.SetFloat(PrefsKey(channel), volume);
+        ApplyVolume(channel, volume);
+    }
+
+    /// <summary>Reaplica os volumes salvos no mixer (chamado ao iniciar o jogo).</summary>
+    public void ApplySavedVolumes()
+    {
+        if (_audioMixer == null) return;
+
+        foreach (VolumeChannel channel in Enum.GetValues(typeof(VolumeChannel)))
+            ApplyVolume(channel, GetVolume(channel));
+    }
+
+    private void ApplyVolume(VolumeChannel channel, float volume)
+    {
+        if (_audioMixer == null) return;
+
+        float dbVolume = volume <= 0.0001f ? -80f : Mathf.Log10(volume) * 20f;
+        _audioMixer.SetFloat(MixerParam(channel), dbVolume);
     }
 
     private IEnumerator InternalFadeMusic(bool bIsFadeIn, float time)

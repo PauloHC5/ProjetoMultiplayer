@@ -1,16 +1,10 @@
-using System;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class UI_Tutorial : MonoBehaviour
 {
     [Header("References")]
     public GameObject tutorialWindow;
-    public Button tutorialButton;
 
-    public Sprite buttonOnImage;
-    public Sprite buttonOffImage;
-    
     private void Awake()
     {
         if(GameManager.AlreadyShownTutorial)
@@ -23,18 +17,15 @@ public class UI_Tutorial : MonoBehaviour
             GameManager.AlreadyShownTutorial = true;
         }
     }
-    
+
+    // O tutorial agora é reaberto pelo menu de pause (UI_PauseMenu).
     public void ShowTutorial()
     {
         tutorialWindow.gameObject.SetActive(true);
-        tutorialButton.image.sprite = buttonOffImage;
-        tutorialButton.interactable = false;
     }
-    
+
     public void HideTutorial()
     {
         tutorialWindow.gameObject.SetActive(false);
-        tutorialButton.image.sprite = buttonOnImage;
-        tutorialButton.interactable = true;
     }
 }

@@ -1,0 +1,539 @@
+fileFormatVersion: 2
+guid: 4421b91567f80fe408841bae3bbf5051
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5457632249023506500
+    second: OptionsUIElements_0
+  - first:
+      213: 4280636958513898545
+    second: OptionsUIElements_1
+  - first:
+      213: -5179384133845408366
+    second: OptionsUIElements_2
+  - first:
+      213: 7132095311100131718
+    second: OptionsUIElements_3
+  - first:
+      213: 5405946155029826633
+    second: OptionsUIElements_4
+  - first:
+      213: 447228513837240372
+    second: OptionsUIElements_5
+  - first:
+      213: 3875108844111158340
+    second: OptionsUIElements_6
+  - first:
+      213: -729491188393214033
+    second: OptionsUIElements_7
+  - first:
+      213: 2532701785392138224
+    second: OptionsUIElements_8
+  - first:
+      213: -4554467143212849036
+    second: OptionsUIElements_9
+  - first:
+      213: 2113528945810003226
+    second: OptionsUIElements_10
+  - first:
+      213: 1151716125053621228
+    second: OptionsUIElements_11
+  - first:
+      213: -2321200224043129332
+    second: OptionsUIElements_12
+  - first:
+      213: 1622982117026975869
+    second: OptionsUIElements_13
+  - first:
+      213: -7642922118710203526
+    second: OptionsUIElements_14
+  - first:
+      213: -6736638905440976537
+    second: OptionsUIElements_15
+  - first:
+      213: 8191252092146187204
+    second: OptionsUIElements_16
+  - first:
+      213: 3829497270381713268
+    second: OptionsUIElements_17
+  - first:
+      213: 6060631390914253516
+    second: OptionsUIElements_18
+  - first:
+      213: 5869383907359566230
+    second: OptionsUIElements_19
+  - first:
+      213: 2979809427991552359
+    second: OptionsUIElements_20
+  - first:
+      213: 6837168483913326615
+    second: OptionsUIElements_21
+  - first:
+      213: 7666740131927563624
+    second: OptionsUIElements_22
+  - first:
+      213: -1129787523864026997
+    second: OptionsUIElements_23
+  - first:
+      213: 8786121452694278455
+    second: OptionsUIElements_24
+  - first:
+      213: 1960992101497507664
+    second: OptionsUIElements_25
+  - first:
+      213: -1121708026015986583
+    second: OptionsUIElements_26
+  - first:
+      213: 6910090360317380736
+    second: OptionsUIElements_27
+  - first:
+      213: -7701225709082686934
+    second: OptionsUIElements_28
+  - first:
+      213: 2977202877031874256
+    second: OptionsUIElements_29
+  - first:
+      213: -1305040478592257789
+    second: OptionsUIElements_30
+  - first:
+      213: 6257945790155705943
+    second: OptionsUIElements_31
+  - first:
+      213: 7071575645533678828
+    second: OptionsUIElements_32
+  - first:
+      213: -6208987084187928640
+    second: OptionsUIElements_33
+  - first:
+      213: -1019032263905287340
+    second: OptionsUIElements_34
+  - first:
+      213: -2909245217331235751
+    second: OptionsUIElements_35
+  - first:
+      213: 608464627955229379
+    second: OptionsUIElements_36
+  - first:
+      213: 6312394417158501737
+    second: OptionsUIElements_37
+  - first:
+      213: 3609334561737656120
+    second: OptionsUIElements_38
+  - first:
+      213: -4603277754266921650
+    second: OptionsUIElements_39
+  - first:
+      213: -7267158575181353101
+    second: OptionsUIElements_40
+  - first:
+      213: -6359574922315102434
+    second: OptionsUIElements_41
+  - first:
+      213: -149963144193677798
+    second: OptionsUIElements_42
+  - first:
+      213: 6420493819233136886
+    second: OptionsUIElements_43
+  - first:
+      213: -2003916604330075581
+    second: OptionsUIElements_44
+  - first:
+      213: 605755594809973558
+    second: OptionsUIElements_45
+  - first:
+      213: -3066280883669776909
+    second: OptionsUIElements_46
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 1
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: OptionsUIElements_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2880
+        width: 704
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb7dc32a2689244b0800000000000000
+      internalID: -5457632249023506500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OptionsUIElements_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2592
+        width: 704
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13421ac42a0e76b30800000000000000
+      internalID: 4280636958513898545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OptionsUIElements_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2304
+        width: 704
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 295a9d262912f18b0800000000000000
+      internalID: -5179384133845408366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OptionsUIElements_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2016
+        width: 704
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6893a52e5ea4af260800000000000000
+      internalID: 7132095311100131718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OptionsUIElements_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1728
+        width: 704
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94c0175d267c50b40800000000000000
+      internalID: 5405946155029826633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OptionsUIElements_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1440
+        width: 704
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 430d1bcb6ffd43600800000000000000
+      internalID: 447228513837240372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OptionsUIElements_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 704
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44c583766f627c530800000000000000
+      internalID: 3875108844111158340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OptionsUIElements_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 864
+        width: 704
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faf7b0111a350e5f0800000000000000
+      internalID: -729491188393214033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OptionsUIElements_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 704
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f7cb40ead6f52320800000000000000
+      internalID: 2532701785392138224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OptionsUIElements_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 704
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4782c9b83484bc0c0800000000000000
+      internalID: -4554467143212849036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OptionsUIElements_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 704
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 130, y: 110, z: 130, w: 110}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a15d285d063c45d10800000000000000
+      internalID: 2113528945810003226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ba92850605dbfa64f8a03f2038840c52
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":11.0},"gridSpriteSize":{"x":704.0,"y":288.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      OptionsUIElements_0: -5457632249023506500
+      OptionsUIElements_1: 4280636958513898545
+      OptionsUIElements_10: 2113528945810003226
+      OptionsUIElements_2: -5179384133845408366
+      OptionsUIElements_3: 7132095311100131718
+      OptionsUIElements_4: 5405946155029826633
+      OptionsUIElements_5: 447228513837240372
+      OptionsUIElements_6: 3875108844111158340
+      OptionsUIElements_7: -729491188393214033
+      OptionsUIElements_8: 2532701785392138224
+      OptionsUIElements_9: -4554467143212849036
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

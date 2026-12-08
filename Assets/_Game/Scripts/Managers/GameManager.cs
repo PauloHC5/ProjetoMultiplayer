@@ -40,6 +40,7 @@ public class GameManager : IPersistentSinglenton<GameManager>
     void Start()
     {
         _audioManager?.InitializePool();
+        _audioManager?.ApplySavedVolumes();
 
         _currentScene = SceneManager.GetActiveScene().name;
         PlayMusicForScene(_currentScene);

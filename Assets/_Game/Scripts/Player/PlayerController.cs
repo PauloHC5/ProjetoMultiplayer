@@ -14,7 +14,7 @@ namespace _Game.Scripts.SpaceInvaders
 
         /// <summary>
         /// Disparado quando o jogador local aperta Pause (Esc / Start / botão na tela).
-        /// Ainda não há comportamento de pause ligado a ele.
+        /// Quem escuta é o UI_PauseMenu.
         /// </summary>
         public static event Action OnPausePressed;
 
@@ -58,7 +58,7 @@ namespace _Game.Scripts.SpaceInvaders
         {
             // Tiro contínuo: lido a cada frame enquanto o botão estiver pressionado
             // (o cooldown fica a cargo do PlayerCharacter.TryShoot).
-            if (possessedPlayerCharacter != null && _attackAction.IsPressed())
+            if (possessedPlayerCharacter != null && !UI_PauseMenu.IsOpen && _attackAction.IsPressed())
             {
                 possessedPlayerCharacter.TryShoot();
             }
@@ -68,7 +68,8 @@ namespace _Game.Scripts.SpaceInvaders
         {
             if (possessedPlayerCharacter == null || possessedPlayerCharacter.bBotMode) return;
 
-            Vector2 direction = _moveAction.ReadValue<Vector2>();
+            // Com o menu de pause aberto (online o jogo segue rodando) o personagem fica parado.
+            Vector2 direction = UI_PauseMenu.IsOpen ? Vector2.zero : _moveAction.ReadValue<Vector2>();
 
             EightWayMovement(direction);
             //FourWayMovement(direction);

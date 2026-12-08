@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: 94ff317a30a8e6b44a8149091e3d8940
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1379574014775995315
+    second: PauseGameButton_0
+  - first:
+      213: 7465427001241102885
+    second: PauseGameButton_1
+  - first:
+      213: 5775211053039678869
+    second: PauseGameButton_2
+  - first:
+      213: -7792462497145099005
+    second: PauseGameButton_3
+  - first:
+      213: -2248028688277154467
+    second: PauseGameButton_4
+  - first:
+      213: -2621565649572579152
+    second: PauseGameButton_5
+  - first:
+      213: -5654271076977231713
+    second: PauseGameButton_6
+  - first:
+      213: 5952192445926313277
+    second: PauseGameButton_7
+  - first:
+      213: 8341080030451507242
+    second: PauseGameButton_8
+  - first:
+      213: -9170567486884928409
+    second: PauseGameButton_9
+  - first:
+      213: 3874225896444056682
+    second: PauseGameButton_10
+  - first:
+      213: -8936748227815736396
+    second: PauseGameButton_11
+  - first:
+      213: 4361998983174581173
+    second: PauseGameButton_12
+  - first:
+      213: 9146056665868686101
+    second: PauseGameButton_13
+  - first:
+      213: 688111562524458097
+    second: PauseGameButton_14
+  - first:
+      213: 483896800902290693
+    second: PauseGameButton_15
+  - first:
+      213: 196259389829449259
+    second: PauseGameButton_16
+  - first:
+      213: -2602435925230584136
+    second: PauseGameButton_17
+  - first:
+      213: 8214816509550055509
+    second: PauseGameButton_18
+  - first:
+      213: 8779166340025690000
+    second: PauseGameButton_19
+  - first:
+      213: 4672521381742967723
+    second: PauseGameButton_20
+  - first:
+      213: -7959516850549800576
+    second: PauseGameButton_21
+  - first:
+      213: 2790771655097070030
+    second: PauseGameButton_22
+  - first:
+      213: -2788739871309173254
+    second: PauseGameButton_23
+  - first:
+      213: -7755398834616282466
+    second: PauseGameButton_24
+  - first:
+      213: 5351530404761464671
+    second: PauseGameButton_25
+  - first:
+      213: 2693615307399973242
+    second: PauseGameButton_26
+  - first:
+      213: -6706034933636961589
+    second: PauseGameButton_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 1
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PauseGameButton_0
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 821
+        width: 102
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d44daeb2eb4cadce0800000000000000
+      internalID: -1379574014775995315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_1
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 844
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52ae599dd468a9760800000000000000
+      internalID: 7465427001241102885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_2
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 842
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 595f657badba52050800000000000000
+      internalID: 5775211053039678869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_3
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 827
+        width: 118
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30dec1425ac9bd390800000000000000
+      internalID: -7792462497145099005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_4
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 821
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d555a5e81d56dc0e0800000000000000
+      internalID: -2248028688277154467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_5
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 0
+        width: 1336
+        height: 826
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b83cdd6ee35e9bd0800000000000000
+      internalID: -2621565649572579152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_6
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 807
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f98b101c96ef781b0800000000000000
+      internalID: -5654271076977231713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_7
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 819
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3d83365e7f6a9250800000000000000
+      internalID: 5952192445926313277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 821
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a20aa22481871c370800000000000000
+      internalID: 8341080030451507242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_9
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 805
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7642a7b55799bb080800000000000000
+      internalID: -9170567486884928409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_10
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 136
+        width: 76
+        height: 602
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a64da212de304c530800000000000000
+      internalID: 3874225896444056682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_11
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 362
+        width: 24
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bbf0f1f5da4af380800000000000000
+      internalID: -8936748227815736396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_12
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 513
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bb6cbed6fee88c30800000000000000
+      internalID: 4361998983174581173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_13
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 523
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51352b864125dee70800000000000000
+      internalID: 9146056665868686101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_14
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 354
+        width: 25
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17cfb1202d9ac8900800000000000000
+      internalID: 688111562524458097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_15
+      rect:
+        serializedVersion: 2
+        x: 1241
+        y: 290
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d9abd939527b600800000000000000
+      internalID: 483896800902290693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_16
+      rect:
+        serializedVersion: 2
+        x: 1274
+        y: 289
+        width: 25
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b268e9e00e049b200800000000000000
+      internalID: 196259389829449259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_17
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 505
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be7ae5705a42ebd0800000000000000
+      internalID: -2602435925230584136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_18
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 435
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 550deba6714e00270800000000000000
+      internalID: 8214816509550055509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_19
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 489
+        width: 9
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0972c41b54dd5d970800000000000000
+      internalID: 8779166340025690000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_20
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 330
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: babf43cc07128d040800000000000000
+      internalID: 4672521381742967723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_21
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 507
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0814e33889d1a8190800000000000000
+      internalID: -7959516850549800576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_22
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 61
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec13a4fb800dab620800000000000000
+      internalID: 2790771655097070030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_23
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 31
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afde5a7ccd76c49d0800000000000000
+      internalID: -2788739871309173254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_24
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 33
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e92d73b89d94f5490800000000000000
+      internalID: -7755398834616282466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_25
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 31
+        width: 31
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5f628cac84744a40800000000000000
+      internalID: 5351530404761464671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_26
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 18
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a794127c9d4a16520800000000000000
+      internalID: 2693615307399973242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseGameButton_27
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 7
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca653902c06fe2a0800000000000000
+      internalID: -6706034933636961589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PauseGameButton_0: -1379574014775995315
+      PauseGameButton_1: 7465427001241102885
+      PauseGameButton_10: 3874225896444056682
+      PauseGameButton_11: -8936748227815736396
+      PauseGameButton_12: 4361998983174581173
+      PauseGameButton_13: 9146056665868686101
+      PauseGameButton_14: 688111562524458097
+      PauseGameButton_15: 483896800902290693
+      PauseGameButton_16: 196259389829449259
+      PauseGameButton_17: -2602435925230584136
+      PauseGameButton_18: 8214816509550055509
+      PauseGameButton_19: 8779166340025690000
+      PauseGameButton_2: 5775211053039678869
+      PauseGameButton_20: 4672521381742967723
+      PauseGameButton_21: -7959516850549800576
+      PauseGameButton_22: 2790771655097070030
+      PauseGameButton_23: -2788739871309173254
+      PauseGameButton_24: -7755398834616282466
+      PauseGameButton_25: 5351530404761464671
+      PauseGameButton_26: 2693615307399973242
+      PauseGameButton_27: -6706034933636961589
+      PauseGameButton_3: -7792462497145099005
+      PauseGameButton_4: -2248028688277154467
+      PauseGameButton_5: -2621565649572579152
+      PauseGameButton_6: -5654271076977231713
+      PauseGameButton_7: 5952192445926313277
+      PauseGameButton_8: 8341080030451507242
+      PauseGameButton_9: -9170567486884928409
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
