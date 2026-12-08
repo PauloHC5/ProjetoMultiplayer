@@ -5485,7 +5485,7 @@ PrefabInstance:
       objectReference: {fileID: 867311807}
     - target: {fileID: 775292240556594921, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
       propertyPath: m_RenderMode
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2541666409870520583, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
       propertyPath: targetCamera
@@ -5493,7 +5493,7 @@ PrefabInstance:
       objectReference: {fileID: 867311807}
     - target: {fileID: 2541666409870520583, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
       propertyPath: canvasRenderMode
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2541666409870520583, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
       propertyPath: OnTransitionStart.m_PersistentCalls.m_Calls.Array.size

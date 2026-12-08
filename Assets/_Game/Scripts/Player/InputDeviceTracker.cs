@@ -49,6 +49,9 @@ namespace _Game.Scripts.SpaceInvaders
         /// </summary>
         public event Action<InputDeviceType> OnDeviceChanged;
 
+        [Tooltip("Virtual gamepad (On-Screen Stick/Buttons). Fica visível só quando o input é Touch.")]
+        [SerializeField] private GameObject virtualGamepad;
+
         private IDisposable _anyButtonListener;
 
         private void Awake()
@@ -58,6 +61,11 @@ namespace _Game.Scripts.SpaceInvaders
             CurrentGamepadStyle = style;
 
             OnLocalTrackerReady?.Invoke(this);
+        }
+
+        private void Start()
+        {
+            RefreshVirtualGamepad();
         }
 
         private void OnEnable()
@@ -158,7 +166,17 @@ namespace _Game.Scripts.SpaceInvaders
 
             CurrentDevice = deviceType;
             CurrentGamepadStyle = gamepadStyle;
+            RefreshVirtualGamepad();
             OnDeviceChanged?.Invoke(deviceType);
+        }
+
+        private void RefreshVirtualGamepad()
+        {
+            if (virtualGamepad == null) return;
+
+            bool visible = CurrentDevice == InputDeviceType.Touch;
+            if (virtualGamepad.activeSelf != visible)
+                virtualGamepad.SetActive(visible);
         }
 
         /// <summary>
