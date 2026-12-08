@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 2fb6bc73901b3e5449e91265b1aed574
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4287120835402471183
+    second: PlayStation_Botoes_0
+  - first:
+      213: 8043377405654114538
+    second: PlayStation_Botoes_1
+  - first:
+      213: 5911142349004566695
+    second: PlayStation_Botoes_2
+  - first:
+      213: -1227583613941237796
+    second: PlayStation_Botoes_3
+  - first:
+      213: 169777276690403327
+    second: PlayStation_Botoes_4
+  - first:
+      213: -3149398754524960725
+    second: PlayStation_Botoes_5
+  - first:
+      213: 8046666303347803746
+    second: PlayStation_Botoes_6
+  - first:
+      213: 7621944756159366357
+    second: PlayStation_Botoes_7
+  - first:
+      213: 6646128991653817193
+    second: PlayStation_Botoes_8
+  - first:
+      213: 5312623537311881242
+    second: PlayStation_Botoes_9
+  - first:
+      213: 2254929390820986809
+    second: PlayStation_Botoes_10
+  - first:
+      213: 589657600704993647
+    second: PlayStation_Botoes_11
+  - first:
+      213: 1023331452591439381
+    second: PlayStation_Botoes_12
+  - first:
+      213: 8877789030058471475
+    second: PlayStation_Botoes_13
+  - first:
+      213: 8564099245226807277
+    second: PlayStation_Botoes_14
+  - first:
+      213: 3527461519241944356
+    second: PlayStation_Botoes_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 1
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PlayStation_Botoes_0
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 996
+        width: 245
+        height: 249
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f8e8a870561184c0800000000000000
+      internalID: -4287120835402471183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_1
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 996
+        width: 245
+        height: 248
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae0aa628221df9f60800000000000000
+      internalID: 8043377405654114538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_2
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 996
+        width: 244
+        height: 248
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a07f29d5a8980250800000000000000
+      internalID: 5911142349004566695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_3
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 996
+        width: 245
+        height: 248
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd731f6053fb6fee0800000000000000
+      internalID: -1227583613941237796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_4
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 724
+        width: 283
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fff801c988b2b5200800000000000000
+      internalID: 169777276690403327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_5
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 724
+        width: 279
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b286b7cd4861b44d0800000000000000
+      internalID: -3149398754524960725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_6
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 691
+        width: 252
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 266c62dae508baf60800000000000000
+      internalID: 8046666303347803746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_7
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 691
+        width: 247
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d4c7887f5696c960800000000000000
+      internalID: 7621944756159366357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_8
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 400
+        width: 256
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b63feea1bcb3c50800000000000000
+      internalID: 6646128991653817193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_9
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 400
+        width: 260
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a189adea5fa3ab940800000000000000
+      internalID: 5312623537311881242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_10
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 366
+        width: 231
+        height: 229
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bf0975755e1b4f10800000000000000
+      internalID: 2254929390820986809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_11
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 360
+        width: 259
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f695125b672ee2800800000000000000
+      internalID: 589657600704993647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_12
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 38
+        width: 251
+        height: 245
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51e7237c88a933e00800000000000000
+      internalID: 1023331452591439381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_13
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 38
+        width: 251
+        height: 244
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 330be77161e343b70800000000000000
+      internalID: 8877789030058471475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_14
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 36
+        width: 228
+        height: 249
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def4fe493eac9d670800000000000000
+      internalID: 8564099245226807277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStation_Botoes_15
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 36
+        width: 231
+        height: 249
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42d964dff8f04f030800000000000000
+      internalID: 3527461519241944356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PlayStation_Botoes_0: -4287120835402471183
+      PlayStation_Botoes_1: 8043377405654114538
+      PlayStation_Botoes_10: 2254929390820986809
+      PlayStation_Botoes_11: 589657600704993647
+      PlayStation_Botoes_12: 1023331452591439381
+      PlayStation_Botoes_13: 8877789030058471475
+      PlayStation_Botoes_14: 8564099245226807277
+      PlayStation_Botoes_15: 3527461519241944356
+      PlayStation_Botoes_2: 5911142349004566695
+      PlayStation_Botoes_3: -1227583613941237796
+      PlayStation_Botoes_4: 169777276690403327
+      PlayStation_Botoes_5: -3149398754524960725
+      PlayStation_Botoes_6: 8046666303347803746
+      PlayStation_Botoes_7: 7621944756159366357
+      PlayStation_Botoes_8: 6646128991653817193
+      PlayStation_Botoes_9: 5312623537311881242
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

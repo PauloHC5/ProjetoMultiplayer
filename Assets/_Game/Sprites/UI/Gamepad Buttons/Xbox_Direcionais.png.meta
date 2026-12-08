@@ -1,0 +1,533 @@
+fileFormatVersion: 2
+guid: 5729e7989670196458bb6554f79c2d89
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8284431567903332917
+    second: Xbox_Direcionais_0
+  - first:
+      213: 462576140759603186
+    second: Xbox_Direcionais_1
+  - first:
+      213: 6966748165851541495
+    second: Xbox_Direcionais_2
+  - first:
+      213: 6916299273732646507
+    second: Xbox_Direcionais_3
+  - first:
+      213: 6415648875181850594
+    second: Xbox_Direcionais_4
+  - first:
+      213: -6790099092428792805
+    second: Xbox_Direcionais_5
+  - first:
+      213: 6661408917584463942
+    second: Xbox_Direcionais_6
+  - first:
+      213: 4842361842932569637
+    second: Xbox_Direcionais_7
+  - first:
+      213: -4151624129846953985
+    second: Xbox_Direcionais_8
+  - first:
+      213: -7694405120621190676
+    second: Xbox_Direcionais_9
+  - first:
+      213: 8618776034914447105
+    second: Xbox_Direcionais_10
+  - first:
+      213: -2569001425490306909
+    second: Xbox_Direcionais_11
+  - first:
+      213: -6178537136832841832
+    second: Xbox_Direcionais_12
+  - first:
+      213: -2404472382202840236
+    second: Xbox_Direcionais_13
+  - first:
+      213: 1362808042894761293
+    second: Xbox_Direcionais_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 1
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Xbox_Direcionais_0
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 670
+        width: 258
+        height: 260
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc5e61db169c70d80800000000000000
+      internalID: -8284431567903332917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Direcionais_1
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 671
+        width: 268
+        height: 259
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f71c879c866b6600800000000000000
+      internalID: 462576140759603186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Direcionais_2
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 671
+        width: 266
+        height: 259
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ff6f21ab8cdea060800000000000000
+      internalID: 6966748165851541495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Direcionais_3
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 662
+        width: 257
+        height: 277
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b66602b9b81abff50800000000000000
+      internalID: 6916299273732646507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Direcionais_4
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 670
+        width: 256
+        height: 260
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ef39d019a6f80950800000000000000
+      internalID: 6415648875181850594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Direcionais_5
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 351
+        width: 257
+        height: 259
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1c5416d9d8b4c1a0800000000000000
+      internalID: -6790099092428792805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Direcionais_6
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 350
+        width: 269
+        height: 260
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 648cd3ced14127c50800000000000000
+      internalID: 6661408917584463942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Direcionais_7
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 350
+        width: 266
+        height: 260
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 526d6e1b076833340800000000000000
+      internalID: 4842361842932569637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Direcionais_8
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 343
+        width: 257
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff73883a9d77266c0800000000000000
+      internalID: -4151624129846953985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Direcionais_9
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 350
+        width: 258
+        height: 261
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce16d6b3f4bf73590800000000000000
+      internalID: -7694405120621190676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Direcionais_10
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 28
+        width: 267
+        height: 265
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10fa9b7b32b0c9770800000000000000
+      internalID: 8618776034914447105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Direcionais_11
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 28
+        width: 270
+        height: 265
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a89d2e80d2195cd0800000000000000
+      internalID: -2569001425490306909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Direcionais_12
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 28
+        width: 269
+        height: 265
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 897f487953d614aa0800000000000000
+      internalID: -6178537136832841832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Direcionais_13
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 28
+        width: 269
+        height: 265
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45bff8a9b1991aed0800000000000000
+      internalID: -2404472382202840236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Direcionais_14
+      rect:
+        serializedVersion: 2
+        x: 1307
+        y: 27
+        width: 266
+        height: 266
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4d99cdc1baa9e210800000000000000
+      internalID: 1362808042894761293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Xbox_Direcionais_0: -8284431567903332917
+      Xbox_Direcionais_1: 462576140759603186
+      Xbox_Direcionais_10: 8618776034914447105
+      Xbox_Direcionais_11: -2569001425490306909
+      Xbox_Direcionais_12: -6178537136832841832
+      Xbox_Direcionais_13: -2404472382202840236
+      Xbox_Direcionais_14: 1362808042894761293
+      Xbox_Direcionais_2: 6966748165851541495
+      Xbox_Direcionais_3: 6916299273732646507
+      Xbox_Direcionais_4: 6415648875181850594
+      Xbox_Direcionais_5: -6790099092428792805
+      Xbox_Direcionais_6: 6661408917584463942
+      Xbox_Direcionais_7: 4842361842932569637
+      Xbox_Direcionais_8: -4151624129846953985
+      Xbox_Direcionais_9: -7694405120621190676
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

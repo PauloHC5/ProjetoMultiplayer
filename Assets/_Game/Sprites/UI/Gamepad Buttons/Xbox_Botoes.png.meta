@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 85a328c0e55bafd42861fde35050f68f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7850995818408221552
+    second: Xbox_Botoes_0
+  - first:
+      213: -4058091066114276650
+    second: Xbox_Botoes_1
+  - first:
+      213: -1356340037017673980
+    second: Xbox_Botoes_2
+  - first:
+      213: 543780927353116354
+    second: Xbox_Botoes_3
+  - first:
+      213: -7053747943567524360
+    second: Xbox_Botoes_4
+  - first:
+      213: 14867226631575669
+    second: Xbox_Botoes_5
+  - first:
+      213: -1502363266301665155
+    second: Xbox_Botoes_6
+  - first:
+      213: -2470384026160010129
+    second: Xbox_Botoes_7
+  - first:
+      213: 1325222453433981106
+    second: Xbox_Botoes_8
+  - first:
+      213: 5199342002735025623
+    second: Xbox_Botoes_9
+  - first:
+      213: 6642033574479130085
+    second: Xbox_Botoes_10
+  - first:
+      213: -518200284295566635
+    second: Xbox_Botoes_11
+  - first:
+      213: -942798251691451531
+    second: Xbox_Botoes_12
+  - first:
+      213: -8355158226391393138
+    second: Xbox_Botoes_13
+  - first:
+      213: 7764095435906448896
+    second: Xbox_Botoes_14
+  - first:
+      213: 7644065906789865157
+    second: Xbox_Botoes_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 1
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Xbox_Botoes_0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 1015
+        width: 209
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09463b646e8ab0390800000000000000
+      internalID: -7850995818408221552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_1
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 1015
+        width: 210
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d282121da3cea7c0800000000000000
+      internalID: -4058091066114276650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_2
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 1015
+        width: 209
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40fdbea2cef4d2de0800000000000000
+      internalID: -1356340037017673980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_3
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 1014
+        width: 210
+        height: 212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c6d3825fd5eb8700800000000000000
+      internalID: 543780927353116354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_4
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 729
+        width: 257
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fdf3802e9d0c1e90800000000000000
+      internalID: -7053747943567524360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_5
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 729
+        width: 259
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5789b22f9a1d43000800000000000000
+      internalID: 14867226631575669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_6
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 695
+        width: 214
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d706e74b198862be0800000000000000
+      internalID: -1502363266301665155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_7
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 695
+        width: 212
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ceeed11de67bdd0800000000000000
+      internalID: -2470384026160010129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_8
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 409
+        width: 230
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b8dd41dcc2246210800000000000000
+      internalID: 1325222453433981106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_9
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 409
+        width: 232
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dd0ac21106c72840800000000000000
+      internalID: 5199342002735025623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_10
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 372
+        width: 216
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5edeb01585e3d2c50800000000000000
+      internalID: 6642033574479130085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_11
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 356
+        width: 255
+        height: 249
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da6e04469bfec8f0800000000000000
+      internalID: -518200284295566635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_12
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 43
+        width: 229
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b52193cf18ae2f0800000000000000
+      internalID: -942798251691451531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_13
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 44
+        width: 229
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8c12c15cd38c0c80800000000000000
+      internalID: -8355158226391393138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_14
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 40
+        width: 209
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00e7f6bb9ab9fbb60800000000000000
+      internalID: 7764095435906448896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xbox_Botoes_15
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 40
+        width: 206
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c652e5317d251a60800000000000000
+      internalID: 7644065906789865157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Xbox_Botoes_0: -7850995818408221552
+      Xbox_Botoes_1: -4058091066114276650
+      Xbox_Botoes_10: 6642033574479130085
+      Xbox_Botoes_11: -518200284295566635
+      Xbox_Botoes_12: -942798251691451531
+      Xbox_Botoes_13: -8355158226391393138
+      Xbox_Botoes_14: 7764095435906448896
+      Xbox_Botoes_15: 7644065906789865157
+      Xbox_Botoes_2: -1356340037017673980
+      Xbox_Botoes_3: 543780927353116354
+      Xbox_Botoes_4: -7053747943567524360
+      Xbox_Botoes_5: 14867226631575669
+      Xbox_Botoes_6: -1502363266301665155
+      Xbox_Botoes_7: -2470384026160010129
+      Xbox_Botoes_8: 1325222453433981106
+      Xbox_Botoes_9: 5199342002735025623
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

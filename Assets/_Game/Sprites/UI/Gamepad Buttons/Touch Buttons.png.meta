@@ -1,0 +1,307 @@
+fileFormatVersion: 2
+guid: 305954ed958181e468dd48aac9974f6a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2044787875172495420
+    second: Touch Buttons_0
+  - first:
+      213: 2276451501180430636
+    second: Touch Buttons_1
+  - first:
+      213: -5736071239770983016
+    second: Touch Buttons_2
+  - first:
+      213: 1021055636186971843
+    second: Touch Buttons_3
+  - first:
+      213: -8946475315669466249
+    second: Touch Buttons_4
+  - first:
+      213: -7571660522714470610
+    second: Touch Buttons_5
+  - first:
+      213: 7356392994760753058
+    second: Touch Buttons_6
+  - first:
+      213: 7778686861416372928
+    second: Touch Buttons_7
+  - first:
+      213: 2982498165312855890
+    second: Touch Buttons_8
+  - first:
+      213: 502367338615891260
+    second: Touch Buttons_9
+  - first:
+      213: -1684496552745581224
+    second: Touch Buttons_10
+  - first:
+      213: 3973751933935865299
+    second: Touch Buttons_11
+  - first:
+      213: 1582260534811246939
+    second: Touch Buttons_12
+  - first:
+      213: 7991528301496217595
+    second: Touch Buttons_13
+  - first:
+      213: 4778785921796455377
+    second: Touch Buttons_14
+  - first:
+      213: 7682574143458840364
+    second: Touch Buttons_15
+  - first:
+      213: -6547052728886333060
+    second: Touch Buttons_16
+  - first:
+      213: 280015984626370621
+    second: Touch Buttons_17
+  - first:
+      213: -8910099562062226108
+    second: Touch Buttons_18
+  - first:
+      213: 6746151015543347689
+    second: Touch Buttons_19
+  - first:
+      213: 1184102012341475789
+    second: Touch Buttons_20
+  - first:
+      213: 8402924137974858618
+    second: Touch Buttons_21
+  - first:
+      213: 3622315408163107191
+    second: Touch Buttons_22
+  - first:
+      213: 3780608294632632358
+    second: Touch Buttons_23
+  - first:
+      213: -8534031376944683347
+    second: Touch Buttons_24
+  - first:
+      213: -7049858566639305391
+    second: Touch Buttons_25
+  - first:
+      213: 6555272737454372475
+    second: Touch Buttons_26
+  - first:
+      213: -178410903793304646
+    second: Touch Buttons_27
+  - first:
+      213: -4227460088933016124
+    second: Touch Buttons_28
+  - first:
+      213: -5114270572139070556
+    second: Touch Buttons_29
+  - first:
+      213: -7871495048266378825
+    second: Touch Buttons_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 1
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Touch Buttons_0
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 0
+        width: 639
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cf4153e2447f93e0800000000000000
+      internalID: -2044787875172495420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Touch Buttons_1
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 0
+        width: 639
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c29a3444494979f10800000000000000
+      internalID: 2276451501180430636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Touch Buttons_2
+      rect:
+        serializedVersion: 2
+        x: 1409
+        y: 0
+        width: 639
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 895bd1339916560b0800000000000000
+      internalID: -5736071239770983016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c5fe8a664f3a8f1429e53659c96437eb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":639.0,"y":724.0},"gridSpriteOffset":{"x":131.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":true,"isAlternate":false}'
+    nameFileIdTable:
+      Touch Buttons_0: -2044787875172495420
+      Touch Buttons_1: 2276451501180430636
+      Touch Buttons_2: -5736071239770983016
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
