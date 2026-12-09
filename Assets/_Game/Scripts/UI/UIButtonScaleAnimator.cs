@@ -130,7 +130,7 @@ public class UIButtonScaleAnimator : MonoBehaviour,
 
     private void PlayClickAnimation()
     {
-        if (_clicked) return;
+        if (_clicked || !gameObject.activeInHierarchy) return;
 
         switch (onClickAction)
         {

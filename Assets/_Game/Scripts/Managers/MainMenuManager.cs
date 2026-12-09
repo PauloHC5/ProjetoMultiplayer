@@ -34,6 +34,9 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
     
 
     private MenuState _currentMenuState = MenuState.PressAnyKey;
+
+    // True entre o clique em Voltar/Disconnect e o OnDisconnected do Photon.
+    private bool _returningToModeSelect;
     
     private Dictionary<string, RoomInfo> _availableRooms = new Dictionary<string, RoomInfo>();
 
@@ -167,15 +170,33 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
     public void PlayOnlineButton() => PlayOnline();
 
     /// <summary>
-    /// Volta da tela de Login para a escolha de modo (Voltar / B / Esc no Login).
-    /// Só enquanto ainda não começou a conectar no Photon.
+    /// Botão Voltar/Disconnect (e B / Esc) do Login e do Lobby: volta para a escolha Online/Offline.
+    /// Se já estiver conectado ao Photon (Lobby, ou conectando depois de apertar Login), desconecta
+    /// primeiro e só troca de tela quando o OnDisconnected chegar.
     /// </summary>
     public void BackToModeSelect()
     {
-        if (_currentMenuState != MenuState.Login) return;
-        if (PhotonNetwork.NetworkClientState != ClientState.PeerCreated &&
-            PhotonNetwork.NetworkClientState != ClientState.Disconnected) return;
+        if (_currentMenuState != MenuState.Login && _currentMenuState != MenuState.Lobby) return;
+        if (_returningToModeSelect) return; // já está desconectando
 
+        ClientState state = PhotonNetwork.NetworkClientState;
+        bool hasConnection = state != ClientState.PeerCreated && state != ClientState.Disconnected;
+
+        if (hasConnection && !PhotonNetwork.OfflineMode)
+        {
+            _returningToModeSelect = true;
+            PhotonNetwork.Disconnect();
+            return;
+        }
+
+        ChangeMenuState(MenuState.ModeSelect);
+    }
+
+    public override void OnDisconnected(DisconnectCause cause)
+    {
+        if (!_returningToModeSelect) return;
+
+        _returningToModeSelect = false;
         ChangeMenuState(MenuState.ModeSelect);
     }
 
@@ -212,6 +233,9 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
 
     public override void OnJoinedLobby()
     {
+        // Apertou Voltar enquanto conectava: a desconexão já está a caminho.
+        if (_returningToModeSelect) return;
+
         ChangeMenuState(MenuState.Lobby);
     }
 
