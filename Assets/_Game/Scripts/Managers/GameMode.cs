@@ -7,6 +7,7 @@ using _Game.Scripts.SpaceInvaders;
 using AYellowpaper.SerializedCollections;
 using Photon.Pun;
 using Photon.Realtime;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
@@ -270,12 +271,6 @@ namespace _Game.Scripts
                     {
                         availablePlayerTypes.Add((PlayerType)index);
                     }
-                    /*else
-                    {
-                        Debug.LogError(
-                            "There is a player in the room without a PlayerType custom property. This should not happen." +
-                            "\nPlayer: " + player.Value.NickName + " ActorNumber: " + player.Value.ActorNumber);
-                    }*/
                 }
 
                 for (int i = 0; i < Enum.GetValues(typeof(PlayerType)).Length; i++)
@@ -973,6 +968,27 @@ namespace _Game.Scripts
             }
 
             return isPlayerOrDengueSourceAround;
+        }
+
+        public override void OnEnable()
+        {
+            base.OnEnable();
+            
+            PhotonHandlers.EndSessionEvent += OnEndSession;
+        }
+
+        public override void OnDisable()
+        {
+            base.OnDisable();
+            
+            PhotonHandlers.EndSessionEvent -= OnEndSession;
+        }
+        
+        private void OnEndSession()
+        {
+            // Handle end session logic here
+            
+            StopAllCoroutines();
         }
 
         protected override void OnDestroy()

@@ -61,7 +61,7 @@ namespace _Game.Scripts.Enemies
 
         protected virtual void Update()
         {
-            double now = PhotonNetwork.IsConnected || PhotonNetwork.OfflineMode ? PhotonNetwork.Time : Time.timeAsDouble;        
+            double now = PhotonHandlers.Now();
             Action arrivedCallback = null;
         
             if (IsMoving)

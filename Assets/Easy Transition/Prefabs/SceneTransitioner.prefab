@@ -45,7 +45,7 @@ Canvas:
   m_GameObject: {fileID: 975621129373354220}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   transitionImagePrefab: {fileID: 4852114888046675387, guid: 4414e5d3286e8584ca7d55ae716d253e, type: 3}
-  canvasRenderMode: 0
+  canvasRenderMode: 1
   targetCamera: {fileID: 0}
   defaultTransition: {fileID: 11400000, guid: fb084ff38d5802d419c952b62cb357d8, type: 2}
   OnTransitionStart:

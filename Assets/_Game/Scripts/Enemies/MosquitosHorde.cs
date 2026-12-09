@@ -285,7 +285,7 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
         _mosquitosDict[hordePositionKey].OnMosquitoHitBoundaries += MosquitoHitBoundaries;
         _mosquitosDict[hordePositionKey].OnMosquitoKilled += MosquitoKilled;
 
-        MoveMosquitoToNewHordePosition(mosquitoSpawned, hordePositionKey, PhotonNetwork.Time + 0.1f, startPos, bFromDengueSource);
+        MoveMosquitoToNewHordePosition(mosquitoSpawned, hordePositionKey, PhotonHandlers.Now() + 0.1f, startPos, bFromDengueSource);
         
         if(_bAlreadySpawnedMosquitos)
             GameManager.Instance.AudioManager.PlaySfx(mosquitoSpawnSfx);
@@ -596,7 +596,7 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
             {
                 var hordePositionKey = _mosquitosDict.Values.ElementAt(i).hordePositionKey;
                 MoveMosquitoToNewHordePosition(_mosquitosDict.Values.ElementAt(i), hordePositionKey,
-                    PhotonNetwork.Time + 0.1f);
+                    PhotonHandlers.Now() + 0.1f);
             }
         }
     }

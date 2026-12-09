@@ -101,7 +101,10 @@ public class UIButtonScaleAnimator : MonoBehaviour,
         _selected = true;
         if (_clicked || !Interactable || !UIFocusKeeper.NavigationMode) return;
         ScaleTo(hoverScale, hoverDuration);
-        onPointerEnter?.Invoke();
+
+        // Não repete o sfx quando o foco só "quicou" de volta para este mesmo botão.
+        if (UIFocusKeeper.ShouldPlaySelectFeedback(gameObject))
+            onPointerEnter?.Invoke();
     }
 
     public void OnDeselect(BaseEventData eventData)

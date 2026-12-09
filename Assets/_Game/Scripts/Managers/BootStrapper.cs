@@ -63,10 +63,17 @@ public static class PhotonHandlers
 
     /// <summary>Nome da sala "falsa" criada localmente pelo Offline Mode do PUN.</summary>
     public const string OfflineRoomName = "OfflineRoom";
+    
+    public static event System.Action EndSessionEvent;
 
+    /// <summary>
+    /// Relógio do jogo. Online usa o PhotonNetwork.Time (sincronizado entre os clients).
+    /// Offline (ou sem conexão) usa o Time.timeAsDouble do Unity, que respeita o Time.timeScale:
+    /// no Offline Mode o PhotonNetwork.Time vem de um relógio do sistema e continuaria andando com o jogo pausado.
+    /// </summary>
     public static double Now()
     {
-        return PhotonNetwork.IsConnected || PhotonNetwork.OfflineMode ? PhotonNetwork.Time : Time.timeAsDouble;
+        return PhotonNetwork.IsConnected && !PhotonNetwork.OfflineMode ? PhotonNetwork.Time : Time.timeAsDouble;
     }
 
     /// <summary>
@@ -135,6 +142,8 @@ public static class PhotonHandlers
         if (!PhotonNetwork.OfflineMode) return;
 
         PhotonNetwork.OfflineMode = false;
+        
+        EndSessionEvent?.Invoke();
     }
 
     private static void EnterOfflineRoom(string gameSceneName)

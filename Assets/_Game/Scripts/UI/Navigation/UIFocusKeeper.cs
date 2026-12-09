@@ -32,6 +32,28 @@ public class UIFocusKeeper : MonoBehaviour
 
     private static UIFocusKeeper _instance;
 
+    // Último objeto que recebeu o feedback de seleção (sfx de hover etc.).
+    private static GameObject _lastFeedbackTarget;
+
+    /// <summary>
+    /// Diz se um objeto que acabou de ser selecionado pela navegação deve tocar o feedback (sfx).
+    /// Evita repetir o som quando o foco "escapa" de uma tela modal (ex.: tela com um único botão)
+    /// e o LateUpdate o devolve para o mesmo botão no mesmo frame.
+    /// </summary>
+    public static bool ShouldPlaySelectFeedback(GameObject go)
+    {
+        UIScreen top = UIScreenStack.Top;
+
+        // Foco saiu da tela modal: vai ser devolvido neste frame, então não conta como seleção.
+        if (top != null && top.IsModal && !top.Contains(go)) return false;
+
+        // Voltou para o mesmo item que já estava destacado.
+        if (go == _lastFeedbackTarget) return false;
+
+        _lastFeedbackTarget = go;
+        return true;
+    }
+
     private void Awake()
     {
         // Só uma instância roda (o GameManager é persistente; cópias duplicadas são destruídas).
@@ -67,6 +89,8 @@ public class UIFocusKeeper : MonoBehaviour
 
     private static void ClearSelection()
     {
+        _lastFeedbackTarget = null;
+
         var eventSystem = EventSystem.current;
         if (eventSystem == null) return;
 
@@ -84,6 +108,7 @@ public class UIFocusKeeper : MonoBehaviour
     private static void ResetStatics()
     {
         _instance = null;
+        _lastFeedbackTarget = null;
         NavigationMode = false;
         OnNavigationModeChanged = null;
     }

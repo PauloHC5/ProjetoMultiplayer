@@ -64,32 +64,50 @@ public class AudioManager
     }
 
 
+    // Fade/delay da música em andamento. Roda no GameManager (persistente), então sobrevive à troca de cena:
+    // precisa ser cancelado sempre que outra música começa, senão um fade-out antigo zera a música nova.
+    private Coroutine _musicRoutine;
+
+    private void StopMusicRoutine()
+    {
+        if (_musicRoutine == null) return;
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.StopCoroutine(_musicRoutine);
+        _musicRoutine = null;
+    }
+
     public void PlayMusic(AudioClip music, bool bLoop = false, float delay = -1f, float volume = 1f)
     {
+        StopMusicRoutine();
+
         _musicSource.Stop();
         _musicSource.loop = bLoop;
         _musicSource.volume = volume;
         _musicSource.clip = music;
-        
-        if(delay != -1) 
+
+        if(delay != -1)
         {
-            GameManager.Instance.StartCoroutine(PlayMusicWithDelay(delay));
+            _musicRoutine = GameManager.Instance.StartCoroutine(PlayMusicWithDelay(delay));
             return;
         }
-        
+
         _musicSource.Play();
     }
-    
+
     private IEnumerator PlayMusicWithDelay(float delay)
     {
         yield return new WaitForSeconds(delay);
+        _musicRoutine = null;
         _musicSource.Play();
     }
 
     public void StopMusic()
     {
-        if (_musicSource.isPlaying)          
-            _musicSource.Stop();         
+        StopMusicRoutine();
+
+        if (_musicSource.isPlaying)
+            _musicSource.Stop();
     }
 
     public void MusicPause(bool bIsPause = true)
@@ -125,13 +143,16 @@ public class AudioManager
         _musicSource.clip = music;
         _musicSource.Play();
 
-        GameManager.Instance.StartCoroutine(InternalFadeMusic(true, time));
-    }    
+        StopMusicRoutine();
+        _musicRoutine = GameManager.Instance.StartCoroutine(InternalFadeMusic(true, time));
+    }
 
     public void MusicFadeOut(float time)
     {
-        if (_musicSource.isPlaying)
-            GameManager.Instance.StartCoroutine(InternalFadeMusic(false, time));
+        if (!_musicSource.isPlaying) return;
+
+        StopMusicRoutine();
+        _musicRoutine = GameManager.Instance.StartCoroutine(InternalFadeMusic(false, time));
     }
 
     public void SetMixerMusicVolume(float volume)
@@ -205,6 +226,7 @@ public class AudioManager
         }        
 
         _musicSource.volume = targetVolume;
+        _musicRoutine = null;
     }
     
     public void MuteMusicMixer()

@@ -260,7 +260,7 @@ namespace _Game.Scripts.Enemies
             if (data != null && data.Length > 0 && data[0] is double spawnTime)
                 return (float)spawnTime;
 
-            return PhotonNetwork.IsConnected || PhotonNetwork.OfflineMode ? (float)PhotonNetwork.Time : Time.time;
+            return (float)PhotonHandlers.Now();
         }
 
         // ---------------------------------------------------------------------------------
