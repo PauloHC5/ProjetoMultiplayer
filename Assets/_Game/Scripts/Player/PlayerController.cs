@@ -18,6 +18,12 @@ namespace _Game.Scripts.SpaceInvaders
         /// </summary>
         public static event Action OnPausePressed;
 
+        /// <summary>
+        /// Disparado quando o jogador local aperta Chat (Select no gamepad).
+        /// Quem escuta é o UI_Chat, que abre/fecha o chat.
+        /// </summary>
+        public static event Action OnChatPressed;
+
         [SerializeField]
         private PlayerCharacter possessedPlayerCharacter;
 
@@ -79,6 +85,13 @@ namespace _Game.Scripts.SpaceInvaders
         private void OnPause()
         {
             OnPausePressed?.Invoke();
+        }
+
+        // Mensagem enviada pelo PlayerInput para a action "Chat". Com o pause aberto, não faz nada.
+        private void OnChat()
+        {
+            if (UI_PauseMenu.IsOpen) return;
+            OnChatPressed?.Invoke();
         }
 
         private void EightWayMovement(Vector2 direction)

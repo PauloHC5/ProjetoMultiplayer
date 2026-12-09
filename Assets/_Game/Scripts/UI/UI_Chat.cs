@@ -68,6 +68,19 @@ public class UI_Chat : MonoBehaviourPunCallbacks
         _isChatOpen = roomChat.chatObj.activeSelf;
     }
 
+    public override void OnEnable()
+    {
+        base.OnEnable();
+        // Select no gamepad abre/fecha o chat (só leitura: não há teclado virtual no PC).
+        _Game.Scripts.SpaceInvaders.PlayerController.OnChatPressed += ToogleChatUI;
+    }
+
+    public override void OnDisable()
+    {
+        base.OnDisable();
+        _Game.Scripts.SpaceInvaders.PlayerController.OnChatPressed -= ToogleChatUI;
+    }
+
     private void Start()
     {
         if (!PhotonNetwork.InRoom) return;

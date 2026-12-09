@@ -65,7 +65,7 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
 
     private void Update()
     {
-        if(_currentMenuState == MenuState.PressAnyKey && (Keyboard.current.anyKey.wasPressedThisFrame || IsMouseButtonPressed() || TouchPressed()))
+        if(_currentMenuState == MenuState.PressAnyKey && (Keyboard.current.anyKey.wasPressedThisFrame || IsMouseButtonPressed() || TouchPressed() || IsGamepadButtonPressed()))
         {
             ChangeMenuState(MenuState.ModeSelect);
         }
@@ -76,6 +76,24 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
                Mouse.current.rightButton.wasPressedThisFrame ||
                Mouse.current.middleButton.wasPressedThisFrame;
     
+
+    private static bool IsGamepadButtonPressed()
+    {
+        foreach (var gamepad in Gamepad.all)
+        {
+            // Gamepads virtuais (On-Screen Controls) não contam.
+            if (!gamepad.native) continue;
+
+            if (gamepad.buttonSouth.wasPressedThisFrame || gamepad.buttonEast.wasPressedThisFrame ||
+                gamepad.buttonWest.wasPressedThisFrame || gamepad.buttonNorth.wasPressedThisFrame ||
+                gamepad.startButton.wasPressedThisFrame || gamepad.selectButton.wasPressedThisFrame)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     private bool TouchPressed() => 
         Touch.activeTouches.Count > 0 && 
@@ -147,6 +165,19 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
 
     /// <summary>Wrapper não-estático para ligar no OnClick de um Button pelo Inspector.</summary>
     public void PlayOnlineButton() => PlayOnline();
+
+    /// <summary>
+    /// Volta da tela de Login para a escolha de modo (Voltar / B / Esc no Login).
+    /// Só enquanto ainda não começou a conectar no Photon.
+    /// </summary>
+    public void BackToModeSelect()
+    {
+        if (_currentMenuState != MenuState.Login) return;
+        if (PhotonNetwork.NetworkClientState != ClientState.PeerCreated &&
+            PhotonNetwork.NetworkClientState != ClientState.Disconnected) return;
+
+        ChangeMenuState(MenuState.ModeSelect);
+    }
 
     /// <summary>
     /// Entra no modo offline (sem login, sem lobby e sem internet). Cria uma sala local e,

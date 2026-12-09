@@ -389,9 +389,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 5114027443978698640}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 380f69df57c6405e8c5592f3e15c487c, type: 3}
+  m_Script: {fileID: 11500000, guid: 86c9b596426bf734ea03f3dfc6cf20ca, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Game.Scripts.SpaceInvaders.InputDeviceTracker
+  m_EditorClassIdentifier: Assembly-CSharp::VirtualGamepadVisibility
   virtualGamepad: {fileID: 6404998799205885819}
 --- !u!1 &6404998799205885819
 GameObject:

@@ -72,6 +72,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     private bool _bGameIsRunning = false;
     private WaveProgressBar _waveProgressBar;
     private MatchPreparationUI _matchPreparationUI;
+    private UIScreen _startWaveScreen;
 
     private void Awake()
     {
@@ -105,6 +106,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         };
 
         _matchPreparationUI.StartGameButton.onClick.AddListener(StartWave);
+        _matchPreparationUI.StartGameButton.TryGetComponent(out _startWaveScreen);
     }
 
     private void Start()
@@ -146,6 +148,9 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
 
     private void StartWave()
     {
+        // Com outra tela por cima (tutorial, pause...) o botão não pode iniciar a wave.
+        if (_startWaveScreen != null && !_startWaveScreen.IsTop) return;
+
         GameMode.Instance.StartWave();
     }
 

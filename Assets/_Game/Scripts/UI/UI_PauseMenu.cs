@@ -1,7 +1,6 @@
 using _Game.Scripts;
 using _Game.Scripts.SpaceInvaders;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 /// <summary>
 /// Menu de pause da GameScene.
@@ -9,6 +8,9 @@ using UnityEngine.EventSystems;
 /// ou pelo botão de pause na tela.
 /// No modo offline congela o jogo (timeScale = 0); online o jogo continua rodando
 /// (não dá pra pausar a sala para os outros jogadores), só o input do jogador local é bloqueado.
+///
+/// Navegação por gamepad/teclado: Pause Window, Options Window e o Tutorial têm um UIScreen,
+/// que cuida do foco (primeiro botão, voltar para o botão anterior) e do Voltar (B / Esc).
 /// </summary>
 public class UI_PauseMenu : MonoBehaviour
 {
@@ -19,8 +21,6 @@ public class UI_PauseMenu : MonoBehaviour
     [Tooltip("Fundo escuro em tela cheia (pai da janela). Fica desativado quando o menu está fechado.")]
     [SerializeField] private GameObject pauseOverlay;
     [SerializeField] private UIPanelScaleAnimator pauseWindow;
-    [Tooltip("Botão selecionado ao abrir o menu (navegação por gamepad/teclado).")]
-    [SerializeField] private GameObject firstSelected;
 
     [Header("Tutorial")]
     [SerializeField] private UI_Tutorial uiTutorial;
@@ -28,10 +28,6 @@ public class UI_PauseMenu : MonoBehaviour
 
     [Header("Options")]
     [SerializeField] private UIPanelScaleAnimator optionsWindow;
-    [Tooltip("Selecionado ao abrir a janela de Options (gamepad/teclado).")]
-    [SerializeField] private GameObject optionsFirstSelected;
-    [Tooltip("Selecionado ao voltar da janela de Options para o pause.")]
-    [SerializeField] private GameObject optionsButton;
 
     private bool _showingTutorial;
     private bool _showingOptions;
@@ -69,6 +65,10 @@ public class UI_PauseMenu : MonoBehaviour
 
     public void TogglePause()
     {
+        // Esc é "Pause" (gameplay) e também "Cancel" (UI). Este método já trata o Esc,
+        // então o UIScreenStack ignora o Cancel deste frame (senão fecharia e reabriria).
+        UIScreenStack.ConsumeBackThisFrame();
+
         if (!IsOpen)
         {
             Pause();
@@ -137,7 +137,6 @@ public class UI_PauseMenu : MonoBehaviour
 
         // Música volta a tocar enquanto ajusta o volume, pra dar pra ouvir o resultado.
         SetMusicMuted(false);
-        Select(optionsFirstSelected);
     }
 
     public void CloseOptions()
@@ -151,7 +150,6 @@ public class UI_PauseMenu : MonoBehaviour
 
         SetMusicMuted(true);
         pauseWindow.Show();
-        Select(optionsButton);
     }
 
     public void LeaveGame()
@@ -174,13 +172,6 @@ public class UI_PauseMenu : MonoBehaviour
     {
         pauseOverlay.SetActive(true);
         pauseWindow.Show();
-        Select(firstSelected);
-    }
-
-    private static void Select(GameObject target)
-    {
-        if (target != null && EventSystem.current != null)
-            EventSystem.current.SetSelectedGameObject(target);
     }
 
     private void OnPauseWindowHidden()

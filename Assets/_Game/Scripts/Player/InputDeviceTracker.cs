@@ -23,7 +23,8 @@ namespace _Game.Scripts.SpaceInvaders
 
     /// <summary>
     /// Detecta qual tipo de dispositivo o jogador local está usando e avisa quem
-    /// quiser adaptar a interface (ex.: mostrar/esconder o virtual gamepad).
+    /// quiser adaptar a interface (virtual gamepad, tutorial, navegação da UI...).
+    /// Fica no prefab do GameManager (persistente), então existe em todas as cenas.
     ///
     /// Por que não usar só o PlayerInput.currentControlScheme?
     /// O On-Screen Stick/Button funcionam criando um Gamepad VIRTUAL. Quando o jogador
@@ -35,7 +36,7 @@ namespace _Game.Scripts.SpaceInvaders
     {
         public static InputDeviceTracker Local { get; private set; }
 
-        /// <summary>Disparado quando o tracker do jogador local passa a existir (ele nasce com o PlayerController).</summary>
+        /// <summary>Disparado quando o tracker passa a existir (ele nasce com o GameManager, antes da primeira cena).</summary>
         public static event Action<InputDeviceTracker> OnLocalTrackerReady;
 
         public InputDeviceType CurrentDevice { get; private set; }
@@ -49,23 +50,22 @@ namespace _Game.Scripts.SpaceInvaders
         /// </summary>
         public event Action<InputDeviceType> OnDeviceChanged;
 
-        [Tooltip("Virtual gamepad (On-Screen Stick/Buttons). Fica visível só quando o input é Touch.")]
-        [SerializeField] private GameObject virtualGamepad;
-
         private IDisposable _anyButtonListener;
 
         private void Awake()
         {
+            // Cópia duplicada do GameManager (ex.: a instância colocada na MenuScene), que vai ser destruída.
+            if (Local != null && Local != this)
+            {
+                enabled = false;
+                return;
+            }
+
             Local = this;
             CurrentDevice = GuessCurrentDevice(out GamepadStyle style);
             CurrentGamepadStyle = style;
 
             OnLocalTrackerReady?.Invoke(this);
-        }
-
-        private void Start()
-        {
-            RefreshVirtualGamepad();
         }
 
         private void OnEnable()
@@ -113,7 +113,7 @@ namespace _Game.Scripts.SpaceInvaders
             }
         }
 
-        private void Update()
+        private void LateUpdate()
         {
             // Redundância para o toque: garante a detecção mesmo que o evento
             // de "any button" não chegue para o Touchscreen nesta plataforma.
@@ -166,17 +166,7 @@ namespace _Game.Scripts.SpaceInvaders
 
             CurrentDevice = deviceType;
             CurrentGamepadStyle = gamepadStyle;
-            RefreshVirtualGamepad();
             OnDeviceChanged?.Invoke(deviceType);
-        }
-
-        private void RefreshVirtualGamepad()
-        {
-            if (virtualGamepad == null) return;
-
-            bool visible = CurrentDevice == InputDeviceType.Touch;
-            if (virtualGamepad.activeSelf != visible)
-                virtualGamepad.SetActive(visible);
         }
 
         /// <summary>

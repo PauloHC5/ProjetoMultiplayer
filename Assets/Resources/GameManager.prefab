@@ -12,6 +12,9 @@ GameObject:
   - component: {fileID: 5736203607194597682}
   - component: {fileID: 872042203241412623}
   - component: {fileID: 7953362111992532004}
+  - component: {fileID: 6483470161397901658}
+  - component: {fileID: 5262905333978173747}
+  - component: {fileID: 7679468877306391372}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -254,3 +257,40 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &6483470161397901658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3870946912064827761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 380f69df57c6405e8c5592f3e15c487c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Game.Scripts.SpaceInvaders.InputDeviceTracker
+--- !u!114 &5262905333978173747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3870946912064827761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c45205ad81bcf3347b2f8eb7aac9d522, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIScreenStack
+--- !u!114 &7679468877306391372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3870946912064827761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e88f8fd3d868d5f4e8e7b1ef8260f01d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFocusKeeper
+  mouseMoveThreshold: 3

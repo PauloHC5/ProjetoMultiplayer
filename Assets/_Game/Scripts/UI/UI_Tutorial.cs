@@ -57,13 +57,23 @@ public class UI_Tutorial : MonoBehaviour
     private InputDeviceTracker _tracker;
     private TutorialInput _currentInput;
     private bool _hasAppliedInput;
+    private UIPanelScaleAnimator _tutorialPanel;
 
     private void Awake()
     {
         _currentInput = GuessInput();
 
-        // O InputDeviceTracker fica no PlayerController, que pode nascer depois do tutorial.
-        // (Evento estático em vez de Update: este componente fica desabilitado na cena.)
+        if (tutorialAnimator == null && tutorialWindow != null)
+            tutorialAnimator = tutorialWindow.GetComponentInChildren<Animator>(true);
+
+        // O Animator fica no painel do tutorial, que é desativado ao fechar. Um Animator
+        // reativado volta os parâmetros ao padrão (InputType = 0 = teclado), então o input
+        // precisa ser reaplicado toda vez que o painel abre (inclusive reabrindo pelo pause).
+        if (tutorialAnimator != null && tutorialAnimator.TryGetComponent(out _tutorialPanel))
+            _tutorialPanel.beginShow.AddListener(ReapplyInput);
+
+        // O InputDeviceTracker é global (GameManager); o evento cobre o caso de ele ainda não existir.
+        // (Evento em vez de Update: este componente fica desabilitado na cena.)
         InputDeviceTracker.OnLocalTrackerReady += BindTracker;
         if (InputDeviceTracker.Local != null) BindTracker(InputDeviceTracker.Local);
 
@@ -82,6 +92,12 @@ public class UI_Tutorial : MonoBehaviour
     {
         InputDeviceTracker.OnLocalTrackerReady -= BindTracker;
         if (_tracker != null) _tracker.OnDeviceChanged -= OnDeviceChanged;
+        if (_tutorialPanel != null) _tutorialPanel.beginShow.RemoveListener(ReapplyInput);
+    }
+
+    private void ReapplyInput()
+    {
+        ApplyInput(_tracker != null ? FromTracker(_tracker) : _currentInput, force: true);
     }
 
     // O tutorial é reaberto pelo menu de pause (UI_PauseMenu).
@@ -120,14 +136,42 @@ public class UI_Tutorial : MonoBehaviour
 
         _currentInput = input;
 
-        // Só dá pra trocar o estado com a janela ativa; ao abrir ela reaplica (ShowTutorial).
+        ApplyTexts(input);
+
+        // Só dá pra trocar o estado com o Animator ativo. Se ainda não estiver (painel fechado),
+        // NÃO marca como aplicado: o painel reaplica ao abrir (beginShow -> ReapplyInput).
         if (tutorialWindow == null || !tutorialWindow.activeInHierarchy) return;
+        if (tutorialAnimator == null || !tutorialAnimator.isActiveAndEnabled) return;
 
         _hasAppliedInput = true;
 
         // As transições (Any State -> estado de cada input) ficam no Animator Controller.
-        if (tutorialAnimator != null && tutorialAnimator.isActiveAndEnabled)
-            tutorialAnimator.SetInteger(_inputTypeParameter, (int)input);
+        tutorialAnimator.SetInteger(_inputTypeParameter, (int)input);
+    }
+
+    private void ApplyTexts(TutorialInput input)
+    {
+        if (movementTutorialText == null || shootingTutorialText == null) return;
+
+        switch (input)
+        {
+            case TutorialInput.Touch:
+                movementTutorialText.text = movementTutorialTouch;
+                shootingTutorialText.text = shootingTutorialTouch;
+                break;
+            case TutorialInput.Xbox:
+                movementTutorialText.text = movementTutorialXbox;
+                shootingTutorialText.text = shootingTutorialXbox;
+                break;
+            case TutorialInput.PlayStation:
+                movementTutorialText.text = movementTutorialPlayStation;
+                shootingTutorialText.text = shootingTutorialPlayStation;
+                break;
+            default:
+                movementTutorialText.text = movementTutorialKeyboardMouse;
+                shootingTutorialText.text = shootingTutorialKeyboardMouse;
+                break;
+        }
     }
 
     private TutorialInput FromTracker(InputDeviceTracker tracker)
@@ -135,35 +179,16 @@ public class UI_Tutorial : MonoBehaviour
         switch (tracker.CurrentDevice)
         {
             case InputDeviceType.Touch:
-                movementTutorialText.text = movementTutorialTouch;
-                shootingTutorialText.text = shootingTutorialTouch;
                 return TutorialInput.Touch;
             case InputDeviceType.Gamepad:
-                return CheckGamepadType(tracker);
+                return tracker.CurrentGamepadStyle == GamepadStyle.PlayStation
+                    ? TutorialInput.PlayStation
+                    : TutorialInput.Xbox;
             default:
                 return TutorialInput.KeyboardMouse;
         }
     }
     
-    private TutorialInput CheckGamepadType(InputDeviceTracker tracker)
-    {
-        if (tracker.CurrentDevice != InputDeviceType.Gamepad) return TutorialInput.KeyboardMouse;
-
-        TutorialInput input = tracker.CurrentGamepadStyle == GamepadStyle.PlayStation
-            ? TutorialInput.PlayStation
-            : TutorialInput.Xbox;
-
-        movementTutorialText.text = input == TutorialInput.PlayStation
-            ? movementTutorialPlayStation
-            : movementTutorialXbox;
-
-        shootingTutorialText.text = input == TutorialInput.PlayStation
-            ? shootingTutorialPlayStation
-            : shootingTutorialXbox;
-        
-        return input;
-    }
-
     private static TutorialInput GuessInput()
     {
         // Antes do jogador local existir: mesmo palpite do tracker (controle conectado,

@@ -4,10 +4,17 @@ using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
+/// <summary>
+/// Animação de escala dos botões. Reage ao mouse/toque (hover e clique) e também à
+/// navegação por gamepad/teclado: cresce quando o botão é selecionado (só no modo
+/// navegação do UIFocusKeeper) e toca a animação de clique no Submit (A / Enter).
+/// </summary>
 [RequireComponent(typeof(RectTransform))]
 public class UIButtonScaleAnimator : MonoBehaviour,
-    IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+    IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler,
+    ISelectHandler, IDeselectHandler, ISubmitHandler
 {
     [Serializable]
     private enum ButtonOnClickAction
@@ -35,7 +42,7 @@ public class UIButtonScaleAnimator : MonoBehaviour,
 
     [Header("Events")]
     
-    [Tooltip("Invoked when the pointer enters the button.")]
+    [Tooltip("Invoked when the pointer enters the button or it gets selected by gamepad/keyboard.")]
     public UnityEvent onPointerEnter;
     
     [Tooltip("Invoked when the scale down to zero finishes.")]
@@ -44,16 +51,26 @@ public class UIButtonScaleAnimator : MonoBehaviour,
     private RectTransform _rectTransform;
     private Coroutine _currentRoutine;
     private bool _clicked;
-    private bool Interactable => GetComponent<UnityEngine.UI.Button>()?.interactable ?? true;
+    private bool _hovered;
+    private bool _selected;
+    private Selectable _selectable;
+
+    private bool Interactable => _selectable == null || _selectable.IsInteractable();
+
+    // Destacado = mouse em cima OU selecionado pela navegação (gamepad/teclado).
+    private bool Highlighted => _hovered || (_selected && UIFocusKeeper.NavigationMode);
 
     private void Awake()
     {
         _rectTransform = GetComponent<RectTransform>();
+        TryGetComponent(out _selectable);
     }
 
     private void OnEnable()
     {
         _clicked = false;
+        _hovered = false;
+        _selected = false;
         _rectTransform.localScale = scaleUpOnEnable ? Vector3.zero : normalScale;
         
         if(scaleUpOnEnable) ScaleTo(normalScale, hoverDuration);
@@ -66,6 +83,7 @@ public class UIButtonScaleAnimator : MonoBehaviour,
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        _hovered = true;
         if (_clicked || !Interactable) return;
         ScaleTo(hoverScale, hoverDuration);
         onPointerEnter?.Invoke();
@@ -73,15 +91,47 @@ public class UIButtonScaleAnimator : MonoBehaviour,
 
     public void OnPointerExit(PointerEventData eventData)
     {
+        _hovered = false;
         if (_clicked) return;
-        ScaleTo(normalScale, hoverDuration);
-        
+        RefreshHighlight();
+    }
+
+    public void OnSelect(BaseEventData eventData)
+    {
+        _selected = true;
+        if (_clicked || !Interactable || !UIFocusKeeper.NavigationMode) return;
+        ScaleTo(hoverScale, hoverDuration);
+        onPointerEnter?.Invoke();
+    }
+
+    public void OnDeselect(BaseEventData eventData)
+    {
+        _selected = false;
+        if (_clicked) return;
+        RefreshHighlight();
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (_clicked || eventData.button != PointerEventData.InputButton.Left) return;
-        
+        if (eventData.button != PointerEventData.InputButton.Left) return;
+        PlayClickAnimation();
+    }
+
+    // A (gamepad) / Enter (teclado) no botão selecionado = clique.
+    public void OnSubmit(BaseEventData eventData)
+    {
+        PlayClickAnimation();
+    }
+
+    private void RefreshHighlight()
+    {
+        ScaleTo(Highlighted && Interactable ? hoverScale : normalScale, hoverDuration);
+    }
+
+    private void PlayClickAnimation()
+    {
+        if (_clicked) return;
+
         switch (onClickAction)
         {
             case ButtonOnClickAction.ShrinkButton:
@@ -98,7 +148,7 @@ public class UIButtonScaleAnimator : MonoBehaviour,
     public void ResetButton()
     {
         _clicked = false;
-        ScaleTo(normalScale, hoverDuration);
+        RefreshHighlight();
     }
     
     public void ShrinkButton()
@@ -148,5 +198,8 @@ public class UIButtonScaleAnimator : MonoBehaviour,
         {
             _clicked = false; // Reset clicked state after pulse animation
         });
+
+        // Continua destacado se ainda estiver selecionado/com o mouse em cima.
+        if (Highlighted) ScaleTo(hoverScale, hoverDuration);
     }
 }

@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18960c1c4f1340547a733c83651a0804, type: 3}
+  m_Name: Gamepad Icon Set
+  m_EditorClassIdentifier: Assembly-CSharp::GamepadIconSet
+  xboxIcons:
+    _serializedList:
+    - Key: 0
+      Value: {fileID: -7850995818408221552, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 1
+      Value: {fileID: -4058091066114276650, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 2
+      Value: {fileID: -1356340037017673980, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 3
+      Value: {fileID: 543780927353116354, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 10
+      Value: {fileID: -7053747943567524360, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 11
+      Value: {fileID: 14867226631575669, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 12
+      Value: {fileID: -1502363266301665155, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 13
+      Value: {fileID: -2470384026160010129, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 20
+      Value: {fileID: 1325222453433981106, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 21
+      Value: {fileID: 5199342002735025623, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 22
+      Value: {fileID: 6642033574479130085, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 30
+      Value: {fileID: -518200284295566635, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 31
+      Value: {fileID: -2404472382202840236, guid: 5729e7989670196458bb6554f79c2d89, type: 3}
+    - Key: 32
+      Value: {fileID: 1362808042894761293, guid: 5729e7989670196458bb6554f79c2d89, type: 3}
+    - Key: 33
+      Value: {fileID: -2569001425490306909, guid: 5729e7989670196458bb6554f79c2d89, type: 3}
+    - Key: 34
+      Value: {fileID: -6178537136832841832, guid: 5729e7989670196458bb6554f79c2d89, type: 3}
+    - Key: 40
+      Value: {fileID: -942798251691451531, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 41
+      Value: {fileID: 6916299273732646507, guid: 5729e7989670196458bb6554f79c2d89, type: 3}
+    - Key: 42
+      Value: {fileID: 6415648875181850594, guid: 5729e7989670196458bb6554f79c2d89, type: 3}
+    - Key: 43
+      Value: {fileID: 462576140759603186, guid: 5729e7989670196458bb6554f79c2d89, type: 3}
+    - Key: 44
+      Value: {fileID: 6966748165851541495, guid: 5729e7989670196458bb6554f79c2d89, type: 3}
+    - Key: 45
+      Value: {fileID: 7764095435906448896, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 50
+      Value: {fileID: -8355158226391393138, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+    - Key: 51
+      Value: {fileID: -4151624129846953985, guid: 5729e7989670196458bb6554f79c2d89, type: 3}
+    - Key: 52
+      Value: {fileID: -7694405120621190676, guid: 5729e7989670196458bb6554f79c2d89, type: 3}
+    - Key: 53
+      Value: {fileID: 6661408917584463942, guid: 5729e7989670196458bb6554f79c2d89, type: 3}
+    - Key: 54
+      Value: {fileID: 4842361842932569637, guid: 5729e7989670196458bb6554f79c2d89, type: 3}
+    - Key: 55
+      Value: {fileID: 7644065906789865157, guid: 85a328c0e55bafd42861fde35050f68f, type: 3}
+  playStationIcons:
+    _serializedList:
+    - Key: 0
+      Value: {fileID: 5911142349004566695, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 1
+      Value: {fileID: -1227583613941237796, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 2
+      Value: {fileID: 8043377405654114538, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 3
+      Value: {fileID: -4287120835402471183, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 10
+      Value: {fileID: 169777276690403327, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 11
+      Value: {fileID: -3149398754524960725, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 12
+      Value: {fileID: 8046666303347803746, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 13
+      Value: {fileID: 7621944756159366357, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 20
+      Value: {fileID: 6646128991653817193, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 21
+      Value: {fileID: 5312623537311881242, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 22
+      Value: {fileID: 2254929390820986809, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 30
+      Value: {fileID: 589657600704993647, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 31
+      Value: {fileID: 9071285227026324307, guid: a1d55104461371f428db48c598202ae7, type: 3}
+    - Key: 32
+      Value: {fileID: -7398375654623493047, guid: a1d55104461371f428db48c598202ae7, type: 3}
+    - Key: 33
+      Value: {fileID: -1638629453712748351, guid: a1d55104461371f428db48c598202ae7, type: 3}
+    - Key: 34
+      Value: {fileID: -3995107306675719762, guid: a1d55104461371f428db48c598202ae7, type: 3}
+    - Key: 40
+      Value: {fileID: 1023331452591439381, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 41
+      Value: {fileID: -5025918598626206007, guid: a1d55104461371f428db48c598202ae7, type: 3}
+    - Key: 42
+      Value: {fileID: 8210473397056504226, guid: a1d55104461371f428db48c598202ae7, type: 3}
+    - Key: 43
+      Value: {fileID: 6518782919579370887, guid: a1d55104461371f428db48c598202ae7, type: 3}
+    - Key: 44
+      Value: {fileID: -5585882626777576215, guid: a1d55104461371f428db48c598202ae7, type: 3}
+    - Key: 45
+      Value: {fileID: 8564099245226807277, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 50
+      Value: {fileID: 8877789030058471475, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
+    - Key: 51
+      Value: {fileID: -6271245096253580239, guid: a1d55104461371f428db48c598202ae7, type: 3}
+    - Key: 52
+      Value: {fileID: 7068949903001812979, guid: a1d55104461371f428db48c598202ae7, type: 3}
+    - Key: 53
+      Value: {fileID: -7984302889443166603, guid: a1d55104461371f428db48c598202ae7, type: 3}
+    - Key: 54
+      Value: {fileID: 7012729307366152774, guid: a1d55104461371f428db48c598202ae7, type: 3}
+    - Key: 55
+      Value: {fileID: 3527461519241944356, guid: 2fb6bc73901b3e5449e91265b1aed574, type: 3}
