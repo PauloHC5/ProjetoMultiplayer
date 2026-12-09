@@ -399,6 +399,37 @@ namespace _Game.Scripts
             photonView.RPC(nameof(RpcReplicatePlayerCharactersAlive), newPlayer, _playerCharactersAlive);
         }
 
+        public override void OnPlayerLeftRoom(Player otherPlayer)
+        {
+            // Quando o master sai, o novo master já é o MasterClient aqui.
+            if (!PhotonNetwork.IsMasterClient || PhotonNetwork.CurrentRoom == null) return;
+
+            // Quem saiu não decrementa o próprio contador, então corrige aqui:
+            // não pode haver mais personagens vivos do que jogadores restantes com vidas.
+            int playersWithLives = PhotonNetwork.CurrentRoom.Players.Values.Count(p => !IsPlayerOutOfLives(p));
+            if (_playerCharactersAlive > playersWithLives)
+                SetPlayerCharactersAlive(playersWithLives);
+
+            CheckIfAllPlayersAreOutOfLives();
+        }
+
+        /// <summary>
+        /// Só o master decide. Dá game over se nenhum jogador que continua na sala tem vidas.
+        /// </summary>
+        private void CheckIfAllPlayersAreOutOfLives()
+        {
+            if (!PhotonNetwork.IsMasterClient || PhotonNetwork.CurrentRoom == null) return;
+            if (_currentGameState != GameState.InProgress) return;
+
+            bool anyPlayerWithLives = PhotonNetwork.CurrentRoom.Players.Values.Any(p => !IsPlayerOutOfLives(p));
+            if (anyPlayerWithLives) return;
+
+            if (bDebugMode)
+                Debug.Log("GameMode.CheckIfAllPlayersAreOutOfLives: no player with lives left in the room -> Game Over");
+
+            _photonView.RPC(nameof(RpcGameOver), RpcTarget.All, GameOverReason.AllPlayersDied);
+        }
+
         [PunRPC]
         private void RpcReplicateWaveStatus(int waveNumber, int hordesSpawned)
         {
@@ -671,6 +702,12 @@ namespace _Game.Scripts
             {
                 OnScoreChanged?.Invoke();
             }
+
+            // Alguém ficou sem vidas: o master confere se ainda resta alguém com vidas.
+            if (changedProps.ContainsKey(PlayerOutOfLivesKey))
+            {
+                CheckIfAllPlayersAreOutOfLives();
+            }
         }
 
         private void OnMosquitosReachedLimit()
@@ -692,8 +729,10 @@ namespace _Game.Scripts
 
             OnPlayerCharacterSpawned = null;
 
-            CurrentLives = 0;
+            // Estado primeiro: zerar as vidas dispara OnPlayerPropertiesUpdate -> CheckIfAllPlayersAreOutOfLives,
+            // que não pode gerar um segundo game over com o motivo errado.
             _currentGameState = GameState.GameOver;
+            CurrentLives = 0;
 
             if (!PhotonNetwork.IsMasterClient) return;
 
@@ -721,11 +760,12 @@ namespace _Game.Scripts
             if(CurrentLives <= 0)
                 _photonView.RPC(nameof(RpcOnPlayerOutOfLives), RpcTarget.All);
 
-            if (_playerCharactersAlive <= 0 && CurrentLives <= 0 && _currentGameState != GameState.GameOver)
-            {
-                _photonView.RPC(nameof(RpcGameOver), RpcTarget.All, GameOverReason.AllPlayersDied);
-                return;
-            }
+            // A decisão de game over é do master (também chamada em OnPlayerPropertiesUpdate/OnPlayerLeftRoom).
+            // CurrentLives já atualizou a propriedade PlayerOutOfLives do jogador local, então se o local
+            // for o master (ou estiver offline) a checagem já vê o valor novo.
+            CheckIfAllPlayersAreOutOfLives();
+
+            if (_currentGameState == GameState.GameOver) return;
 
             StartCoroutine(PlayerDeathCooldown());
         }
