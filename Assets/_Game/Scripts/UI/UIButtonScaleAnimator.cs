@@ -38,7 +38,10 @@ public class UIButtonScaleAnimator : MonoBehaviour,
     [SerializeField] private float clickDuration = 0.2f;
     [SerializeField] private AnimationCurve curve = AnimationCurve.EaseInOut(0, 0, 1, 1);
     [SerializeField] private bool ignoreTimeScale = true;
+    
+    [Header("Scale on Enable")]
     [SerializeField] private bool scaleUpOnEnable = true;
+    [SerializeField] private float scaleUpDuration = 0.3f;
 
     [Header("Events")]
     
@@ -47,6 +50,12 @@ public class UIButtonScaleAnimator : MonoBehaviour,
     
     [Tooltip("Invoked when the scale down to zero finishes.")]
     public UnityEvent onClickAnimationFinished;
+    
+    [Tooltip("Invoked when the scale up to normal scale starts.")]
+    public UnityEvent onScaleUpStarted;
+    
+    [Tooltip("Invoked when the scale up to normal scale finishes.")]
+    public UnityEvent onScaleUpFinished;
 
     private RectTransform _rectTransform;
     private Coroutine _currentRoutine;
@@ -73,7 +82,11 @@ public class UIButtonScaleAnimator : MonoBehaviour,
         _selected = false;
         _rectTransform.localScale = scaleUpOnEnable ? Vector3.zero : normalScale;
         
-        if(scaleUpOnEnable) ScaleTo(normalScale, hoverDuration);
+        if(scaleUpOnEnable)
+        {
+            onScaleUpStarted?.Invoke();
+            ScaleTo(normalScale, scaleUpDuration, () => onScaleUpFinished?.Invoke());
+        }
     }
 
     private void OnDisable()
