@@ -210,6 +210,97 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &25807247
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 25807248}
+  - component: {fileID: 25807249}
+  m_Layer: 0
+  m_Name: GramaFinalMelhorada (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &25807248
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 25807247}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 29.1, y: 9.1956, z: 0}
+  m_LocalScale: {x: 3.66909, y: 3.9626174, z: 3.66909}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 333494141}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &25807249
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 25807247}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 27d07225593e15b43a3c8ef93ef173a6, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.8352941}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 14.47, y: 10.87}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &55195122
 GameObject:
   m_ObjectHideFlags: 0
@@ -586,6 +677,97 @@ SpriteRenderer:
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 2.625, y: 2}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+--- !u!1 &127712684
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 127712685}
+  - component: {fileID: 127712686}
+  m_Layer: 0
+  m_Name: GramaFinalMelhorada (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &127712685
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127712684}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -84.8, y: 9.164, z: 0}
+  m_LocalScale: {x: 3.66909, y: 3.9567468, z: 3.66909}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 333494141}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &127712686
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127712684}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 27d07225593e15b43a3c8ef93ef173a6, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.8352941}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 14.47, y: 10.87}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1405,6 +1587,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1436239653}
+  - {fileID: 25807248}
+  - {fileID: 127712685}
   - {fileID: 1244289888}
   - {fileID: 1263572572}
   - {fileID: 1723970345}
@@ -7397,8 +7581,8 @@ Transform:
   m_GameObject: {fileID: 1436239651}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -25.4104, y: 8.730389, z: 0}
-  m_LocalScale: {x: 6.519562, y: 4.3016, z: 1}
+  m_LocalPosition: {x: -27.7929, y: 9.2379, z: 0}
+  m_LocalScale: {x: 4.232206, y: 3.9703224, z: 3.66909}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 333494141}
@@ -8629,9 +8813,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.15, y: 1.15, z: 1}
-  usePressedScale: 0
-  pressedScale: {x: 0.9, y: 0.9, z: 1}
-  pressDuration: 0.08
   onClickAction: 1
   pulseScale: {x: 1.2, y: 1.2, z: 1}
   hoverDuration: 0.15
@@ -8661,6 +8842,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 1
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -11179,9 +11363,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.15, y: 1.15, z: 1}
-  usePressedScale: 0
-  pressedScale: {x: 0.9, y: 0.9, z: 1}
-  pressDuration: 0.08
   onClickAction: 2
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -11211,6 +11392,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 0
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -11693,9 +11877,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.08, y: 1.08, z: 1}
-  usePressedScale: 0
-  pressedScale: {x: 0.9, y: 0.9, z: 1}
-  pressDuration: 0.08
   onClickAction: 2
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -11725,6 +11906,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 0
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -11898,9 +12082,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.08, y: 1.08, z: 1}
-  usePressedScale: 0
-  pressedScale: {x: 0.9, y: 0.9, z: 1}
-  pressDuration: 0.08
   onClickAction: 2
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -11930,6 +12111,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 0
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -12103,9 +12287,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.08, y: 1.08, z: 1}
-  usePressedScale: 0
-  pressedScale: {x: 0.9, y: 0.9, z: 1}
-  pressDuration: 0.08
   onClickAction: 2
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -12135,6 +12316,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 0
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -12308,9 +12492,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.08, y: 1.08, z: 1}
-  usePressedScale: 0
-  pressedScale: {x: 0.9, y: 0.9, z: 1}
-  pressDuration: 0.08
   onClickAction: 2
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -12340,6 +12521,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 0
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -15562,9 +15746,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.08, y: 1.08, z: 1}
-  usePressedScale: 0
-  pressedScale: {x: 0.9, y: 0.9, z: 1}
-  pressDuration: 0.08
   onClickAction: 2
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -15594,6 +15775,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 0
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -15919,9 +16103,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.06, y: 1.06, z: 1}
-  usePressedScale: 0
-  pressedScale: {x: 0.9, y: 0.9, z: 1}
-  pressDuration: 0.08
   onClickAction: 0
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -15951,6 +16132,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 0
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -15991,9 +16175,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.06, y: 1.06, z: 1}
-  usePressedScale: 0
-  pressedScale: {x: 0.9, y: 0.9, z: 1}
-  pressDuration: 0.08
   onClickAction: 0
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -16023,6 +16204,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 0
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -16145,9 +16329,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 0.26, y: 0.26, z: 0.26}
   hoverScale: {x: 0.35, y: 0.35, z: 0.35}
-  usePressedScale: 0
-  pressedScale: {x: 0.9, y: 0.9, z: 1}
-  pressDuration: 0.08
   onClickAction: 1
   pulseScale: {x: 1.2, y: 1.2, z: 1}
   hoverDuration: 0.15
@@ -16177,6 +16358,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 0
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 1
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -16241,9 +16425,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.06, y: 1.06, z: 1}
-  usePressedScale: 0
-  pressedScale: {x: 0.9, y: 0.9, z: 1}
-  pressDuration: 0.08
   onClickAction: 0
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -16273,6 +16454,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 0
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -16313,7 +16497,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2339758686773344572, guid: ce6b662f03598314fa9c44f9302c4472, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -242.17418
+      value: -242.17416
       objectReference: {fileID: 0}
     - target: {fileID: 2858882312126067202, guid: ce6b662f03598314fa9c44f9302c4472, type: 3}
       propertyPath: m_Pivot.x
