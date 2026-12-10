@@ -122,12 +122,13 @@ namespace PixeLadder.EasyTransition
         /// <summary>
         /// Plays a transition without loading a scene. Executes a custom C# Action (like teleportation) at the midpoint.
         /// </summary>
-        public void PlayTransition(Action onMidPoint = null, TransitionEffect effect = null)
+        /// <param name="holdUntil">Optional condition: after the midpoint, the screen stays covered until it returns true.</param>
+        public void PlayTransition(Action onMidPoint = null, TransitionEffect effect = null, Func<bool> holdUntil = null)
         {
-            StartTransitionRoutine(null, -1, onMidPoint, effect);
+            StartTransitionRoutine(null, -1, onMidPoint, effect, holdUntil);
         }
 
-        private void StartTransitionRoutine(string sceneName, int sceneIndex, Action midPointAction, TransitionEffect effect)
+        private void StartTransitionRoutine(string sceneName, int sceneIndex, Action midPointAction, TransitionEffect effect, Func<bool> holdUntil = null)
         {
             if (IsTransitioning) return;
 
@@ -138,10 +139,10 @@ namespace PixeLadder.EasyTransition
                 return;
             }
 
-            StartCoroutine(TransitionRoutine(sceneName, sceneIndex, midPointAction, usedEffect));
+            StartCoroutine(TransitionRoutine(sceneName, sceneIndex, midPointAction, usedEffect, holdUntil));
         }
 
-        private IEnumerator TransitionRoutine(string sceneName, int sceneIndex, Action midPointAction, TransitionEffect effect)
+        private IEnumerator TransitionRoutine(string sceneName, int sceneIndex, Action midPointAction, TransitionEffect effect, Func<bool> holdUntil)
         {
             IsTransitioning = true;
             transitionImageInstance.gameObject.SetActive(true);
@@ -169,6 +170,9 @@ namespace PixeLadder.EasyTransition
 
             // Hide potential load-flashes by scaling the black screen massively
             transitionImageInstance.rectTransform.sizeDelta = new Vector2(6000f, 6000f);
+            
+            // --- MIDPOINT ---
+            midPointAction?.Invoke();
 
             // --- SCENE LOAD ---
             if (!string.IsNullOrEmpty(sceneName) || sceneIndex >= 0)
@@ -183,8 +187,9 @@ namespace PixeLadder.EasyTransition
                 UpdateVRCamera();
             }
 
-            // --- MIDPOINT ---
-            midPointAction?.Invoke();
+            // Mantém a tela coberta até a condição externa ser cumprida (ex.: cena nova carregada)
+            if (holdUntil != null)
+                yield return new WaitUntil(holdUntil);
 
             if (effect.MiddleDelay > 0)
                 yield return new WaitForSecondsRealtime(effect.MiddleDelay);

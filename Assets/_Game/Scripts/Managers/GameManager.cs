@@ -51,37 +51,42 @@ public class GameManager : IPersistentSinglenton<GameManager>
     // Ponto único de entrada para trocar de cena
     public void LoadScene(string name)
     {
-        StartCoroutine(LoadSceneRoutine(name));
-    }
-    
-    private IEnumerator LoadSceneRoutine(string name)
-    {
-        bool reachedMidPoint = false;
-
-        SceneTransitioner.Instance.PlayTransition(() =>
+        // Dentro da sala só o MasterClient decide a cena; os demais seguem via
+        // AutomaticallySyncScene. Checado ANTES da transição, senão a tela
+        // ficaria coberta esperando uma cena que nunca vem.
+        if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient)
         {
-            reachedMidPoint = true;
-        });
+            Debug.LogWarning("Apenas o MasterClient pode trocar de cena dentro da sala.");
+            return;
+        }
 
-        yield return new WaitUntil(() => reachedMidPoint);
+        // O PlayTransition é ignorado se já houver uma transição em andamento;
+        // sai antes para não deixar o callback inscrito à toa.
+        if (SceneTransitioner.Instance.IsTransitioning) return;
+
+        bool loaded = false;
+        Action<string> onLoaded = null;
         
-        if (PhotonNetwork.InRoom)
+        // Callback para quando a cena terminar de carregar (local ou via Photon)
+        onLoaded = sceneName =>
         {
-            // Dentro da sala só o MasterClient decide a cena;
-            // os demais seguem via AutomaticallySyncScene
-            if (!PhotonNetwork.IsMasterClient)
-            {
-                Debug.LogWarning("Apenas o MasterClient pode trocar de cena dentro da sala.");
-                yield break;
-            }
+            if (sceneName != name) return; // ignora cenas que não são a que estamos carregando
+            loaded = true;
+            UnregisterOnLoadedScene(onLoaded); // remove o callback depois de usado
+        };
+        
+        RegisterOnLoadedScene(onLoaded);
 
-            PhotonNetwork.LoadLevel(name);
-        }
-        else
-        {
-            // Offline / menu / lobby: carregamento local normal
-            SceneManager.LoadSceneAsync(name, LoadSceneMode.Single);
-        }
+        SceneTransitioner.Instance.PlayTransition(
+            onMidPoint: () =>
+            {
+                if (PhotonNetwork.InRoom)
+                    PhotonNetwork.LoadLevel(name);
+                else
+                    // Offline / menu / lobby: carregamento local normal
+                    SceneManager.LoadSceneAsync(name, LoadSceneMode.Single);
+            },
+            holdUntil: () => loaded);
     }
 
     // Roda em TODOS os clients, não importa quem iniciou o load
