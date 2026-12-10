@@ -26,6 +26,11 @@ public class LissajousCurveTestScript : MonoBehaviour
         transform.localPosition = lissajousCurve.Calculate(transform, GetTime());
     }
     
+    private void OnDestroy()
+    {
+        lissajousCurve.OnDestroy();
+    }
+
     private double GetTime()
     {
         return PhotonNetwork.IsConnected ? PhotonNetwork.Time : Time.timeAsDouble;

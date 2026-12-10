@@ -19,7 +19,13 @@ namespace _Game.Scripts.Enemies
         
         [Header("Lissajous Curve Settings")]
         [SerializeField] protected LissajousCurve lissajousCurve;
-        
+
+        [Header("Flying Animation (Flipbook)")]
+        [Tooltip("Troca os sprites direto, sem Animator. Vazio = não anima (ex.: Rainha, que usa Animator próprio).")]
+        [SerializeField] protected SpriteRenderer spriteRenderer;
+        [SerializeField] protected Sprite[] flyingFrames;
+        [SerializeField] protected float flyingFramesPerSecond = 40f;
+
         [Header("Debug")]
         public bool bDebugLogs;
         [ShowIf("bDebugLogs")] public Vector2 debugGoToPosition;
@@ -36,6 +42,8 @@ namespace _Game.Scripts.Enemies
         protected Rigidbody2D Rigidbody2D;
         private float _positionInterpolationDurationCached;
         protected bool _movingFromDengueSource = false;
+        private float _flyingFrameTimeOffset;
+        private int _currentFlyingFrame = -1;
 
         public MosquitoType Type => type;
         public MosquitoZigZagMovement MosquitoZigZagMovement => zigZagMovement;
@@ -57,10 +65,15 @@ namespace _Game.Scripts.Enemies
             
             AnchorPos = transform.localPosition;
             MoveStartPos = AnchorPos;
+
+            // Cada mosquito começa num ponto diferente do ciclo, pra horda não bater as asas em sincronia.
+            _flyingFrameTimeOffset = UnityEngine.Random.value;
         }
 
         protected virtual void Update()
         {
+            UpdateFlyingAnimation();
+
             double now = PhotonHandlers.Now();
             Action arrivedCallback = null;
         
@@ -91,6 +104,23 @@ namespace _Game.Scripts.Enemies
             arrivedCallback?.Invoke();
         }
         
+        // Time.time respeita o Time.timeScale, então a animação congela junto com o jogo pausado (igual ao Animator).
+        private void UpdateFlyingAnimation()
+        {
+            if (flyingFrames == null || flyingFrames.Length == 0 || spriteRenderer == null) return;
+
+            int frame = (int)((Time.time + _flyingFrameTimeOffset) * flyingFramesPerSecond) % flyingFrames.Length;
+            if (frame == _currentFlyingFrame) return;
+
+            _currentFlyingFrame = frame;
+            spriteRenderer.sprite = flyingFrames[frame];
+        }
+
+        protected virtual void OnDestroy()
+        {
+            lissajousCurve.OnDestroy();
+        }
+
         public void GoToNewPosition(Vector2 newPos, Vector2? startPos = null,
             Action onArrived = null, bool bFromDengueSource = false)
         {

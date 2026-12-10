@@ -63,7 +63,13 @@ namespace _Game.Scripts
         Coroutine _transitionCoroutine;
         Params _from, _to;
         float _progress = 1f;
-        bool _bAlredySwitched = false;
+
+        // Inscrição no OnChange do settings (só usado no Editor, quando o asset é editado no Inspector).
+        // O delegate é guardado num campo pra que o "-=" remova exatamente o mesmo que foi adicionado.
+#if UNITY_EDITOR
+        LissajouCurveSettings _subscribedSettings;
+        Action _onSettingsChanged;
+#endif
 
         static Params Resolve(LissajouCurveSettings s)
         {
@@ -97,12 +103,6 @@ namespace _Game.Scripts
 
         public void SwitchCurveSettings(LissajouCurveSettings newSettings)
         {
-            if (settings != null && newSettings != settings)
-            {
-                settings.OnChange -= () => SwitchCurveSettings(settings);
-                _bAlredySwitched = false;
-            }
-
             if (_transitionCoroutine != null && _owner != null)
             {
                 _owner.StopCoroutine(_transitionCoroutine);
@@ -116,11 +116,8 @@ namespace _Game.Scripts
             settings = newSettings;
             if(settings != null)
                 _transitionMode = settings.transitionMode;
-            
-            if(settings != null && !_bAlredySwitched)
-                settings.OnChange += () => SwitchCurveSettings(settings);
-            
-            _bAlredySwitched = true;
+
+            SubscribeToSettingsChanges(settings);
 
             if (interpolateToNewSettings && _owner != null && _owner.gameObject.activeInHierarchy)
                 _transitionCoroutine = _owner.StartCoroutine(Transition());
@@ -134,6 +131,37 @@ namespace _Game.Scripts
             if(bClearTrailOnNewSettings)
                 debugTrailRenderer.Clear();
         }
+
+        /// <summary>Chamar no OnDestroy do dono, pra o asset de settings não segurar referência pra esta curva.</summary>
+        public void OnDestroy()
+        {
+            SubscribeToSettingsChanges(null);
+        }
+
+        private void SubscribeToSettingsChanges(LissajouCurveSettings newSettings)
+        {
+#if UNITY_EDITOR
+            // OnChange só dispara pelo OnValidate do asset, que só existe no Editor.
+            if (newSettings == _subscribedSettings) return;
+
+            _onSettingsChanged ??= OnSettingsChanged;
+
+            if (_subscribedSettings != null)
+                _subscribedSettings.OnChange -= _onSettingsChanged;
+
+            _subscribedSettings = newSettings;
+
+            if (_subscribedSettings != null)
+                _subscribedSettings.OnChange += _onSettingsChanged;
+#endif
+        }
+
+#if UNITY_EDITOR
+        private void OnSettingsChanged()
+        {
+            SwitchCurveSettings(settings);
+        }
+#endif
 
         IEnumerator Transition()
         {
@@ -162,14 +190,21 @@ namespace _Game.Scripts
         // time = PhotonNetwork.Time (ou Time.timeAsDouble offline)
         public Vector2 Calculate(Transform transform, double time)
         {
-            var settingToUse = settings != null ? settings : ScriptableObject.CreateInstance<LissajouCurveSettings>();
-            
-            double rawTime = time; 
+            // Sem settings e sem transição em andamento a curva é nula: nada a calcular.
+            if (settings == null && _progress >= 1f)
+                return Vector2.zero;
+
+            double rawTime = time;
             time += timeOffset;
 
-            float dAdd = settingToUse.animateDelta ? DeltaAnim(rawTime) : 0f;
-            float aS = settingToUse.animateA ? Pulse(rawTime, settingToUse.aScaleRange, settingToUse.aFrequency, 0f) : 1f;
-            float bS = settingToUse.animateB ? Pulse(rawTime, settingToUse.bScaleRange, settingToUse.bFrequency, settingToUse.bPhase) : 1f;
+            // Sem settings não há animação de delta/A/B (equivale aos defaults do LissajouCurveSettings).
+            float dAdd = 0f, aS = 1f, bS = 1f;
+            if (settings != null)
+            {
+                if (settings.animateDelta) dAdd = DeltaAnim(rawTime);
+                if (settings.animateA) aS = Pulse(rawTime, settings.aScaleRange, settings.aFrequency, 0f);
+                if (settings.animateB) bS = Pulse(rawTime, settings.bScaleRange, settings.bFrequency, settings.bPhase);
+            }
 
             Vector2 osc;
             Vector2 offset;
@@ -197,10 +232,7 @@ namespace _Game.Scripts
                 }
             }
 
-            Vector3 pos = transform.position;
-            pos.x = osc.x + offset.x;
-            pos.y = osc.y + offset.y;
-            return pos;
+            return osc + offset;
         }
 
         private void CheckTrailRenderer()

@@ -215,8 +215,10 @@ namespace _Game.Scripts.Enemies
             GameManager.Instance.AudioManager.PauseSfx(queenPreparingSfx, bFrozen);
         }
 
-        private void OnDestroy()
+        protected override void OnDestroy()
         {
+            base.OnDestroy();
+
             if(!GameManager.IsGameRunning) return;
             
             // Limpa o estado da sala pra uma futura rainha não ler lixo.
