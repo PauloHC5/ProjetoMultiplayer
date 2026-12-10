@@ -888,10 +888,17 @@ MonoBehaviour:
     m_RotationOrder: 4
   ignoreTimeScale: 1
   scaleUpOnEnable: 1
+  scaleUpDuration: 0.3
   onPointerEnter:
     m_PersistentCalls:
       m_Calls: []
   onClickAnimationFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpFinished:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &6317179512038878285
@@ -2042,7 +2049,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 79.400024, y: -354}
+  m_AnchoredPosition: {x: 256.49994, y: -236}
   m_SizeDelta: {x: 109.53, y: 109.53}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &893691890978197598
@@ -2183,6 +2190,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   ignoreTimeScale: 1
   scaleUpOnEnable: 0
+  scaleUpDuration: 0.3
   onPointerEnter:
     m_PersistentCalls:
       m_Calls:
@@ -2199,6 +2207,12 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   onClickAnimationFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpFinished:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &997329376248643423

@@ -14,6 +14,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(RectTransform))]
 public class UIButtonScaleAnimator : MonoBehaviour,
     IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler,
+    IPointerDownHandler, IPointerUpHandler,
     ISelectHandler, IDeselectHandler, ISubmitHandler
 {
     [Serializable]
@@ -30,14 +31,21 @@ public class UIButtonScaleAnimator : MonoBehaviour,
 
     [Header("Animation")]
     [SerializeField] private ButtonOnClickAction onClickAction = ButtonOnClickAction.ShrinkButton;
-    
     [ShowIf("onClickAction", ButtonOnClickAction.Pulse)]
     [SerializeField] private Vector3 pulseScale = new Vector3(1.2f, 1.2f, 1f);
-    
     [SerializeField] private float hoverDuration = 0.15f;
     [SerializeField] private float clickDuration = 0.2f;
     [SerializeField] private AnimationCurve curve = AnimationCurve.EaseInOut(0, 0, 1, 1);
     [SerializeField] private bool ignoreTimeScale = true;
+    
+    [Header("Pressed")]
+    [Tooltip("Mantém o botão no Pressed Scale enquanto o mouse/dedo estiver pressionado sobre ele.")]
+    [ShowIf("onClickAction", ButtonOnClickAction.Pulse)]
+    [SerializeField] private bool usePressedScale = false;
+    [ShowIf("usePressedScale")]
+    [SerializeField] private Vector3 pressedScale = new Vector3(0.9f, 0.9f, 1f);
+    [ShowIf("usePressedScale")]
+    [SerializeField] private float pressDuration = 0.08f;
     
     [Header("Scale on Enable")]
     [SerializeField] private bool scaleUpOnEnable = true;
@@ -62,12 +70,26 @@ public class UIButtonScaleAnimator : MonoBehaviour,
     private bool _clicked;
     private bool _hovered;
     private bool _selected;
+    private bool _pressed;
     private Selectable _selectable;
 
     private bool Interactable => _selectable == null || _selectable.IsInteractable();
 
     // Destacado = mouse em cima OU selecionado pela navegação (gamepad/teclado).
     private bool Highlighted => _hovered || (_selected && UIFocusKeeper.NavigationMode);
+
+    // Pressionado e com o ponteiro ainda em cima (arrastar pra fora "solta" visualmente).
+    private bool Pressed => usePressedScale && _pressed && _hovered;
+
+    private Vector3 RestingScale
+    {
+        get
+        {
+            if (!Interactable) return normalScale;
+            if (Pressed) return pressedScale;
+            return Highlighted ? hoverScale : normalScale;
+        }
+    }
 
     private void Awake()
     {
@@ -80,6 +102,7 @@ public class UIButtonScaleAnimator : MonoBehaviour,
         _clicked = false;
         _hovered = false;
         _selected = false;
+        _pressed = false;
         _rectTransform.localScale = scaleUpOnEnable ? Vector3.zero : normalScale;
         
         if(scaleUpOnEnable)
@@ -98,8 +121,27 @@ public class UIButtonScaleAnimator : MonoBehaviour,
     {
         _hovered = true;
         if (_clicked || !Interactable) return;
-        ScaleTo(hoverScale, hoverDuration);
+        RefreshHighlight();
         onPointerEnter?.Invoke();
+    }
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left) return;
+        _pressed = true;
+        // Em touch não existe hover antes do toque, então garante o estado aqui.
+        _hovered = true;
+        if (_clicked || !Interactable || !usePressedScale) return;
+        ScaleTo(pressedScale, pressDuration);
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left) return;
+        _pressed = false;
+        if (_clicked) return;
+        // Se soltou em cima do botão, o OnPointerClick vem logo depois e toca o Pulse/Shrink.
+        RefreshHighlight();
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -141,7 +183,7 @@ public class UIButtonScaleAnimator : MonoBehaviour,
 
     private void RefreshHighlight()
     {
-        ScaleTo(Highlighted && Interactable ? hoverScale : normalScale, hoverDuration);
+        ScaleTo(RestingScale, Pressed ? pressDuration : hoverDuration);
     }
 
     private void PlayClickAnimation()
@@ -155,6 +197,8 @@ public class UIButtonScaleAnimator : MonoBehaviour,
                 break;
             case ButtonOnClickAction.Pulse:
                 if(!Interactable) return;
+                // Para a animação de press/hover que ainda possa estar rodando.
+                if (_currentRoutine != null) StopCoroutine(_currentRoutine);
                 _currentRoutine = StartCoroutine(PulseAnimation());
                 break;
         }
@@ -202,20 +246,19 @@ public class UIButtonScaleAnimator : MonoBehaviour,
     private IEnumerator PulseAnimation()
     {
         _clicked = true;
-        Vector3 originalScale = _rectTransform.localScale;
-        Vector3 targetScale = pulseScale;
         float halfDuration = clickDuration / 2f;
 
-        // Scale up
-        yield return ScaleRoutine(targetScale, halfDuration, null);
-        
-        // Scale back down
-        yield return ScaleRoutine(originalScale, halfDuration, () =>
-        {
-            _clicked = false; // Reset clicked state after pulse animation
-        });
+        // Scale up (parte da escala atual, ex.: pressed)
+        yield return ScaleRoutine(pulseScale, halfDuration, null);
 
-        // Continua destacado se ainda estiver selecionado/com o mouse em cima.
-        if (Highlighted) ScaleTo(hoverScale, hoverDuration);
+        // Volta para a escala de repouso (hover se ainda destacado, senão normal).
+        // Não usa a escala inicial porque ela poderia ser a de pressed.
+        yield return ScaleRoutine(RestingScale, halfDuration, null);
+
+        _clicked = false;
+        _currentRoutine = null;
+
+        // O estado pode ter mudado durante o pulse (ex.: mouse saiu ou pressionou de novo).
+        if (_rectTransform.localScale != RestingScale) RefreshHighlight();
     }
 }

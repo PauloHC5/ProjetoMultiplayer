@@ -1390,7 +1390,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &333494141
 Transform:
   m_ObjectHideFlags: 0
@@ -3291,7 +3291,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &553381250
 Transform:
   m_ObjectHideFlags: 0
@@ -3329,7 +3329,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 572117894450331505, guid: 0fa3ad4ac70aebc4eabd30367dd13837, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 79.3999
+      value: 256.5
       objectReference: {fileID: 0}
     - target: {fileID: 2133986488441202420, guid: 0fa3ad4ac70aebc4eabd30367dd13837, type: 3}
       propertyPath: m_Name
@@ -7232,7 +7232,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.82102, y: -9.5274105, z: 0}
-  m_LocalScale: {x: 8.8743, y: 7.8089, z: 1}
+  m_LocalScale: {x: 12.04, y: 7.8089, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 553381250}
@@ -7397,8 +7397,8 @@ Transform:
   m_GameObject: {fileID: 1436239651}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -28.4993, y: 8.730389, z: 0}
-  m_LocalScale: {x: 4.9101, y: 4.3016, z: 1}
+  m_LocalPosition: {x: -25.4104, y: 8.730389, z: 0}
+  m_LocalScale: {x: 6.519562, y: 4.3016, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 333494141}
@@ -8629,6 +8629,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.15, y: 1.15, z: 1}
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   onClickAction: 1
   pulseScale: {x: 1.2, y: 1.2, z: 1}
   hoverDuration: 0.15
@@ -8659,6 +8662,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   ignoreTimeScale: 1
   scaleUpOnEnable: 1
+  scaleUpDuration: 0.3
   onPointerEnter:
     m_PersistentCalls:
       m_Calls:
@@ -8675,6 +8679,12 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   onClickAnimationFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpFinished:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &1626166407
@@ -9530,7 +9540,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6045549102403779138, guid: e2433acc9fb640f1ace5089ad235774b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -32
+      value: -31.999996
       objectReference: {fileID: 0}
     - target: {fileID: 6045549102403779138, guid: e2433acc9fb640f1ace5089ad235774b, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -11058,7 +11068,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 77.5, y: -238}
+  m_AnchoredPosition: {x: 133, y: -238}
   m_SizeDelta: {x: 91.37, y: 91.37}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7310000009
@@ -11169,6 +11179,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.15, y: 1.15, z: 1}
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   onClickAction: 2
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -11199,6 +11212,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   ignoreTimeScale: 1
   scaleUpOnEnable: 0
+  scaleUpDuration: 0.3
   onPointerEnter:
     m_PersistentCalls:
       m_Calls:
@@ -11215,6 +11229,12 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   onClickAnimationFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpFinished:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &7310000013
@@ -11673,6 +11693,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.08, y: 1.08, z: 1}
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   onClickAction: 2
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -11703,6 +11726,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   ignoreTimeScale: 1
   scaleUpOnEnable: 0
+  scaleUpDuration: 0.3
   onPointerEnter:
     m_PersistentCalls:
       m_Calls:
@@ -11719,6 +11743,12 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   onClickAnimationFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpFinished:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &7310000032
@@ -11868,6 +11898,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.08, y: 1.08, z: 1}
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   onClickAction: 2
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -11898,6 +11931,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   ignoreTimeScale: 1
   scaleUpOnEnable: 0
+  scaleUpDuration: 0.3
   onPointerEnter:
     m_PersistentCalls:
       m_Calls:
@@ -11914,6 +11948,12 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   onClickAnimationFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpFinished:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &7310000038
@@ -12063,6 +12103,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.08, y: 1.08, z: 1}
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   onClickAction: 2
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -12093,6 +12136,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   ignoreTimeScale: 1
   scaleUpOnEnable: 0
+  scaleUpDuration: 0.3
   onPointerEnter:
     m_PersistentCalls:
       m_Calls:
@@ -12109,6 +12153,12 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   onClickAnimationFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpFinished:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &7310000044
@@ -12258,6 +12308,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.08, y: 1.08, z: 1}
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   onClickAction: 2
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -12288,6 +12341,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   ignoreTimeScale: 1
   scaleUpOnEnable: 0
+  scaleUpDuration: 0.3
   onPointerEnter:
     m_PersistentCalls:
       m_Calls:
@@ -12304,6 +12358,12 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   onClickAnimationFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpFinished:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &7310000099
@@ -15502,6 +15562,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.08, y: 1.08, z: 1}
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   onClickAction: 2
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -15532,6 +15595,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   ignoreTimeScale: 1
   scaleUpOnEnable: 0
+  scaleUpDuration: 0.3
   onPointerEnter:
     m_PersistentCalls:
       m_Calls:
@@ -15548,6 +15612,12 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   onClickAnimationFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpFinished:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &7320000151
@@ -15849,6 +15919,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.06, y: 1.06, z: 1}
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   onClickAction: 0
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -15879,6 +15952,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   ignoreTimeScale: 1
   scaleUpOnEnable: 0
+  scaleUpDuration: 0.3
   onPointerEnter:
     m_PersistentCalls:
       m_Calls:
@@ -15897,6 +15971,12 @@ MonoBehaviour:
   onClickAnimationFinished:
     m_PersistentCalls:
       m_Calls: []
+  onScaleUpStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpFinished:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &4806180176665642467
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15911,6 +15991,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.06, y: 1.06, z: 1}
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   onClickAction: 0
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -15941,6 +16024,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   ignoreTimeScale: 1
   scaleUpOnEnable: 0
+  scaleUpDuration: 0.3
   onPointerEnter:
     m_PersistentCalls:
       m_Calls:
@@ -15957,6 +16041,12 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   onClickAnimationFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpFinished:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1001 &5177481107037386092
@@ -16055,6 +16145,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 0.26, y: 0.26, z: 0.26}
   hoverScale: {x: 0.35, y: 0.35, z: 0.35}
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   onClickAction: 1
   pulseScale: {x: 1.2, y: 1.2, z: 1}
   hoverDuration: 0.15
@@ -16085,6 +16178,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   ignoreTimeScale: 0
   scaleUpOnEnable: 1
+  scaleUpDuration: 0.3
   onPointerEnter:
     m_PersistentCalls:
       m_Calls:
@@ -16127,6 +16221,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  onScaleUpStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpFinished:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &6752370634330718666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16141,6 +16241,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonScaleAnimator
   normalScale: {x: 1, y: 1, z: 1}
   hoverScale: {x: 1.06, y: 1.06, z: 1}
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   onClickAction: 0
   pulseScale: {x: 1.12, y: 1.12, z: 1}
   hoverDuration: 0.15
@@ -16171,6 +16274,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   ignoreTimeScale: 1
   scaleUpOnEnable: 0
+  scaleUpDuration: 0.3
   onPointerEnter:
     m_PersistentCalls:
       m_Calls:
@@ -16189,6 +16293,12 @@ MonoBehaviour:
   onClickAnimationFinished:
     m_PersistentCalls:
       m_Calls: []
+  onScaleUpStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onScaleUpFinished:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &7623778426377058343
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16197,6 +16307,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1296749932264236869, guid: ce6b662f03598314fa9c44f9302c4472, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -7.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2339758686773344572, guid: ce6b662f03598314fa9c44f9302c4472, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -242.17418
+      objectReference: {fileID: 0}
     - target: {fileID: 2858882312126067202, guid: ce6b662f03598314fa9c44f9302c4472, type: 3}
       propertyPath: m_Pivot.x
       value: 0

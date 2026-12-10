@@ -32,6 +32,7 @@ namespace _Game.Scripts.SpaceInvaders
         private PlayerInput _playerInput;
         private InputAction _moveAction;
         private InputAction _attackAction;
+        private Canvas _virtualJoystickCanvas;
 
         private void Awake()
         {
@@ -40,6 +41,12 @@ namespace _Game.Scripts.SpaceInvaders
             _playerInput = GetComponent<PlayerInput>();
             _moveAction = _playerInput.actions["Move"];
             _attackAction = _playerInput.actions["Attack"];
+            _virtualJoystickCanvas = GetComponentInChildren<Canvas>();
+        }
+
+        private void Start()
+        {
+            _virtualJoystickCanvas.worldCamera = Camera.main;
         }
 
         private void OnDestroy()
