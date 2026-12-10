@@ -82,7 +82,8 @@ public class PlayerCharacter : MonoBehaviourPun
     private Shield_VFX _shieldVFX;
     private Image _medkitIconImage;
     private Stack<TextMeshProUGUI> _plusScoreTextPool;
-    private Queue<TextMeshProUGUI> _usedPlusScoreTextQueue = new Queue<TextMeshProUGUI>();
+    // Lista (e não Queue): dá pra indexar e remover sem LINQ, sem gerar lixo a cada morte.
+    private readonly List<TextMeshProUGUI> _usedPlusScoreTexts = new List<TextMeshProUGUI>();
     private Dictionary<TextMeshProUGUI, Coroutine> _plusScoreTextAnimations = new Dictionary<TextMeshProUGUI, Coroutine>();
     private VerticalLayoutGroup _plusScoreContainerLayoutGroup;
     private float _originalPlusScoreContainerSpacing;
@@ -179,16 +180,15 @@ public class PlayerCharacter : MonoBehaviourPun
             CreatePlusScoreText();
         }
 
-        if (_usedPlusScoreTextQueue.Count != 0)
+        if (_usedPlusScoreTexts.Count != 0)
         {
             GameManager.Instance.AudioManager.PlaySfx(plusScoreSfx, _pitchMultiplier);
-            Debug.Log("Pitch multiplier for plus score SFX: " + _pitchMultiplier);
             _pitchMultiplier = Mathf.Min(_pitchMultiplier + 0.1f, 2f);
         }
 
-        for (int i = 0; i < _usedPlusScoreTextQueue.Count; i++)
+        for (int i = 0; i < _usedPlusScoreTexts.Count; i++)
         {
-            TextMeshProUGUI scoreText = _usedPlusScoreTextQueue.ElementAt(i);
+            TextMeshProUGUI scoreText = _usedPlusScoreTexts[i];
 
             if (TryGetPlusScoreTextMultiplier(scoreText.text, points, out int multiplier))
             {
@@ -205,7 +205,7 @@ public class PlayerCharacter : MonoBehaviourPun
         plusScoreTextToUse.text = $"+{points}";
         plusScoreTextToUse.gameObject.SetActive(true);
         plusScoreTextToUse.rectTransform.SetParent(plusScoreContainer);
-        _usedPlusScoreTextQueue.Enqueue(plusScoreTextToUse);
+        _usedPlusScoreTexts.Add(plusScoreTextToUse);
         _pitchMultiplier = 0.5f;
         
 
@@ -286,9 +286,7 @@ public class PlayerCharacter : MonoBehaviourPun
         plusScoreText.text = string.Empty;
         plusScoreText.gameObject.SetActive(false);
         plusScoreText.gameObject.transform.SetParent(playerCanvas);
-        _usedPlusScoreTextQueue = new Queue<TextMeshProUGUI>(
-            _usedPlusScoreTextQueue.Where(text => text != plusScoreText)
-        );
+        _usedPlusScoreTexts.Remove(plusScoreText);
         _plusScoreTextAnimations.Remove(plusScoreText);
         _plusScoreTextPool.Push(plusScoreText);
     }

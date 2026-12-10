@@ -149,10 +149,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 8610173716744194331}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.80100006, y: 0.18424241}
-  m_AnchorMax: {x: 0.89464635, y: 0.395}
-  m_AnchoredPosition: {x: 0.5, y: 0.8790283}
-  m_SizeDelta: {x: 2, y: -6}
+  m_AnchorMin: {x: 0.8532235, y: 0.18900001}
+  m_AnchorMax: {x: 0.94658387, y: 0.38930228}
+  m_AnchoredPosition: {x: -1.5, y: 1.0599976}
+  m_SizeDelta: {x: 4, y: 4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3102627818950866133
 CanvasRenderer:

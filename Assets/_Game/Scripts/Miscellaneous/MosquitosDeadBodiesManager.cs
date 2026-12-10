@@ -1,4 +1,4 @@
-using System;
+using System.Collections.Generic;
 using _Game.Scripts;
 using UnityEngine;
 
@@ -7,55 +7,51 @@ public class MosquitosDeadBodiesManager : SceneSingleton<MosquitosDeadBodiesMana
     public GameObject standardDeadMosquitoPrefab;
     public GameObject infectedDeadMosquitoPrefab;
     public int deadBodiesPoolSize = 66;
-    
-    private GameObject[] _deadBodiesPool;
+
+    // Um pool por tipo: assim não precisa comparar o nome do GameObject (cada .name aloca uma string nova).
+    private readonly List<GameObject> _standardPool = new List<GameObject>();
+    private readonly List<GameObject> _infectedPool = new List<GameObject>();
 
     private void Start()
     {
-        _deadBodiesPool = new GameObject[deadBodiesPoolSize];
-        
+        // Metade de cada tipo, como antes (alternava standard/infected).
         for (int i = 0; i < deadBodiesPoolSize; i++)
         {
-            GameObject prefabToInstantiate = (i % 2 == 0) ? standardDeadMosquitoPrefab : infectedDeadMosquitoPrefab;
-            _deadBodiesPool[i] = Instantiate(prefabToInstantiate, transform);
-            _deadBodiesPool[i].SetActive(false);
+            if (i % 2 == 0)
+                CreateDeadBody(standardDeadMosquitoPrefab, _standardPool);
+            else
+                CreateDeadBody(infectedDeadMosquitoPrefab, _infectedPool);
         }
     }
-    
+
     public void SpawnDeadMosquito(Vector3 position, Quaternion rotation, MosquitoType mosquitoType)
     {
-        GameObject prefabToUse = (mosquitoType == MosquitoType.Infected) ? infectedDeadMosquitoPrefab : standardDeadMosquitoPrefab;
+        bool isInfected = mosquitoType == MosquitoType.Infected;
+        List<GameObject> pool = isInfected ? _infectedPool : _standardPool;
 
-        for (int i = 0; i < deadBodiesPoolSize; i++)
+        GameObject deadBody = null;
+        for (int i = 0; i < pool.Count; i++)
         {
-            if (!_deadBodiesPool[i].activeInHierarchy && _deadBodiesPool[i].name.Contains(prefabToUse.name))
+            if (!pool[i].activeSelf)
             {
-                _deadBodiesPool[i].transform.position = position;
-                _deadBodiesPool[i].transform.rotation = rotation;
-                _deadBodiesPool[i].SetActive(true);
-                return;
+                deadBody = pool[i];
+                break;
             }
         }
-        ExpandPoolIfNeeded(mosquitoType);
+
+        // Pool esgotado: cria mais um e já usa (antes o corpo novo só era usado na próxima morte).
+        if (deadBody == null)
+            deadBody = CreateDeadBody(isInfected ? infectedDeadMosquitoPrefab : standardDeadMosquitoPrefab, pool);
+
+        deadBody.transform.SetPositionAndRotation(position, rotation);
+        deadBody.SetActive(true);
     }
-    
-    private void ExpandPoolIfNeeded(MosquitoType mosquitoType)
+
+    private GameObject CreateDeadBody(GameObject prefab, List<GameObject> pool)
     {
-        GameObject prefabToUse = (mosquitoType == MosquitoType.Infected) ? infectedDeadMosquitoPrefab : standardDeadMosquitoPrefab;
-
-        for (int i = 0; i < deadBodiesPoolSize; i++)
-        {
-            if (!_deadBodiesPool[i].activeInHierarchy && _deadBodiesPool[i].name.Contains(prefabToUse.name))
-            {
-                return; // Found an inactive object, no need to expand
-            }
-        }
-
-        // No inactive object found, expand the pool
-        GameObject newDeadBody = Instantiate(prefabToUse, transform);
-        newDeadBody.SetActive(false);
-        
-        Array.Resize(ref _deadBodiesPool, _deadBodiesPool.Length + 1);
-        _deadBodiesPool[_deadBodiesPool.Length - 1] = newDeadBody;
+        GameObject deadBody = Instantiate(prefab, transform);
+        deadBody.SetActive(false);
+        pool.Add(deadBody);
+        return deadBody;
     }
 }
