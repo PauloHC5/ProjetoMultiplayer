@@ -280,6 +280,48 @@ public class AudioManager
             _sfxSource.UnPause();
     }
     
+    // Fontes pausadas por PauseSfx(AudioCue). Um AudioSource pausado retorna isPlaying == false,
+    // então sem isso o pool reaproveitaria a fonte para outro SFX e o som pausado se perderia.
+    private readonly HashSet<AudioSource> _pausedSfxSources = new HashSet<AudioSource>();
+
+    private bool IsSourceBusy(AudioSource source) =>
+        source != null && (source.isPlaying || _pausedSfxSources.Contains(source));
+
+    /// <summary>
+    /// Pausa/retoma o SFX (normalmente um loop) que está tocando com o clip deste cue.
+    /// </summary>
+    public void PauseSfx(AudioCue sfx, bool bIsPause)
+    {
+        if (sfx == null) return;
+
+        if (bIsPause)
+        {
+            if (_sfxSource.isPlaying && sfx.HasSample(_sfxSource.clip))
+            {
+                _sfxSource.Pause();
+                _pausedSfxSources.Add(_sfxSource);
+            }
+
+            if (_sfxSourcePool == null) return;
+            foreach (AudioSource source in _sfxSourcePool)
+            {
+                if (source == null || !source.isPlaying || !sfx.HasSample(source.clip)) continue;
+                source.Pause();
+                _pausedSfxSources.Add(source);
+            }
+        }
+        else
+        {
+            _pausedSfxSources.RemoveWhere(source =>
+            {
+                if (source == null) return true;
+                if (!sfx.HasSample(source.clip)) return false;
+                source.UnPause();
+                return true;
+            });
+        }
+    }
+
     public float GetSfxVolume(AudioCue sfx)
     {
         for (var index = 0; index < _sfxSourcePool.Count; index++)
@@ -357,11 +399,11 @@ public class AudioManager
     public AudioStop InternalPlaySfx(AudioClip clip, float pitch, float volume, bool bLoop = false)
     {
         int index = -1;
-        if(_sfxSource.isPlaying)
+        if(IsSourceBusy(_sfxSource))
         {
             for (int i = 0; i < _sfxSourcePool.Count; i++)
             {
-                if (_sfxSourcePool[i] != null && !_sfxSourcePool[i].isPlaying)
+                if (_sfxSourcePool[i] != null && !IsSourceBusy(_sfxSourcePool[i]))
                 {
                     index = i;
                     break;
@@ -395,10 +437,11 @@ public class AudioManager
         {
             if (index >= _sfxSourcePool.Count || !GameManager.IsGameRunning) return;
             
-            if(index == -1)
-                _sfxSource.Stop();
-            else
-                _sfxSourcePool[index].Stop();
+            AudioSource source = index == -1 ? _sfxSource : _sfxSourcePool[index];
+            if (source == null) return;
+
+            source.Stop();
+            _pausedSfxSources.Remove(source);
         };
 
 

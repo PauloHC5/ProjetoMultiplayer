@@ -31,6 +31,16 @@ public class AudioCue : ScriptableObject
         return _samples[Random.Range(0, _samples.Length)];
     }
 
+    public bool HasSample(AudioClip clip)
+    {
+        if (clip == null || _samples == null) return false;
+
+        foreach (AudioClip sample in _samples)
+            if (sample == clip) return true;
+
+        return false;
+    }
+
     public float GetPitch()
     {
         return Random.Range(_minPitch, _Maxpitch);

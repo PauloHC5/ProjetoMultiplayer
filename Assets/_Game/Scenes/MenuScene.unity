@@ -725,7 +725,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 51.7
+  m_fontSize: 41.9
   m_fontSizeBase: 56.62
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -6288,6 +6288,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 1
   scaleUpDuration: 0.25
   onPointerEnter:
@@ -7089,7 +7092,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -10.1561, y: -219.7407}
+  m_AnchoredPosition: {x: -10.1561, y: -145}
   m_SizeDelta: {x: 891.4653, y: 522.3385}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2114554804
@@ -7309,6 +7312,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 355315495}
+        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+        m_MethodName: PlayOneShot
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: 4974829fdadfd264d9c0c7cbebff46ff, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2135140405
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7390,6 +7405,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 1
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -8256,9 +8274,9 @@ RectTransform:
   - {fileID: 1417828991522655535}
   m_Father: {fileID: 984999765}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 508.7, y: -1145.5}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: -2.8, y: 93.1}
   m_SizeDelta: {x: 462.39, y: 154.13}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3640388158363877295
@@ -8420,9 +8438,9 @@ RectTransform:
   - {fileID: 7402987306822932246}
   m_Father: {fileID: 2114554803}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 435.78882, y: -585}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: -8, y: -66}
   m_SizeDelta: {x: 420, y: 140}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4665409560852278121
@@ -8707,6 +8725,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 1
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -9231,6 +9252,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 1
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -9412,7 +9436,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.22, y: 0.15}
   m_AnchorMax: {x: 0.8, y: 0.85}
-  m_AnchoredPosition: {x: 28, y: -3.199997}
+  m_AnchoredPosition: {x: 28, y: -3.1999817}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8676896410658038920
@@ -9550,6 +9574,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 1
   scaleUpDuration: 0.3
   onPointerEnter:
@@ -9665,6 +9692,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   ignoreTimeScale: 1
+  usePressedScale: 0
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
+  pressDuration: 0.08
   scaleUpOnEnable: 1
   scaleUpDuration: 0.3
   onPointerEnter:

@@ -32,10 +32,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6406277028384966630}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.66543716, y: 0.526}
-  m_AnchorMax: {x: 0.7666121, y: 0.7205201}
-  m_AnchoredPosition: {x: -10.7, y: 0.2875824}
-  m_SizeDelta: {x: -1.2196007, y: 0.03999996}
+  m_AnchorMin: {x: 0.6917671, y: 0.53300005}
+  m_AnchorMax: {x: 0.79, y: 0.7205201}
+  m_AnchoredPosition: {x: 0.5999985, y: 0.2875824}
+  m_SizeDelta: {x: -0.21960068, y: 1.04}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4095499709579470095
 CanvasRenderer:
@@ -92,8 +92,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 14
-  m_fontSizeBase: 14
+  m_fontSize: 20
+  m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -229,8 +229,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 14
-  m_fontSizeBase: 14
+  m_fontSize: 16.32
+  m_fontSizeBase: 16.32
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -366,12 +366,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10.65
+  m_fontSize: 10.2
   m_fontSizeBase: 12.5
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 10.65
-  m_fontSizeMax: 10.65
+  m_fontSizeMin: 9.66
+  m_fontSizeMax: 17.12
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -526,7 +526,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.66834974, y: 0.3735201}
   m_AnchorMax: {x: 0.90300006, y: 0.56600004}
-  m_AnchoredPosition: {x: -11.6, y: -0.099998474}
+  m_AnchoredPosition: {x: -1.5, y: -0.099998474}
   m_SizeDelta: {x: 1.9331999, y: 0.03999996}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4752867085644172846
@@ -584,12 +584,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 14
+  m_fontSize: 15.25
   m_fontSizeBase: 14
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 6.9
-  m_fontSizeMax: 14
+  m_fontSizeMax: 16.22
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 1024
@@ -774,7 +774,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.425, y: 0.53300005}
   m_AnchorMax: {x: 0.75500005, y: 0.62700003}
-  m_AnchoredPosition: {x: -0.039978027, y: -0.099998474}
+  m_AnchoredPosition: {x: -0.039978027, y: 1}
   m_SizeDelta: {x: 0.039978027, y: 0.44000244}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8678395238322845619
@@ -832,8 +832,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 14
-  m_fontSizeBase: 14
+  m_fontSize: 16.6
+  m_fontSizeBase: 16.6
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

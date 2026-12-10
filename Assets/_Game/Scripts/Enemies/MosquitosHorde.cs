@@ -832,12 +832,21 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
         base.OnEnable();
 
         GameMode.GameOverEvent += OnGameOver;
+        UI_PauseMenu.GameFrozenChanged += OnGameFrozenChanged;
     }
 
     public override void OnDisable()
     {
         base.OnDisable();
         GameMode.GameOverEvent -= OnGameOver;
+        UI_PauseMenu.GameFrozenChanged -= OnGameFrozenChanged;
+    }
+
+    private void OnGameFrozenChanged(bool bFrozen)
+    {
+        if (GameManager.Instance == null || GameManager.Instance.AudioManager == null) return;
+
+        GameManager.Instance.AudioManager.PauseSfx(hordeBuzzSfx, bFrozen);
     }
 
     private void OnDestroy()

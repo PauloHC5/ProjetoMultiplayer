@@ -197,6 +197,24 @@ namespace _Game.Scripts.Enemies
 #endif
         }
 
+        private void OnEnable()
+        {
+            UI_PauseMenu.GameFrozenChanged += OnGameFrozenChanged;
+        }
+
+        private void OnDisable()
+        {
+            UI_PauseMenu.GameFrozenChanged -= OnGameFrozenChanged;
+        }
+
+        private void OnGameFrozenChanged(bool bFrozen)
+        {
+            if (GameManager.Instance == null || GameManager.Instance.AudioManager == null) return;
+
+            GameManager.Instance.AudioManager.PauseSfx(queenBuzzSfx, bFrozen);
+            GameManager.Instance.AudioManager.PauseSfx(queenPreparingSfx, bFrozen);
+        }
+
         private void OnDestroy()
         {
             if(!GameManager.IsGameRunning) return;

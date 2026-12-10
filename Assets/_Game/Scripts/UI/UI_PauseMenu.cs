@@ -17,6 +17,12 @@ public class UI_PauseMenu : MonoBehaviour
     /// <summary>True enquanto o menu (ou o tutorial aberto a partir dele) estiver na tela.</summary>
     public static bool IsOpen { get; private set; }
 
+    /// <summary>
+    /// Disparado quando o jogo é realmente congelado (true) ou descongelado (false).
+    /// Só acontece no modo offline; online o jogo continua rodando com o menu aberto.
+    /// </summary>
+    public static event System.Action<bool> GameFrozenChanged;
+
     [Header("References")]
     [Tooltip("Fundo escuro em tela cheia (pai da janela). Fica desativado quando o menu está fechado.")]
     [SerializeField] private GameObject pauseOverlay;
@@ -202,6 +208,7 @@ public class UI_PauseMenu : MonoBehaviour
         _previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
         _frozeTime = true;
+        GameFrozenChanged?.Invoke(true);
     }
 
     private void UnfreezeTime()
@@ -210,5 +217,6 @@ public class UI_PauseMenu : MonoBehaviour
 
         Time.timeScale = _previousTimeScale;
         _frozeTime = false;
+        GameFrozenChanged?.Invoke(false);
     }
 }
