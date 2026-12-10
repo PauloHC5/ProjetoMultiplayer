@@ -95,7 +95,7 @@ namespace _Game.Scripts
         public void OnStart(MonoBehaviour ownerObject)
         {
             _owner = ownerObject;
-            CheckTrailRenderer();
+            UpdateDebugTrail();
             
             _to = _from = Resolve(settings);
             _progress = 1f;
@@ -124,11 +124,10 @@ namespace _Game.Scripts
             else
                 _progress = 1f;
             
-            if(debugTrailRenderer == null) return;
-            
-            CheckTrailRenderer();
-            
-            if(bClearTrailOnNewSettings)
+            // Também aplica o bDebugCurve quando ele é ligado/desligado no Inspector (via OnValidate do dono).
+            UpdateDebugTrail();
+
+            if(bClearTrailOnNewSettings && debugTrailRenderer != null)
                 debugTrailRenderer.Clear();
         }
 
@@ -235,24 +234,42 @@ namespace _Game.Scripts
             return osc + offset;
         }
 
-        private void CheckTrailRenderer()
+        // Material compartilhado por todos os trails de debug, criado só na primeira vez que for preciso.
+        static Material s_debugTrailMaterial;
+
+        /// <summary>
+        /// Liga/desliga o trail de debug conforme o bDebugCurve.
+        /// Só cria o TrailRenderer quando o debug está ligado, pra não pesar no spawn da horda.
+        /// </summary>
+        private void UpdateDebugTrail()
         {
+            if (!bDebugCurve)
+            {
+                if (debugTrailRenderer != null)
+                    debugTrailRenderer.enabled = false;
+                return;
+            }
+
+            if (_owner == null) return;
+
+            if (debugTrailRenderer == null)
+                debugTrailRenderer = _owner.GetComponent<TrailRenderer>();
+
             if (debugTrailRenderer == null)
             {
-                var currentTrailRenderer = _owner.GetComponent<TrailRenderer>();
-                
-                if(currentTrailRenderer != null) return;
-                
+                if (s_debugTrailMaterial == null)
+                    s_debugTrailMaterial = new Material(Shader.Find("Sprites/Default"));
+
                 debugTrailRenderer = _owner.gameObject.AddComponent<TrailRenderer>();
                 debugTrailRenderer.time = 10f;
                 debugTrailRenderer.startWidth = 0.1f;
                 debugTrailRenderer.endWidth = 0.1f;
-                debugTrailRenderer.material = new Material(Shader.Find("Sprites/Default"));
+                debugTrailRenderer.sharedMaterial = s_debugTrailMaterial;
                 debugTrailRenderer.startColor = Color.blue;
                 debugTrailRenderer.endColor = Color.deepSkyBlue;
-                
             }
-            debugTrailRenderer.enabled = bDebugCurve;
+
+            debugTrailRenderer.enabled = true;
         }
     }
 }

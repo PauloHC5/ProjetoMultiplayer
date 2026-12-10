@@ -108,6 +108,7 @@ MonoBehaviour:
   - RpcRespawnDeadPlayer
   - RessurectPlayer
   - RpcOnPlayerOutOfLives
+  - SpawnInitialHorde
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 0

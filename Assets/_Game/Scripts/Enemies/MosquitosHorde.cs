@@ -212,22 +212,28 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
     {
         if (!PhotonNetwork.IsMasterClient || _bAlreadySpawnedMosquitos) return;
 
-        for (int i = 0; i < _hordePositions.Count; i++)
+        // O master sorteia os tipos e manda tudo numa RPC só (em vez de uma RPC por mosquito).
+        // O índice i corresponde à posição (row = i / columns, col = i % columns).
+        byte[] mosquitoTypes = new byte[TotalMosquitos];
+        for (int i = 0; i < mosquitoTypes.Length; i++)
         {
-            if (!_hordePositions.TryGetValue(new HordePositionKey(i / this.columns, i % this.columns),
-                    out Vector2 rowPosition))
-            {
-                Debug.LogError($"Horde position not found for index {i}");
-                continue;
-            }
-
-            MosquitoType mosquitoType = RandomizeMosquitoType(_hordePositions.ElementAt(i).Key.row);
-
-            HordePositionKey hordePositionKey = new HordePositionKey(i / this.columns, i % this.columns);
-
-            _photonView.RPC(nameof(SpawnMosquitoAtHorde), RpcTarget.AllBuffered, mosquitoType,
-                hordePositionKey, 0f, 0f, false, false);
+            mosquitoTypes[i] = (byte)RandomizeMosquitoType(i / this.columns);
         }
+
+        _photonView.RPC(nameof(SpawnInitialHorde), RpcTarget.AllBuffered, mosquitoTypes);
+    }
+
+    [PunRPC]
+    private void SpawnInitialHorde(byte[] mosquitoTypes)
+    {
+        for (int i = 0; i < mosquitoTypes.Length; i++)
+        {
+            var hordePositionKey = new HordePositionKey(i / this.columns, i % this.columns);
+            SpawnMosquito((MosquitoType)mosquitoTypes[i], hordePositionKey, 0f, 0f, false);
+        }
+
+        // Uma vez só, depois que a horda inteira existe. Chamar a cada spawn deixava o spawn O(n²).
+        UpdateMosquitosMovement();
     }
 
     private MosquitoType RandomizeMosquitoType(int row)
@@ -246,14 +252,24 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
         }
     }
 
+    // Spawn de um mosquito só (respawn vindo de um foco de dengue).
     [PunRPC]
     private void SpawnMosquitoAtHorde(MosquitoType mosquitoType, HordePositionKey hordePositionKey, float starPosX, float starPosY,
+        bool isWorldPosition, bool bFromDengueSource = false)
+    {
+        if (!SpawnMosquito(mosquitoType, hordePositionKey, starPosX, starPosY, isWorldPosition, bFromDengueSource))
+            return;
+
+        UpdateMosquitosMovement();
+    }
+
+    private bool SpawnMosquito(MosquitoType mosquitoType, HordePositionKey hordePositionKey, float starPosX, float starPosY,
         bool isWorldPosition, bool bFromDengueSource = false)
     {
         if (!_hordePositions.TryGetValue(hordePositionKey, out Vector2 rowPosition))
         {
             Debug.LogError($"Horde position not found for key {hordePositionKey.row}, {hordePositionKey.col}");
-            return;
+            return false;
         }
 
         // Check if a mosquito already exists at this horde position
@@ -289,8 +305,8 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
         
         if(_bAlreadySpawnedMosquitos)
             GameManager.Instance.AudioManager.PlaySfx(mosquitoSpawnSfx);
-        
-        UpdateMosquitosMovement();
+
+        return true;
     }
 
     public void RequestSpawnMosquito(Vector2 dengueSourcePosition)
