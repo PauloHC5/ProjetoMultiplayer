@@ -113,10 +113,34 @@ public class PlayerCharacter : MonoBehaviourPun
     private bool _speedBuffActive = false;
     private bool _hasMedkit = false;
 
-    public int GetPlayerId() => photonView.OwnerActorNr;
+    /// <summary>
+    /// De qual jogador é este personagem. Vem do InstantiationData (GameMode.SpawnPlayerCharacter), então
+    /// todos os clients sabem, mesmo quando vários personagens têm o mesmo dono no Photon (multiplayer local).
+    /// </summary>
+    public PlayerType PlayerType { get; private set; } = PlayerType.None;
+
+    /// <summary>Id usado nos tiros e no score (ver PlayerIds).</summary>
+    public int PlayerId => PlayerIds.Make(photonView.OwnerActorNr, PlayerType);
+
+    public int GetPlayerId() => PlayerId;
+
+    private void ReadPlayerType()
+    {
+        object[] data = photonView.InstantiationData;
+
+        if (data != null && data.Length > 0 && data[0] is int playerTypeIndex)
+            PlayerType = (PlayerType)playerTypeIndex;
+        else if (photonView.Owner != null)
+            // Personagem criado sem InstantiationData (ex.: colocado direto na cena de teste).
+            PlayerType = GameMode.GetPlayerType(photonView.Owner);
+        else
+            PlayerType = PlayerType.Player1;
+    }
 
     private void Awake()
-    {        
+    {
+        ReadPlayerType();
+
         _rigidbody2D = GetComponent<Rigidbody2D>();
         _trailRenderer = GetComponentInChildren<TrailRenderer>();
         _shieldVFX = GetComponentInChildren<Shield_VFX>();
@@ -166,7 +190,7 @@ public class PlayerCharacter : MonoBehaviourPun
     private void CreatePlusScoreText()
     {
         TextMeshProUGUI plusScoreText = Instantiate(plusScoreTextPrefab, playerCanvas);
-        plusScoreText.color = GameMode.GetPlayerColorBasedOnPlayerType(photonView.Owner);
+        plusScoreText.color = GameMode.GetPlayerColor(PlayerType);
         plusScoreText.text = string.Empty;
         plusScoreText.gameObject.SetActive(false);
         _plusScoreTextPool.Push(plusScoreText);
@@ -297,7 +321,7 @@ public class PlayerCharacter : MonoBehaviourPun
 
         photonView.RPC(nameof(RpcStartInvincible), RpcTarget.AllBuffered);
 
-        photonView.RPC(nameof(RpcSetNickname), RpcTarget.All, photonView.Owner.NickName);
+        photonView.RPC(nameof(RpcSetNickname), RpcTarget.All, GameMode.GetNickname(photonView.Owner, PlayerType));
 
         if(!photonView.IsMine)
             playerCollider.enabled = false;
@@ -380,7 +404,7 @@ public class PlayerCharacter : MonoBehaviourPun
     private void RpcSetNickname(string nickname)
     {
         playerNicknameText.text = nickname;
-        playerNicknameText.color = GameMode.GetPlayerColorBasedOnPlayerType(photonView.Owner);
+        playerNicknameText.color = GameMode.GetPlayerColor(PlayerType);
     }
 
     public void Move(Vector2 direction)
@@ -448,7 +472,7 @@ public class PlayerCharacter : MonoBehaviourPun
     {
         Projectile leftProjectile = Instantiate(projectilePrefab, fixedPositionToSpawn, Quaternion.Euler(0, 0, zRotation));
         leftProjectile.Destroyed += OnProjectileDestroyed;
-        leftProjectile.Init(photonView.OwnerActorNr, shotId, _piercingProjectilesActive, _fasterFireActive);
+        leftProjectile.Init(PlayerId, shotId, _piercingProjectilesActive, _fasterFireActive);
         leftProjectile.Collider2D.enabled = photonView.IsMine;
         _projectilesActive++;
     }
@@ -494,13 +518,14 @@ public class PlayerCharacter : MonoBehaviourPun
         {
             if(!_hasMedkit) return;
             
-            Player otherPlayer = other.GetComponent<PhotonView>().Owner;
-            
-            if(otherPlayer == null || otherPlayer == PhotonNetwork.LocalPlayer || !GameMode.IsPlayerOutOfLives(otherPlayer)) return;
-            
+            PlayerCharacter otherCharacter = other.GetComponent<PlayerCharacter>();
+
+            if(otherCharacter == null || otherCharacter == this || GameMode.Instance == null ||
+               !GameMode.Instance.IsOutOfLives(otherCharacter)) return;
+
             SetPickupState(Pickup.PickupType.Medkit, false);
-            
-            GameMode.Instance.RequestRespawnDeadPlayer(otherPlayer);
+
+            GameMode.Instance.RequestRespawnDeadPlayer(otherCharacter);
         }
     }
 
@@ -605,7 +630,8 @@ public class PlayerCharacter : MonoBehaviourPun
             playerSprites[i].enabled = true;
         }
 
-        if (photonView.IsMine && GameMode.Instance.CurrentLives > 0)
+        // Sem vidas o corpo fica na cena, esperando o medkit de outro jogador.
+        if (photonView.IsMine && GameMode.Instance != null && !GameMode.Instance.IsOutOfLives(this))
         {
             PhotonNetwork.Destroy(gameObject);
         }
@@ -765,7 +791,7 @@ public class PlayerCharacter : MonoBehaviourPun
                 if(!photonView.IsMine) return;
 
                 if(GameMode.Instance == null) return;
-                GameMode.Instance.AddExtraLife();
+                GameMode.Instance.AddExtraLife(PlayerType);
                 
                 TextMeshProUGUI oneUPText = Instantiate(plusScoreTextPrefab, plusScoreContainer);
                 oneUPText.text = "+1UP";
@@ -832,17 +858,19 @@ public class PlayerCharacter : MonoBehaviourPun
 
         foreach (var deadPlayer in deadPlayers)
         {
-            if(deadPlayer == null || _medkitWarningPanelDisableCallback.ContainsKey(deadPlayer.Owner.ActorNumber)) continue;
+            if(deadPlayer == null || deadPlayer == this || _medkitWarningPanelDisableCallback.ContainsKey(deadPlayer.PlayerId)) continue;
 
             deadPlayer.playerMedkitWarningPanel.gameObject.SetActive(true);
 
-            _medkitWarningPanelDisableCallback.Add(deadPlayer.Owner.ActorNumber, () =>
+            int deadPlayerId = deadPlayer.PlayerId;
+            _medkitWarningPanelDisableCallback.Add(deadPlayerId, () =>
             {
                 if (!photonView.IsMine) return;
 
-                deadPlayer.playerMedkitWarningPanel.gameObject.SetActive(false);
-                
-                _medkitWarningPanelDisableCallback.Remove(deadPlayer.Owner.ActorNumber);
+                if (deadPlayer != null)
+                    deadPlayer.playerMedkitWarningPanel.gameObject.SetActive(false);
+
+                _medkitWarningPanelDisableCallback.Remove(deadPlayerId);
             });
             
             deadPlayer.OnPlayerRessurected += DisableMedkitWarning;
@@ -862,7 +890,7 @@ public class PlayerCharacter : MonoBehaviourPun
         }
         else
         {
-            if (!_medkitWarningPanelDisableCallback.TryGetValue(resurrectedPlayer.Owner.ActorNumber,
+            if (!_medkitWarningPanelDisableCallback.TryGetValue(resurrectedPlayer.PlayerId,
                     out var disableCallback)) return;
         
             disableCallback?.Invoke();
@@ -918,7 +946,7 @@ public class PlayerCharacter : MonoBehaviourPun
 
     private void OnAddScoreToPlayer(int playerID, int points)
     {
-        if(!photonView.IsMine || playerID != photonView.OwnerActorNr) return;
+        if(!photonView.IsMine || playerID != PlayerId) return;
 
         AddScoreText(points);
     }

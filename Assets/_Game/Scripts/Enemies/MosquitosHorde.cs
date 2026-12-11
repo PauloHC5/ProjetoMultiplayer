@@ -188,8 +188,6 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
     {
         if (_bAlreadySetHordePositions) return;
 
-        Debug.Log($"Spawning horde positions");
-
         for (int row = 0; row < this.rows; row++)
         {
             float width = 4.0f * (this.columns - 1);

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using _Game.Scripts;
+using _Game.Scripts.SpaceInvaders;
 using AYellowpaper.SerializedCollections;
 using Photon.Pun;
 using Photon.Realtime;
@@ -41,7 +42,9 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     public GameObject stopInvasionWarning;
     public GameObject queenIncoming;
     public GameObject waveCompleted;
-    
+    [Tooltip("Aviso 'Press Start to join the game' do multiplayer local (offline). Controlado pelo LocalPlayerJoinListener.")]
+    public TextMeshProUGUI joinPromptText;
+
     [Header("UI Screens")]
     public GameObject gameOverUIScreen;
     public GameObject matchPreparationUIScreen;
@@ -71,7 +74,8 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     [Header("Events")]
     public UnityEvent onCountdownChanged;
 
-    private PlayerUIStatus _localPlayerStatus;
+    /// <summary>Um Player Status UI por jogador local (online sempre 1; offline 1 por jogador no multiplayer local).</summary>
+    private readonly Dictionary<LocalPlayerSlot, PlayerUIStatus> _localPlayerStatuses = new Dictionary<LocalPlayerSlot, PlayerUIStatus>();
     private bool _bGameIsRunning = false;
     private WaveProgressBar _waveProgressBar;
     private Coroutine _waveProgressBarRoutine;
@@ -87,16 +91,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         waveCounterText.gameObject.SetActive(false);
         waveProgressBarObj.SetActive(false);
         outOfLives.SetActive(false);
-        
-        _localPlayerStatus = new PlayerUIStatus
-        {
-            PlayerUIStatusObject = null,
-            PlayerIcon = null,
-            PlayerNicknameText = null,
-            ScoreCounterText = null,
-            LivesCounterText = null
-        };       
-        
+
         _waveProgressBar = new WaveProgressBar
         {
             WaveSlider = waveProgressBarObj.GetComponentInChildren<Slider>(),
@@ -155,6 +150,9 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         // Com outra tela por cima (tutorial, pause...) o botão não pode iniciar a wave.
         if (_startWaveScreen != null && !_startWaveScreen.IsTop) return;
 
+        // O Start/Enter que fez alguém entrar na partida também chega aqui como "Submit": ignora esse aperto.
+        if (LocalPlayerJoinListener.JoinedThisFrame) return;
+
         GameMode.Instance.StartWave();
     }
 
@@ -200,50 +198,117 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
 
     private void UpdateScore()
     {
-        if(PhotonNetwork.LocalPlayer == null || _localPlayerStatus.ScoreCounterText == null) return;
-        
-        if(PhotonNetwork.LocalPlayer.CustomProperties.TryGetValue(GameMode.PlayerScoreKey, out var index))
+        foreach (var (localPlayer, playerStatus) in _localPlayerStatuses)
         {
-            int currentScore = (int)index;
-            _localPlayerStatus.ScoreCounterText.text = currentScore.ToString();
-        }
-    }
-    
-    private void OnLivesChanged(int lives)
-    {
-        if(_localPlayerStatus.LivesCounterText == null) return;
-        
-        if(lives <= 0)
-        {            
-            _localPlayerStatus.LivesCounterText.text = "0";
-            outOfLives.SetActive(true);
-            return;
-        }
-        
-        outOfLives.SetActive(false);
-        _localPlayerStatus.LivesCounterText.text = lives.ToString();
-    }
-    
-    private void OnPlayerCharacterSpawned(Player player, PlayerCharacter playerCharacter, int currentLives)
-    {
-        if(player == null || playerCharacter == null) return;
-        
-        if(player.IsLocal)
-        {
-            SpawnPlayerStatusUI(player);                        
-            _localPlayerStatus.LivesCounterText.text = currentLives.ToString();
+            if (playerStatus.ScoreCounterText != null)
+                playerStatus.ScoreCounterText.text = localPlayer.Score.ToString();
         }
     }
 
-    private void SpawnPlayerStatusUI(Player player)
+    private void OnLivesChanged(LocalPlayerSlot localPlayer)
     {
-        if (_localPlayerStatus.PlayerUIStatusObject != null) return;
+        UpdateOutOfLivesWarning();
+
+        if (!_localPlayerStatuses.TryGetValue(localPlayer, out PlayerUIStatus playerStatus) ||
+            playerStatus.LivesCounterText == null) return;
+
+        playerStatus.LivesCounterText.text = Mathf.Max(localPlayer.Lives, 0).ToString();
+        UpdateOutOfLivesLook(localPlayer, playerStatus);
+    }
+
+    [Header("Local Multiplayer")]
+    [Tooltip("Transparência do Player Status UI de quem ficou sem vidas.")]
+    [SerializeField, Range(0f, 1f)] private float outOfLivesStatusAlpha = 0.4f;
+
+    /// <summary>Jogador sem vidas fica com o Player Status UI apagado (os outros continuam jogando).</summary>
+    private void UpdateOutOfLivesLook(LocalPlayerSlot localPlayer, PlayerUIStatus playerStatus)
+    {
+        if (playerStatus.PlayerUIStatusObject == null) return;
+
+        if (!playerStatus.PlayerUIStatusObject.TryGetComponent(out CanvasGroup canvasGroup))
+            canvasGroup = playerStatus.PlayerUIStatusObject.AddComponent<CanvasGroup>();
+
+        canvasGroup.alpha = localPlayer.IsOutOfLives ? outOfLivesStatusAlpha : 1f;
+    }
+
+    /// <summary>Jogador local saiu da partida: some o Player Status UI dele.</summary>
+    private void OnLocalPlayerRemoved(LocalPlayerSlot localPlayer)
+    {
+        if (_localPlayerStatuses.TryGetValue(localPlayer, out PlayerUIStatus playerStatus))
+        {
+            if (playerStatus.PlayerUIStatusObject != null)
+                Destroy(playerStatus.PlayerUIStatusObject);
+
+            _localPlayerStatuses.Remove(localPlayer);
+        }
+
+        UpdateOutOfLivesWarning();
+    }
+
+    /// <summary>Mantém os Player Status UI na ordem Player1, Player2, Player3 (alguém pode sair e entrar de novo).</summary>
+    private void SortPlayerStatuses()
+    {
+        var statuses = new List<KeyValuePair<LocalPlayerSlot, PlayerUIStatus>>(_localPlayerStatuses);
+        statuses.RemoveAll(entry => entry.Value.PlayerUIStatusObject == null);
+        if (statuses.Count <= 1) return;
+
+        statuses.Sort((a, b) => ((int)a.Key.PlayerType).CompareTo((int)b.Key.PlayerType));
+
+        int firstIndex = int.MaxValue;
+        foreach (var entry in statuses)
+            firstIndex = Mathf.Min(firstIndex, entry.Value.PlayerUIStatusObject.transform.GetSiblingIndex());
+
+        for (int i = 0; i < statuses.Count; i++)
+            statuses[i].Value.PlayerUIStatusObject.transform.SetSiblingIndex(firstIndex + i);
+    }
+
+    /// <summary>O aviso "Out of Lives" aparece quando nenhum jogador desta máquina tem vidas.</summary>
+    private void UpdateOutOfLivesWarning()
+    {
+        if (GameMode.Instance == null || GameMode.Instance.LocalPlayers.Count == 0) return;
+
+        bool allOutOfLives = true;
+        foreach (var localPlayer in GameMode.Instance.LocalPlayers)
+        {
+            // Jogador ainda sem personagem (esperando o master) não conta.
+            if (!_localPlayerStatuses.ContainsKey(localPlayer)) continue;
+
+            if (!localPlayer.IsOutOfLives)
+            {
+                allOutOfLives = false;
+                break;
+            }
+        }
+
+        outOfLives.SetActive(allOutOfLives && _localPlayerStatuses.Count > 0);
+    }
+
+    private void OnPlayerCharacterSpawned(LocalPlayerSlot localPlayer)
+    {
+        if(localPlayer == null || localPlayer.Character == null) return;
+
+        SpawnPlayerStatusUI(localPlayer);
+
+        if (_localPlayerStatuses.TryGetValue(localPlayer, out PlayerUIStatus playerStatus))
+        {
+            playerStatus.LivesCounterText.text = localPlayer.Lives.ToString();
+            playerStatus.ScoreCounterText.text = localPlayer.Score.ToString();
+            UpdateOutOfLivesLook(localPlayer, playerStatus);
+        }
+
+        SortPlayerStatuses();
+        UpdateOutOfLivesWarning();
+    }
+
+    private void SpawnPlayerStatusUI(LocalPlayerSlot localPlayer)
+    {
+        if (_localPlayerStatuses.ContainsKey(localPlayer)) return;
 
         GameObject playerStatusGO = Instantiate(playerStatusPrefab, Vector3.zero, Quaternion.identity);
-        
+
         if(playerStatusGO == null)
         {
-            Debug.LogError("Failed to instantiate player status UI for player: " + player.NickName);
+            Debug.LogError("Failed to instantiate player status UI for player: " + localPlayer.Nickname);
             return;
         }
 
@@ -265,17 +330,31 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
             LivesCounterText = livesCounterText
         };
 
-        playerIcon.sprite = playerIconSprites[GameMode.GetPlayerType(player)];
-        playerStatus.PlayerNicknameText.text = player.NickName;
-        playerStatus.ScoreCounterText.text = "0";
-        playerStatus.LivesCounterText.text = GameMode.Instance.StartingLives.ToString();
+        playerIcon.sprite = playerIconSprites[localPlayer.PlayerType];
+        playerStatus.PlayerNicknameText.text = localPlayer.Nickname;
+        playerStatus.ScoreCounterText.text = localPlayer.Score.ToString();
+        playerStatus.LivesCounterText.text = localPlayer.Lives.ToString();
 
-        _localPlayerStatus = playerStatus;
+        _localPlayerStatuses.Add(localPlayer, playerStatus);
+    }
+
+    private void OnJoinPromptChanged(bool visible, bool keyboardJoinable)
+    {
+        if (joinPromptText == null) return;
+
+        // Sem o P1 o teclado também pode entrar (Enter).
+        joinPromptText.text = keyboardJoinable
+            ? "Press Start / Enter to join the game"
+            : "Press Start to join the game";
+
+        joinPromptText.gameObject.SetActive(visible);
     }
 
     private void OnGameOver(GameMode.GameOverReason reason)
     {
         // Hide all other UI elements
+        LocalPlayerJoinListener.JoinPromptChanged -= OnJoinPromptChanged;
+        OnJoinPromptChanged(false, false);
         gameCountDownOverlay.SetActive(false);
         gameCountdownText.enabled = false;
         outOfLives.SetActive(false);
@@ -312,24 +391,19 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
 
     private void SetupScoreBoard()
     {
-        // Get all players and their scores
-        var players = PhotonNetwork.CurrentRoom.Players.Values;
-        List<Player> sortedPlayers = new List<Player>(players);
+        // Online: jogadores da sala; offline: jogadores locais (ver GameMode.GetScoreboard).
+        List<GameMode.ScoreboardEntry> entries = GameMode.Instance.GetScoreboard();
 
-        // sort players by score in ascending order of the score
-        sortedPlayers.Sort((p1, p2) => {
-            int score1 = GameMode.GetPlayerScore(p1);
-            int score2 = GameMode.GetPlayerScore(p2);
-            return score2.CompareTo(score1); // Descending order
-        });
+        // Maior score primeiro
+        entries.Sort((e1, e2) => e2.Score.CompareTo(e1.Score));
 
-        for (int i = 0; i < sortedPlayers.Count; i++)
+        for (int i = 0; i < entries.Count; i++)
         {
-            CreateScoreInfoForPlayer(sortedPlayers[i], i + 1, GameMode.GetPlayerScore(sortedPlayers[i]));
+            CreateScoreInfoForPlayer(entries[i], i + 1);
         }
     }
 
-    private void CreateScoreInfoForPlayer(Player player, int rank, int score)
+    private void CreateScoreInfoForPlayer(GameMode.ScoreboardEntry entry, int rank)
     {
         if(playerRankIconSprites == null || !playerRankIconSprites.ContainsKey(rank))
         {
@@ -344,16 +418,16 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         var playerNicknameText = scoreInfoGO.transform.GetChild(3).GetComponent<TextMeshProUGUI>();
         var playerScoreCounterText = scoreInfoGO.transform.GetChild(5).GetComponent<TextMeshProUGUI>();
 
-        Color playerColor = GameMode.GetPlayerColorBasedOnPlayerType(player);
-        
+        Color playerColor = GameMode.GetPlayerColor(entry.PlayerType);
+
         scoreInfoGO.GetComponent<Image>().color = playerColor;
-        
+
         scoreRankIcon.sprite = playerRankIconSprites[rank];
         scoreRankIcon.color = playerColor;
-        playerIcon.sprite = playerIconSprites[GameMode.GetPlayerType(player)];
-        playerNicknameText.text = player.NickName;
+        playerIcon.sprite = playerIconSprites[entry.PlayerType];
+        playerNicknameText.text = entry.Nickname;
         playerNicknameText.color = playerColor;
-        playerScoreCounterText.text = score.ToString();
+        playerScoreCounterText.text = entry.Score.ToString();
     }
     
     public void ReturnToMainMenu()
@@ -479,6 +553,9 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         GameMode.OnHordeProgressChanged += UpdateProgressBar;
         GameMode.WaveCompletedEvent += OnWaveCompleted;
         GameMode.RoomReady += OnRoomReady;
+        GameMode.OnLocalPlayerRemoved += OnLocalPlayerRemoved;
+        LocalPlayerJoinListener.JoinPromptChanged += OnJoinPromptChanged;
+        OnJoinPromptChanged(LocalPlayerJoinListener.IsJoinPromptVisible, LocalPlayerJoinListener.IsKeyboardJoinable);
         SceneTransitioner.Instance?.OnTransitionStart.AddListener(OnTransitionStart);
         
         PhotonNetwork.AddCallbackTarget(this);
@@ -495,6 +572,8 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         GameMode.OnHordeProgressChanged -= UpdateProgressBar;
         GameMode.WaveCompletedEvent -= OnWaveCompleted;
         GameMode.RoomReady -= OnRoomReady;
+        GameMode.OnLocalPlayerRemoved -= OnLocalPlayerRemoved;
+        LocalPlayerJoinListener.JoinPromptChanged -= OnJoinPromptChanged;
         SceneTransitioner.Instance?.OnTransitionStart.RemoveListener(OnTransitionStart);
         
         PhotonNetwork.RemoveCallbackTarget(this);
