@@ -50,6 +50,9 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     public GameObject waveOverlay;
     public TextMeshProUGUI waveCounterText;
     public GameObject waveProgressBarObj;
+    [SerializeField, Min(0f)] private float waveProgressBarTweenDuration = 0.25f;
+    [SerializeField, Min(0f)] private float waveProgressOverlayTweenDuration = 0.25f;
+    [SerializeField, Min(0f)] private Vector3 waveProgressOverlayScale = new Vector3(1.2f, 1.2f, 1.2f);
     
     [Header("Player Status UI Elements")]
     public GameObject statusBarUI;    
@@ -71,6 +74,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     private PlayerUIStatus _localPlayerStatus;
     private bool _bGameIsRunning = false;
     private WaveProgressBar _waveProgressBar;
+    private Coroutine _waveProgressBarRoutine;
     private MatchPreparationUI _matchPreparationUI;
     private UIScreen _startWaveScreen;
 
@@ -376,13 +380,61 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     {
         int wholeProgress = Mathf.FloorToInt(progress);
 
-        _waveProgressBar.WaveSlider.value = wholeProgress;
+        if (_waveProgressBarRoutine != null)
+            StopCoroutine(_waveProgressBarRoutine);
+        
+        if(progress == 0)
+        {
+            _waveProgressBar.WaveSlider.value = 0;
+            _waveProgressBar.WaveProgressText.text = "0%";
+            return;
+        }
+        
+        _waveProgressBarRoutine = StartCoroutine(AnimateWaveProgressBar(wholeProgress));
         _waveProgressBar.WaveProgressText.text = $"{wholeProgress}%";
 
         if(progress >= 100)
         {
             StartCoroutine(QueenIncomingRoutine());
         }
+    }
+
+    private IEnumerator AnimateWaveProgressBar(float targetValue)
+    {
+        Slider slider = _waveProgressBar.WaveSlider;
+        float startValue = slider.value;
+        float elapsed = 0f;
+
+        while (elapsed < waveProgressOverlayTweenDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / waveProgressOverlayTweenDuration);
+            waveProgressBarObj.transform.localScale = Vector3.Lerp(Vector3.one, waveProgressOverlayScale, Mathf.SmoothStep(0f, 1f, t));
+            yield return null;
+        }
+        
+        elapsed = 0f;
+
+        while (elapsed < waveProgressBarTweenDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / waveProgressBarTweenDuration);
+            slider.value = Mathf.Lerp(startValue, targetValue, Mathf.SmoothStep(0f, 1f, t));
+            yield return null;
+        }
+        
+        elapsed = 0f;
+
+        while (elapsed < waveProgressOverlayTweenDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / waveProgressOverlayTweenDuration);
+            waveProgressBarObj.transform.localScale = Vector3.Lerp(waveProgressOverlayScale, Vector3.one, Mathf.SmoothStep(0f, 1f, t));
+            yield return null;
+        }
+
+        slider.value = targetValue;
+        _waveProgressBarRoutine = null;
     }
 
     private IEnumerator QueenIncomingRoutine()
