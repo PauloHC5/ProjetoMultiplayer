@@ -37,6 +37,7 @@ public class PlayerCharacter : MonoBehaviourPun
     [Header("UI")]
     [SerializeField] private RectTransform pickupsStatusPanel;
     public SerializedDictionary<Pickup.PickupType, Sprite> pickupTypeSprites;
+    [SerializeField] private PickupStatusSlotUI pickupStatusSlotPrefab;
     public RectTransform playerMedkitWarningPanel;    
     public float medkitWarningPanelSinMultiplier = 1.0f;
     public float medkitWarningPanelAmplitude = 5.0f;
@@ -80,8 +81,8 @@ public class PlayerCharacter : MonoBehaviourPun
     private Coroutine _invincibleCoroutine;
     private TrailRenderer _trailRenderer;
     private Shield_VFX _shieldVFX;
-    // Um ícone por tipo de pickup, criado uma vez só e ligado/desligado conforme o pickup ativo.
-    private readonly Dictionary<Pickup.PickupType, Image> _pickupIcons = new Dictionary<Pickup.PickupType, Image>();
+    // Um slot (ícone + barra de duração) por tipo de pickup, criado uma vez só e ligado/desligado conforme o pickup ativo.
+    private readonly Dictionary<Pickup.PickupType, PickupStatusSlotUI> _pickupIcons = new Dictionary<Pickup.PickupType, PickupStatusSlotUI>();
     private Stack<TextMeshProUGUI> _plusScoreTextPool;
     // Lista (e não Queue): dá pra indexar e remover sem LINQ, sem gerar lixo a cada morte.
     private readonly List<TextMeshProUGUI> _usedPlusScoreTexts = new List<TextMeshProUGUI>();
@@ -902,20 +903,19 @@ public class PlayerCharacter : MonoBehaviourPun
     {
         if(!photonView.IsMine) yield break;
 
-        var pickIconImage = SetPickupIconActive(pickupType, true);
-        if(pickIconImage == null) yield break;
+        var pickupSlot = SetPickupIconActive(pickupType, true, true);
+        if(pickupSlot == null || duration <= 0f) yield break;
 
         float countdown = duration;
-        Color originalColor = pickIconImage.color;
         float aThirdDuration = duration / 3f;
 
         while (countdown > 0)
         {
+            pickupSlot.SetProgress(countdown / duration);
+
             if (countdown <= aThirdDuration)
-            {
-                float alpha = Mathf.PingPong(Time.time * 5, 1);
-                pickIconImage.color = new Color(originalColor.r, originalColor.g, originalColor.b, alpha);
-            }
+                pickupSlot.SetIconAlpha(Mathf.PingPong(Time.time * 5, 1));
+
             countdown -= Time.deltaTime;
             yield return null;
         }
@@ -927,37 +927,36 @@ public class PlayerCharacter : MonoBehaviourPun
     {
         foreach (var pickupType in pickupTypeSprites.Keys)
         {
-            var pickupIcon = CreatePickupIcon(pickupType);
-            pickupIcon.gameObject.SetActive(false);
-            _pickupIcons[pickupType] = pickupIcon;
+            var pickupSlot = CreatePickupIcon(pickupType);
+            pickupSlot.gameObject.SetActive(false);
+            _pickupIcons[pickupType] = pickupSlot;
         }
     }
 
-    // Liga/desliga o ícone já criado do pickup. Ao ligar, restaura o alpha (o piscar do fim
-    // da duração deixa ele alterado) e manda o ícone pro fim do painel, mantendo a ordem de coleta.
-    private Image SetPickupIconActive(Pickup.PickupType pickupType, bool active)
+    // Liga/desliga o slot já criado do pickup. Ao ligar, restaura o alpha do ícone (o piscar do fim
+    // da duração deixa ele alterado), enche a barra e manda o slot pro fim do painel, mantendo a ordem de coleta.
+    private PickupStatusSlotUI SetPickupIconActive(Pickup.PickupType pickupType, bool active, bool showDurationBar = false)
     {
-        if (!_pickupIcons.TryGetValue(pickupType, out var pickupIcon) || pickupIcon == null) return null;
+        if (!_pickupIcons.TryGetValue(pickupType, out var pickupSlot) || pickupSlot == null) return null;
 
         if (active)
         {
-            Color color = pickupIcon.color;
-            pickupIcon.color = new Color(color.r, color.g, color.b, 1f);
-            pickupIcon.transform.SetAsLastSibling();
+            pickupSlot.SetIconAlpha(1f);
+            pickupSlot.SetProgress(1f);
+            pickupSlot.SetBarVisible(showDurationBar);
+            pickupSlot.transform.SetAsLastSibling();
         }
 
-        pickupIcon.gameObject.SetActive(active);
-        return pickupIcon;
+        pickupSlot.gameObject.SetActive(active);
+        return pickupSlot;
     }
 
-    private Image CreatePickupIcon(Pickup.PickupType pickupType)
+    private PickupStatusSlotUI CreatePickupIcon(Pickup.PickupType pickupType)
     {
-        GameObject pickupIconGO = new GameObject($"PickupIcon_{pickupType}");
-        pickupIconGO.transform.SetParent(pickupsStatusPanel, false);
-
-        var pickIconImage = pickupIconGO.AddComponent<Image>();
-        pickIconImage.sprite = pickupTypeSprites[pickupType];
-        return pickIconImage;
+        var pickupSlot = Instantiate(pickupStatusSlotPrefab, pickupsStatusPanel, false);
+        pickupSlot.name = $"PickupStatusSlot_{pickupType}";
+        pickupSlot.SetSprite(pickupTypeSprites[pickupType]);
+        return pickupSlot;
     }
 
     private void OnGameOver(GameMode.GameOverReason reason)
