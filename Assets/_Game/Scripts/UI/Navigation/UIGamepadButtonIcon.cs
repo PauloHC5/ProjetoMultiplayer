@@ -20,7 +20,7 @@ public class UIGamepadButtonIcon : MonoBehaviour
     [Tooltip("Botão do controle mostrado (pela posição: South = A no Xbox e ✕ no PlayStation).")]
     [SerializeField] private GamepadIcon icon = GamepadIcon.ButtonSouth;
 
-    [Tooltip("Tabela de sprites. Vazio = usa o asset padrão (Resources/Gamepad Icon Set).")]
+    [Tooltip("Tabela de sprites. Vazio = usa o asset padrão (Resources/UI/Gamepad Icon Set).")]
     [SerializeField] private GamepadIconSet iconSet;
 
     [Tooltip("Esconde o ícone quando o jogador não está usando um gamepad.")]

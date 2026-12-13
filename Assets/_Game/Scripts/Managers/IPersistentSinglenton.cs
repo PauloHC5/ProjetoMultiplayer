@@ -16,7 +16,8 @@ public abstract class IPersistentSinglenton<T> : MonoBehaviour where T : MonoBeh
                 _uniqueInstance = FindAnyObjectByType<T>();
                 if (_uniqueInstance == null)
                 {
-                    GameObject SingletonPrefab = Resources.Load<GameObject>(typeof(T).Name);
+                    GameObject SingletonPrefab = Resources.Load<GameObject>("Managers/" + typeof(T).Name) ??
+                                                 Resources.Load<GameObject>(typeof(T).Name);
                     if (SingletonPrefab != null)
                     {
                         GameObject singletonGameObject = Instantiate<GameObject>(SingletonPrefab);

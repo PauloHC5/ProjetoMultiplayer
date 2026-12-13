@@ -47,19 +47,19 @@ public enum GamepadIcon
 /// <summary>
 /// Tabela "botão do controle -> sprite" para cada estilo de controle (Xbox e PlayStation).
 /// Configurada uma vez só; todos os UIGamepadButtonIcon usam o asset padrão
-/// (Resources/Gamepad Icon Set) se nenhum outro for definido no componente.
+/// (Resources/UI/Gamepad Icon Set) se nenhum outro for definido no componente.
 /// </summary>
 [CreateAssetMenu(fileName = "Gamepad Icon Set", menuName = "UI/Gamepad Icon Set")]
 public class GamepadIconSet : ScriptableObject
 {
-    public const string DefaultResourcePath = "Gamepad Icon Set";
+    public const string DefaultResourcePath = "UI/Gamepad Icon Set";
 
     [SerializeField] private SerializedDictionary<GamepadIcon, Sprite> xboxIcons = new SerializedDictionary<GamepadIcon, Sprite>();
     [SerializeField] private SerializedDictionary<GamepadIcon, Sprite> playStationIcons = new SerializedDictionary<GamepadIcon, Sprite>();
 
     private static GamepadIconSet _default;
 
-    /// <summary>Asset padrão em Resources/Gamepad Icon Set.</summary>
+    /// <summary>Asset padrão em Resources/UI/Gamepad Icon Set.</summary>
     public static GamepadIconSet Default
     {
         get

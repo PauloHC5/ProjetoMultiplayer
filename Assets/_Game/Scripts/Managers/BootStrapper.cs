@@ -10,6 +10,9 @@ public static class BootStrapper
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void BeforeSceneLoad()
     {
+        // Permite que os prefabs de rede fiquem em subpastas de Resources (Pickups/, Enemies/...).
+        PhotonNetwork.PrefabPool = new ResourcesPrefabPool();
+
         GameManager gameManager = GameManager.Instance;
     }
 }
