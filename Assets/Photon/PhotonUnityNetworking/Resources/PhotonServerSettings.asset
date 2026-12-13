@@ -109,6 +109,11 @@ MonoBehaviour:
   - RessurectPlayer
   - RpcOnPlayerOutOfLives
   - SpawnInitialHorde
+  - RpcContinue
+  - RpcMarkAsDiscarded
+  - RpcReplicateContinueCountdown
+  - RpcRequestContinue
+  - RpcStartContinuePrompt
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 0

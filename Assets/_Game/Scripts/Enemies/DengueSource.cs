@@ -98,6 +98,14 @@ public class DengueSource : MonoBehaviour
         PhotonNetwork.Destroy(gameObject);
     }
     
+    /// <summary>Só o master. Continue: remove o foco sem pontos (quem chama já se desinscreveu do OnDengueSourceDestroyed).</summary>
+    public void Discard()
+    {
+        if (!PhotonNetwork.IsMasterClient) return;
+
+        PhotonNetwork.Destroy(gameObject);
+    }
+
     private void DestroyWhenAllMosquitosDestroyed()
     {
         Destroy();

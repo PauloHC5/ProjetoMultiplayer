@@ -137,6 +137,7 @@ namespace _Game.Scripts.Enemies
         private Coroutine _onDamageVfxCoroutine;
         private AudioStop _stopQueenBuzzAudio;
         private AudioStop _stopQueenPreparingAudio;
+        private bool _bDiscarded;
 
         public float StandardBehaviourDuration =>
             Random.Range(minStandardBehaviourDuration, maxStandardBehaviourDuration);
@@ -228,11 +229,38 @@ namespace _Game.Scripts.Enemies
             _stopQueenBuzzAudio?.Invoke();
             _stopQueenPreparingAudio?.Invoke();
 
-            GameManager.Instance.AudioManager.PlaySfx(queenKilledSfx);
-            
-            GameMode.Instance.AddScoreToAllPlayers(points);
-
             PhotonNetwork.RemoveCallbackTarget(this);
+
+            // Removida por um continue: não morreu, então sem som de morte e sem pontos.
+            if (_bDiscarded) return;
+
+            GameManager.Instance.AudioManager.PlaySfx(queenKilledSfx);
+
+            GameMode.Instance.AddScoreToAllPlayers(points);
+        }
+
+        /// <summary>Continue: tira a rainha da cena sem contar como derrotada (sem pontos, som ou corpo).</summary>
+        public void Discard()
+        {
+            if (PhotonHandlers.CanUseNetwork)
+            {
+                if (!PhotonHandlers.IsAuthority) return;
+
+                // RPC antes do Destroy: chega antes em todos os clients (mesmo canal confiável).
+                _photonView.RPC(nameof(RpcMarkAsDiscarded), RpcTarget.All);
+                PhotonNetwork.Destroy(gameObject);
+            }
+            else
+            {
+                _bDiscarded = true;
+                Destroy(gameObject);
+            }
+        }
+
+        [PunRPC]
+        private void RpcMarkAsDiscarded()
+        {
+            _bDiscarded = true;
         }
 
         public void OnMasterClientSwitched(Player newMasterClient)

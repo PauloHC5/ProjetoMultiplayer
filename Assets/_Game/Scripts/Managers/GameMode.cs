@@ -47,7 +47,9 @@ namespace _Game.Scripts
             WaitingForPlayers,
             Countdown,
             InProgress,
-            GameOver
+            GameOver,
+            /// <summary>Seria Game Over, mas o time ainda tem continues: "Continue?" com contagem regressiva na tela.</summary>
+            ContinuePrompt
         }
 
         public enum GameOverReason
@@ -94,7 +96,13 @@ namespace _Game.Scripts
         [SerializeField] private DengueSourceSpawnSettings dengueSourceSpawnSettingsWith3CharactersAlive;
         [SerializeField] private float radiusCheckPlayerDengueSource = 5.0f;
 
-        [Header("Musics")] 
+        [Header("Continue")]
+        [Tooltip("Continues do time na partida inteira (não se recuperam).")]
+        [SerializeField] private int startingContinues = 3;
+        [Tooltip("Segundos da contagem do 'Continue?' (de N até 0) antes de virar Game Over.")]
+        [SerializeField] private int continueCountdownDuration = 10;
+
+        [Header("Musics")]
         public AudioClip awaitingPlayersMusic;
         public AudioClip battleMusic;
         public AudioClip gameOverMusic;
@@ -115,6 +123,10 @@ namespace _Game.Scripts
         private int _dengueSourcesInScene = 0;
         private int _hordesSpawnedInCurrentWave = 0;
         private Dictionary<PlayerType, PlayerCharacter> _playerCharacters;
+        private int _continuesLeft;
+        private int _continueCountdown;
+        private GameOverReason _pendingGameOverReason;
+        private Coroutine _continueCountdownRoutine;
 
         /// <summary>Jogadores desta máquina. Online sempre 1; offline pode ter vários (multiplayer local).</summary>
         private readonly List<LocalPlayerSlot> _localPlayers = new List<LocalPlayerSlot>();
@@ -128,6 +140,8 @@ namespace _Game.Scripts
         public int HordesSpawnedInCurrentWave => _hordesSpawnedInCurrentWave;
         public GameState CurrentGameState => _currentGameState;
         public MosquitosHorde MosquitosHordeInTheScene => _mosquitosHordeInTheScene;
+        public int ContinuesLeft => _continuesLeft;
+        public bool CanContinue => _currentGameState == GameState.ContinuePrompt && _continuesLeft > 0;
 
         private List<DebugPlayerCheck> _debugCheckPlayerAround;
         
@@ -156,13 +170,20 @@ namespace _Game.Scripts
         public static Action<float> OnHordeProgressChanged;
         public static Action<List<PlayerCharacter>> OnPlayerOutOfLives;
         public static Action<int, int> OnAddScoreToPlayer;
-        
+        /// <summary>O "Continue?" abriu: (contagem inicial, continues restantes).</summary>
+        public static Action<int, int> OnContinuePromptStarted;
+        public static Action<int> OnContinueCountdownChanged;
+        /// <summary>O "Continue?" fechou sem Game Over (alguém continuou, ou a wave acabou enquanto ele estava aberto).</summary>
+        public static Action OnContinuePromptClosed;
+
 
         protected override void Awake()
         {
             base.Awake();
 
             _photonView = GetComponent<PhotonView>();
+
+            _continuesLeft = startingContinues;
 
             _playerCharacters = new Dictionary<PlayerType, PlayerCharacter>
             {
@@ -618,7 +639,8 @@ namespace _Game.Scripts
             if (PhotonNetwork.CurrentRoom.PlayerCount != 1) return;
 
             // No Game Over quem para a horda é ela mesma (RpcReplicateGameOver); não pode voltar a andar.
-            if (_currentGameState == GameState.GameOver) return;
+            // No "Continue?" ela fica parada até o continue (alguém pode renascer nesse meio-tempo).
+            if (_currentGameState == GameState.GameOver || _currentGameState == GameState.ContinuePrompt) return;
 
             _mosquitosHordeInTheScene.stopMovement = _playerCharactersAlive <= 0;
         }
@@ -648,7 +670,7 @@ namespace _Game.Scripts
         {
             if (!PhotonNetwork.IsMasterClient) return;
 
-            photonView.RPC(nameof(RpcReplicateWaveStatus), newPlayer, _currentWave, _hordesSpawnedInCurrentWave);
+            photonView.RPC(nameof(RpcReplicateWaveStatus), newPlayer, _currentWave, _hordesSpawnedInCurrentWave, _continuesLeft);
 
             photonView.RPC(nameof(RpcReplicatePlayerCharactersAlive), newPlayer, _playerCharactersAlive);
         }
@@ -665,6 +687,15 @@ namespace _Game.Scripts
                 SetPlayerCharactersAlive(playersWithLives);
 
             CheckIfAllPlayersAreOutOfLives();
+        }
+
+        public override void OnMasterClientSwitched(Player newMasterClient)
+        {
+            base.OnMasterClientSwitched(newMasterClient);
+
+            // A contagem do "Continue?" roda no master: se ele saiu no meio dela, o novo master continua de onde parou.
+            if (PhotonNetwork.IsMasterClient && _currentGameState == GameState.ContinuePrompt && _continueCountdownRoutine == null)
+                _continueCountdownRoutine = StartCoroutine(ContinueCountdownRoutine());
         }
 
         /// <summary>
@@ -684,14 +715,188 @@ namespace _Game.Scripts
             if (bDebugMode)
                 Debug.Log("GameMode.CheckIfAllPlayersAreOutOfLives: no player with lives left in the room -> Game Over");
 
-            _photonView.RPC(nameof(RpcGameOver), RpcTarget.All, GameOverReason.AllPlayersDied);
+            RequestGameOver(GameOverReason.AllPlayersDied);
+        }
+
+        /// <summary>
+        /// Só o master. Toda situação de Game Over passa por aqui: se o time ainda tem continues,
+        /// abre o "Continue?" em vez de encerrar a partida.
+        /// </summary>
+        private void RequestGameOver(GameOverReason reason)
+        {
+            if (!PhotonNetwork.IsMasterClient) return;
+            // Também evita um segundo pedido (outro mosquito encostando no limite, alguém morrendo no "Continue?"...).
+            if (_currentGameState != GameState.InProgress) return;
+
+            if (_continuesLeft > 0)
+                _photonView.RPC(nameof(RpcStartContinuePrompt), RpcTarget.All, reason);
+            else
+                _photonView.RPC(nameof(RpcGameOver), RpcTarget.All, reason);
         }
 
         [PunRPC]
-        private void RpcReplicateWaveStatus(int waveNumber, int hordesSpawned)
+        private void RpcStartContinuePrompt(GameOverReason reason)
+        {
+            _currentGameState = GameState.ContinuePrompt;
+            _pendingGameOverReason = reason;
+            _continueCountdown = continueCountdownDuration;
+
+            if (bDebugMode)
+                Debug.Log($"GameMode.RpcStartContinuePrompt: {reason} | continues left: {_continuesLeft}");
+
+            // A horda para de avançar (e de atirar: MosquitoFire ignora com stopMovement).
+            SetAllHordesStopped();
+
+            CancelInvoke(nameof(SpawnPickup));
+            CancelInvoke(nameof(SpawnDengueSource));
+
+            OnContinuePromptStarted?.Invoke(_continueCountdown, _continuesLeft);
+
+            if (PhotonNetwork.IsMasterClient)
+                _continueCountdownRoutine = StartCoroutine(ContinueCountdownRoutine());
+        }
+
+        /// <summary>Só o master: conta até 0 e, se ninguém continuar, é Game Over.</summary>
+        private IEnumerator ContinueCountdownRoutine()
+        {
+            while (_continueCountdown > 0)
+            {
+                yield return new WaitForSeconds(1f);
+                _photonView.RPC(nameof(RpcReplicateContinueCountdown), RpcTarget.All, _continueCountdown - 1);
+            }
+
+            yield return new WaitForSeconds(1f);
+
+            _continueCountdownRoutine = null;
+            _photonView.RPC(nameof(RpcGameOver), RpcTarget.All, _pendingGameOverReason);
+        }
+
+        [PunRPC]
+        private void RpcReplicateContinueCountdown(int countdown)
+        {
+            _continueCountdown = countdown;
+            OnContinueCountdownChanged?.Invoke(_continueCountdown);
+        }
+
+        /// <summary>Botão "Continue" (qualquer jogador, de qualquer client). Quem decide é o master.</summary>
+        public void RequestContinue()
+        {
+            if (!CanContinue) return;
+
+            _photonView.RPC(nameof(RpcRequestContinue), RpcTarget.MasterClient);
+        }
+
+        [PunRPC]
+        private void RpcRequestContinue()
+        {
+            // Dois jogadores apertando juntos, ou o pedido chegando depois do 0: só o primeiro vale.
+            if (!PhotonNetwork.IsMasterClient || !CanContinue) return;
+
+            StopContinueCountdown();
+
+            _photonView.RPC(nameof(RpcContinue), RpcTarget.All, _continuesLeft - 1);
+        }
+
+        [PunRPC]
+        private void RpcContinue(int continuesLeft)
+        {
+            _continuesLeft = continuesLeft;
+
+            // Já sai do ContinuePrompt aqui (bloqueia outro continue); o StartWaveCountdown confirma o Countdown em todos.
+            _currentGameState = GameState.Countdown;
+
+            if (bDebugMode)
+                Debug.Log($"GameMode.RpcContinue: continues left: {_continuesLeft}");
+
+            OnContinuePromptClosed?.Invoke();
+
+            // A wave recomeça do zero na contagem: nada pendente da tentativa anterior pode disparar.
+            CancelInvoke(nameof(SpawnHorde));
+            CancelInvoke(nameof(SpawnMosquitoQueen));
+            CancelInvoke(nameof(SpawnPickup));
+            CancelInvoke(nameof(SpawnDengueSource));
+
+            UnsubscribeFromEnemiesInTheScene();
+
+            if (PhotonNetwork.IsMasterClient)
+                DiscardEnemiesAndDengueSources();
+
+            // Todos voltam com as vidas iniciais; o score fica como está.
+            foreach (var localPlayer in _localPlayers.ToList())
+            {
+                if (localPlayer.PlayerType == PlayerType.None) continue;
+
+                if (localPlayer.IsOutOfLives)
+                    RespawnOutOfLivesPlayer(localPlayer); // já volta com startingLives
+                else
+                    SetLives(localPlayer, startingLives); // vivo, ou esperando o respawn (o PlayerDeathCooldown dele continua)
+            }
+
+            // Mesma wave, a partir da horda em que parou (ou da rainha), com a contagem 3-2-1 de sempre.
+            if (PhotonNetwork.IsMasterClient)
+                StartCoroutine(StartWaveCountdown());
+        }
+
+        private void StopContinueCountdown()
+        {
+            if (_continueCountdownRoutine == null) return;
+
+            StopCoroutine(_continueCountdownRoutine);
+            _continueCountdownRoutine = null;
+        }
+
+        private static void SetAllHordesStopped()
+        {
+            foreach (var horde in FindObjectsByType<MosquitosHorde>(FindObjectsSortMode.None))
+                horde.stopMovement = true;
+        }
+
+        private void UnsubscribeFromEnemiesInTheScene()
+        {
+            if (_mosquitosHordeInTheScene)
+            {
+                _mosquitosHordeInTheScene.AllMosquitosDestroyedEvent -= HordeKilled;
+                _mosquitosHordeInTheScene.OnMosquitoKilled -= MosquitoKilled;
+            }
+
+            if (_mosquitoQueenInTheScene)
+            {
+                _mosquitoQueenInTheScene.MosquitoQueenDeathEvent -= WaveCompleted;
+                _mosquitoQueenInTheScene.OnMosquitoKilled -= MosquitoKilled;
+            }
+
+            _mosquitosHordeInTheScene = null;
+            _mosquitoQueenInTheScene = null;
+        }
+
+        /// <summary>
+        /// Só o master. Continue: some com hordas, rainha e focos de dengue da tentativa anterior,
+        /// sem dar pontos nem tocar os sons de "morto".
+        /// </summary>
+        private void DiscardEnemiesAndDengueSources()
+        {
+            foreach (var horde in FindObjectsByType<MosquitosHorde>(FindObjectsSortMode.None))
+                horde.Discard();
+
+            foreach (var queen in FindObjectsByType<MosquitoQueen>(FindObjectsSortMode.None))
+                queen.Discard();
+
+            // Os focos apontam para a horda antiga (spawnam mosquitos nela), então vão junto.
+            foreach (var dengueSource in FindObjectsByType<DengueSource>(FindObjectsSortMode.None))
+            {
+                dengueSource.OnDengueSourceDestroyed -= OnDengueSourceDestroyed;
+                dengueSource.Discard();
+            }
+
+            _dengueSourcesInScene = 0;
+        }
+
+        [PunRPC]
+        private void RpcReplicateWaveStatus(int waveNumber, int hordesSpawned, int continuesLeft)
         {
             _currentWave = waveNumber;
             _hordesSpawnedInCurrentWave = hordesSpawned;
+            _continuesLeft = continuesLeft;
         }
 
         public void StartWave()
@@ -714,7 +919,19 @@ namespace _Game.Scripts
                 yield return new WaitForSeconds(1.0f);
             }
 
-            SpawnHorde();
+            SpawnWaveEnemies();
+        }
+
+        /// <summary>
+        /// Começo de wave: a primeira horda. Depois de um continue: a horda em que o time parou,
+        /// ou a rainha se todas as hordas da wave já tinham sido derrotadas.
+        /// </summary>
+        private void SpawnWaveEnemies()
+        {
+            if (_hordesSpawnedInCurrentWave >= hordesPerWave)
+                SpawnMosquitoQueen();
+            else
+                SpawnHorde();
         }
 
         [PunRPC]
@@ -752,6 +969,8 @@ namespace _Game.Scripts
         private void SpawnHorde()
         {
             if (!PhotonNetwork.IsMasterClient) return;
+            // Horda derrotada durante o "Continue?": a próxima só nasce depois do continue (SpawnWaveEnemies).
+            if (_currentGameState == GameState.ContinuePrompt) return;
 
             _mosquitosHordeInTheScene = PhotonNetwork
                 .InstantiateRoomObject(mosquitosHordePrefab.name, mosquitosHordePrefab.transform.position,
@@ -780,6 +999,10 @@ namespace _Game.Scripts
 
             _mosquitosHordeInTheScene.AllMosquitosDestroyedEvent += HordeKilled;
             _mosquitosHordeInTheScene.OnMosquitoKilled += MosquitoKilled;
+
+            // Horda da rainha nascendo durante o "Continue?": já nasce parada.
+            if (_currentGameState == GameState.ContinuePrompt)
+                _mosquitosHordeInTheScene.stopMovement = true;
 
             // Horda nova nascendo enquanto todo mundo espera o respawn: já nasce parada.
             UpdateHordePausedWhileNobodyAlive();
@@ -927,6 +1150,7 @@ namespace _Game.Scripts
         private void SpawnMosquitoQueen()
         {
             if (!PhotonNetwork.IsMasterClient) return;
+            if (_currentGameState == GameState.ContinuePrompt) return;
 
             var mosquitoQueen = PhotonNetwork
                 .InstantiateRoomObject(mosquitoQueenPrefab.name, mosquitoQueenPrefab.transform.position,
@@ -959,6 +1183,13 @@ namespace _Game.Scripts
             _mosquitoQueenInTheScene.MosquitoQueenDeathEvent -= WaveCompleted;
             _mosquitoQueenInTheScene.OnMosquitoKilled -= MosquitoKilled;
             _mosquitoQueenInTheScene = null;
+
+            // Um tiro que já estava no ar matou a rainha com o "Continue?" aberto: a wave foi vencida, nada de Game Over.
+            if (_currentGameState == GameState.ContinuePrompt)
+            {
+                StopContinueCountdown();
+                OnContinuePromptClosed?.Invoke();
+            }
 
             _hordesSpawnedInCurrentWave = 0;
 
@@ -1050,26 +1281,8 @@ namespace _Game.Scripts
             if (bDebugMode)
                 Debug.Log("GameMode.OnInvadersReachedLimit");
 
-            _photonView.RPC(nameof(RpcReplicateMosquitosReachedLimit), RpcTarget.All);
-        }
-
-        [PunRPC]
-        private void RpcReplicateMosquitosReachedLimit()
-        {
-            _mosquitosHordeInTheScene.OnMosquitoKilled -= MosquitoKilled;
-            _mosquitosHordeInTheScene.AllMosquitosDestroyedEvent -= WaveCompleted;
-            MosquitosLimit.OnMosquitosReachedLimit -= OnMosquitosReachedLimit;
-
-            OnPlayerCharacterSpawned = null;
-
-            // Estado primeiro: zerar as vidas dispara OnPlayerPropertiesUpdate -> CheckIfAllPlayersAreOutOfLives,
-            // que não pode gerar um segundo game over com o motivo errado.
-            _currentGameState = GameState.GameOver;
-            SetAllLocalPlayersOutOfLives();
-
-            if (!PhotonNetwork.IsMasterClient) return;
-
-            _photonView.RPC(nameof(RpcGameOver), RpcTarget.All, GameOverReason.MosquitosReachedLimit);
+            // Cada mosquito que encosta no limite dispara isso; o RequestGameOver só aceita o primeiro.
+            RequestGameOver(GameOverReason.MosquitosReachedLimit);
         }
 
         private void OnPlayerDestroyed(PlayerCharacter playerCharacterDestroyed)
@@ -1125,6 +1338,8 @@ namespace _Game.Scripts
         [PunRPC]
         private void RpcGameOver(GameOverReason reason)
         {
+            // Estado primeiro: zerar as vidas dispara OnPlayerPropertiesUpdate -> CheckIfAllPlayersAreOutOfLives,
+            // que não pode gerar um segundo game over.
             _currentGameState = GameState.GameOver;
 
             if (bDebugMode)
@@ -1133,10 +1348,22 @@ namespace _Game.Scripts
             if (PhotonNetwork.CurrentRoom.IsOpen)
                 PhotonNetwork.CurrentRoom.IsOpen = false;
 
+            MosquitosLimit.OnMosquitosReachedLimit -= OnMosquitosReachedLimit;
+
+            if (_mosquitosHordeInTheScene)
+                _mosquitosHordeInTheScene.OnMosquitoKilled -= MosquitoKilled;
+
+            if (reason == GameOverReason.MosquitosReachedLimit)
+                OnPlayerCharacterSpawned = null;
+
             SetAllLocalPlayersOutOfLives();
 
             StopAllCoroutines();
+            _continueCountdownRoutine = null;
             CancelInvoke(nameof(SpawnPickup));
+            CancelInvoke(nameof(SpawnDengueSource));
+            CancelInvoke(nameof(SpawnHorde));
+            CancelInvoke(nameof(SpawnMosquitoQueen));
 
             GameManager.Instance.AudioManager.StopMusic();
             GameManager.Instance.AudioManager.PlayMusic(gameOverMusic);
@@ -1191,6 +1418,9 @@ namespace _Game.Scripts
 
         private void SpawnPickup()
         {
+            // Fora da wave (Continue?, Game Over) a corrente de spawns para; a próxima contagem religa.
+            if (_currentGameState != GameState.InProgress) return;
+
             PickupSpawnSettings spawnSettings = GetCurrentPickupSpawnSettings();
 
             if (PhotonNetwork.IsMasterClient)
@@ -1292,6 +1522,8 @@ namespace _Game.Scripts
 
         private void SpawnDengueSource()
         {
+            if (_currentGameState != GameState.InProgress) return;
+
             if (_dengueSourcesInScene >= GetCurrentDengueSourceSpawnSettings().MaxDengueSourcesInScene)
             {
                 InvokeDengueSourceSpawn();

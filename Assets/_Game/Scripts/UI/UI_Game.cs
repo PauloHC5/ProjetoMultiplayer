@@ -67,6 +67,13 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     public TextMeshProUGUI wavesReachedText;
     public Transform scoreBoardContent;
     
+    [Header("Continue UI Elements")]
+    [Tooltip("Tela do 'Continue?' (com UIScreen, para o foco do gamepad cair no botão).")]
+    public GameObject continueUIScreen;
+    public TextMeshProUGUI continueCountdownText;
+    public TextMeshProUGUI continuesLeftText;
+    public Button continueButton;
+
     [Header("UI Prefabs")]
     public GameObject playerStatusPrefab;
     public GameObject playerScoreInfoPrefab;
@@ -91,6 +98,12 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         waveCounterText.gameObject.SetActive(false);
         waveProgressBarObj.SetActive(false);
         outOfLives.SetActive(false);
+
+        if (continueUIScreen != null)
+            continueUIScreen.SetActive(false);
+
+        if (continueButton != null)
+            continueButton.onClick.AddListener(OnContinueButtonClicked);
 
         _waveProgressBar = new WaveProgressBar
         {
@@ -350,8 +363,52 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         joinPromptText.gameObject.SetActive(visible);
     }
 
+    private void OnContinuePromptStarted(int countdown, int continuesLeft)
+    {
+        if (continueUIScreen == null) return;
+
+        outOfLives.SetActive(false);
+
+        OnContinueCountdownChanged(countdown);
+
+        if (continuesLeftText != null)
+            continuesLeftText.text = $"Continues: {continuesLeft}";
+
+        if (continueButton != null)
+            continueButton.interactable = true;
+
+        continueUIScreen.SetActive(true);
+    }
+
+    private void OnContinueCountdownChanged(int countdown)
+    {
+        if (continueCountdownText != null)
+            continueCountdownText.text = countdown.ToString();
+    }
+
+    private void OnContinueButtonClicked()
+    {
+        if (GameMode.Instance == null || !GameMode.Instance.CanContinue) return;
+
+        // Evita mandar vários pedidos enquanto a resposta do master não chega.
+        continueButton.interactable = false;
+
+        GameMode.Instance.RequestContinue();
+    }
+
+    private void HideContinuePrompt()
+    {
+        if (continueUIScreen != null)
+            continueUIScreen.SetActive(false);
+
+        UpdateOutOfLivesWarning();
+    }
+
     private void OnGameOver(GameMode.GameOverReason reason)
     {
+        if (continueUIScreen != null)
+            continueUIScreen.SetActive(false);
+
         // Hide all other UI elements
         LocalPlayerJoinListener.JoinPromptChanged -= OnJoinPromptChanged;
         OnJoinPromptChanged(false, false);
@@ -554,6 +611,9 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         GameMode.WaveCompletedEvent += OnWaveCompleted;
         GameMode.RoomReady += OnRoomReady;
         GameMode.OnLocalPlayerRemoved += OnLocalPlayerRemoved;
+        GameMode.OnContinuePromptStarted += OnContinuePromptStarted;
+        GameMode.OnContinueCountdownChanged += OnContinueCountdownChanged;
+        GameMode.OnContinuePromptClosed += HideContinuePrompt;
         LocalPlayerJoinListener.JoinPromptChanged += OnJoinPromptChanged;
         OnJoinPromptChanged(LocalPlayerJoinListener.IsJoinPromptVisible, LocalPlayerJoinListener.IsKeyboardJoinable);
         SceneTransitioner.Instance?.OnTransitionStart.AddListener(OnTransitionStart);
@@ -573,6 +633,9 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         GameMode.WaveCompletedEvent -= OnWaveCompleted;
         GameMode.RoomReady -= OnRoomReady;
         GameMode.OnLocalPlayerRemoved -= OnLocalPlayerRemoved;
+        GameMode.OnContinuePromptStarted -= OnContinuePromptStarted;
+        GameMode.OnContinueCountdownChanged -= OnContinueCountdownChanged;
+        GameMode.OnContinuePromptClosed -= HideContinuePrompt;
         LocalPlayerJoinListener.JoinPromptChanged -= OnJoinPromptChanged;
         SceneTransitioner.Instance?.OnTransitionStart.RemoveListener(OnTransitionStart);
         
@@ -590,6 +653,9 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         {
             _matchPreparationUI.StartGameButton.onClick.RemoveListener(StartWave);
         }
+
+        if (continueButton != null)
+            continueButton.onClick.RemoveListener(OnContinueButtonClicked);
     }
 
     public void OnPlayerEnteredRoom(Player newPlayer) { }

@@ -109,6 +109,8 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
     private MosquitoBehaviourStateDifficulty _currentBehaviourDifficulty;
     private List<Mosquito> _infectedMosquitos = new List<Mosquito>();
     private AudioStop _stopHordeBuzzAudio;
+    private bool _bDestroyRequested;
+    private bool _bDiscarded;
 
     public int TotalMosquitos => this.rows * this.columns;
     public float PercentAlive => ((float)AmountAlive / (float)TotalMosquitos) * 100f;
@@ -515,8 +517,11 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
         {
             AllMosquitosDestroyedEvent?.Invoke();
 
-            if (PhotonNetwork.IsMasterClient)
+            if (PhotonNetwork.IsMasterClient && !_bDestroyRequested)
+            {
+                _bDestroyRequested = true;
                 PhotonNetwork.Destroy(gameObject);
+            }
         }
         
         GameManager.Instance.AudioManager.PlaySfx(mosquitoKilledSfx);
@@ -829,6 +834,27 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
         GameManager.Instance.AudioManager.ChangeSfxPitch(hordeBuzzSfx, 1.0f, true);
     }
 
+    /// <summary>
+    /// Só o master. Continue: tira a horda da cena sem o som de "horda derrotada"
+    /// (não dispara AllMosquitosDestroyedEvent, então não conta como horda vencida).
+    /// </summary>
+    public void Discard()
+    {
+        if (!PhotonNetwork.IsMasterClient || _bDestroyRequested) return;
+
+        _bDestroyRequested = true;
+
+        // RPC antes do Destroy: chega antes em todos os clients (mesmo canal confiável).
+        _photonView.RPC(nameof(RpcMarkAsDiscarded), RpcTarget.All);
+        PhotonNetwork.Destroy(gameObject);
+    }
+
+    [PunRPC]
+    private void RpcMarkAsDiscarded()
+    {
+        _bDiscarded = true;
+    }
+
     private void OnGameOver(GameMode.GameOverReason reason)
     {
         _photonView.RPC(nameof(RpcReplicateGameOver), RpcTarget.All);
@@ -868,7 +894,9 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
         if(GameManager.Instance == null) return;
 
         _stopHordeBuzzAudio?.Invoke();
-        GameManager.Instance.AudioManager.PlaySfx(hordeKilledSfx);
+
+        if (!_bDiscarded)
+            GameManager.Instance.AudioManager.PlaySfx(hordeKilledSfx);
     }
 
     private void OnDrawGizmos()
