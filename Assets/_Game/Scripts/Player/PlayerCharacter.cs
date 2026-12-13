@@ -80,7 +80,8 @@ public class PlayerCharacter : MonoBehaviourPun
     private Coroutine _invincibleCoroutine;
     private TrailRenderer _trailRenderer;
     private Shield_VFX _shieldVFX;
-    private Image _medkitIconImage;
+    // Um ícone por tipo de pickup, criado uma vez só e ligado/desligado conforme o pickup ativo.
+    private readonly Dictionary<Pickup.PickupType, Image> _pickupIcons = new Dictionary<Pickup.PickupType, Image>();
     private Stack<TextMeshProUGUI> _plusScoreTextPool;
     // Lista (e não Queue): dá pra indexar e remover sem LINQ, sem gerar lixo a cada morte.
     private readonly List<TextMeshProUGUI> _usedPlusScoreTexts = new List<TextMeshProUGUI>();
@@ -175,7 +176,8 @@ public class PlayerCharacter : MonoBehaviourPun
         }
         
         InitializePlusScoreTextPool();
-        
+        InitializePickupIcons();
+
         playerSprites[3].enabled = photonView.IsMine;
     }
     
@@ -801,11 +803,11 @@ public class PlayerCharacter : MonoBehaviourPun
                 break;
             case Pickup.PickupType.FasterFire:
                 _fasterFireActive = state;
-                StartCoroutine(PickupIconRoutine(pickupType, duration));
+                if(state) StartCoroutine(PickupIconRoutine(pickupType, duration));
                 break;
             case Pickup.PickupType.PiercingProjectiles:
                 _piercingProjectilesActive = state;
-                StartCoroutine(PickupIconRoutine(pickupType, duration));
+                if(state) StartCoroutine(PickupIconRoutine(pickupType, duration));
                 break;
             case Pickup.PickupType.Repellent:
                 if(state)
@@ -822,11 +824,11 @@ public class PlayerCharacter : MonoBehaviourPun
                 {
                     animator.SetFloat(AnimMultiplierHash, state ? 2f : 1f);
                 }
-                StartCoroutine(PickupIconRoutine(pickupType, duration));
+                if(state) StartCoroutine(PickupIconRoutine(pickupType, duration));
                 break;
             case Pickup.PickupType.TripleFire:
                 _tripleShootActive = state;
-                StartCoroutine(PickupIconRoutine(pickupType, duration));
+                if(state) StartCoroutine(PickupIconRoutine(pickupType, duration));
                 break;
             case Pickup.PickupType.Toolbox:
                 if(!photonView.IsMine || !BarriersManager.Instance) return;
@@ -836,10 +838,7 @@ public class PlayerCharacter : MonoBehaviourPun
                 if(!photonView.IsMine || !GameMode.Instance) return;
                 _hasMedkit = state;
                 
-                if(!state)
-                    Destroy(_medkitIconImage.gameObject);                
-                else
-                    _medkitIconImage = CreatePickupIcon(pickupType);
+                SetPickupIconActive(pickupType, state);
 
                 List<PlayerCharacter> deadPlayers = GameMode.Instance.CheckIfIsThereAnyPlayersOutOfLives();
                 
@@ -903,8 +902,8 @@ public class PlayerCharacter : MonoBehaviourPun
     {
         if(!photonView.IsMine) yield break;
 
-        // Create an empty GameObject to hold the pickup icon
-        var pickIconImage = CreatePickupIcon(pickupType);
+        var pickIconImage = SetPickupIconActive(pickupType, true);
+        if(pickIconImage == null) yield break;
 
         float countdown = duration;
         Color originalColor = pickIconImage.color;
@@ -921,16 +920,42 @@ public class PlayerCharacter : MonoBehaviourPun
             yield return null;
         }
 
-        Destroy(pickIconImage.gameObject);
+        SetPickupIconActive(pickupType, false);
+    }
+
+    private void InitializePickupIcons()
+    {
+        foreach (var pickupType in pickupTypeSprites.Keys)
+        {
+            var pickupIcon = CreatePickupIcon(pickupType);
+            pickupIcon.gameObject.SetActive(false);
+            _pickupIcons[pickupType] = pickupIcon;
+        }
+    }
+
+    // Liga/desliga o ícone já criado do pickup. Ao ligar, restaura o alpha (o piscar do fim
+    // da duração deixa ele alterado) e manda o ícone pro fim do painel, mantendo a ordem de coleta.
+    private Image SetPickupIconActive(Pickup.PickupType pickupType, bool active)
+    {
+        if (!_pickupIcons.TryGetValue(pickupType, out var pickupIcon) || pickupIcon == null) return null;
+
+        if (active)
+        {
+            Color color = pickupIcon.color;
+            pickupIcon.color = new Color(color.r, color.g, color.b, 1f);
+            pickupIcon.transform.SetAsLastSibling();
+        }
+
+        pickupIcon.gameObject.SetActive(active);
+        return pickupIcon;
     }
 
     private Image CreatePickupIcon(Pickup.PickupType pickupType)
     {
-        GameObject pickupIconGO = new GameObject("PickupIcon");
+        GameObject pickupIconGO = new GameObject($"PickupIcon_{pickupType}");
         pickupIconGO.transform.SetParent(pickupsStatusPanel, false);
-        pickupIconGO.AddComponent<Image>();
 
-        var pickIconImage = pickupIconGO.GetComponent<Image>();
+        var pickIconImage = pickupIconGO.AddComponent<Image>();
         pickIconImage.sprite = pickupTypeSprites[pickupType];
         return pickIconImage;
     }
