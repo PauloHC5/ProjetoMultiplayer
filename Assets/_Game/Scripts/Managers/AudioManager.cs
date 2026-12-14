@@ -234,7 +234,7 @@ public class AudioManager
         _audioMixer.SetFloat("MusicVolume", -80f);
     }
 
-    public void PlaySfx(AudioClip clip, float pitch, float volume)
+    public void PlaySfx(AudioClip clip, float pitch = 1f, float volume = 1f)
     {
         InternalPlaySfx(clip, pitch, volume);
     }    

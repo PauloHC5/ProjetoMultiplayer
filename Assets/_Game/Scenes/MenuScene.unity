@@ -725,7 +725,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 41.9
+  m_fontSize: 46.8
   m_fontSizeBase: 56.62
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1736,7 +1736,7 @@ MonoBehaviour:
         m_MethodName: PlayOneShot
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 8300000, guid: bd585f1eb0ad7cc4585fc34aeeadd4a8, type: 3}
+          m_ObjectArgument: {fileID: 8300000, guid: d57e756c9b7c79b4b8d664bb00d85dec, type: 3}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -3337,7 +3337,7 @@ MonoBehaviour:
         m_MethodName: PlayOneShot
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 8300000, guid: bd585f1eb0ad7cc4585fc34aeeadd4a8, type: 3}
+          m_ObjectArgument: {fileID: 8300000, guid: d57e756c9b7c79b4b8d664bb00d85dec, type: 3}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -8276,7 +8276,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -2.8, y: 93.1}
+  m_AnchoredPosition: {x: -2.8, y: 93.100006}
   m_SizeDelta: {x: 462.39, y: 154.13}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3640388158363877295

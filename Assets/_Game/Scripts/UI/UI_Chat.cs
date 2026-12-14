@@ -41,9 +41,9 @@ public class UI_Chat : MonoBehaviourPunCallbacks
 
     [Header("Sfx")]
     [Tooltip("Toca quando chega mensagem de outro player com o chat aberto.")]
-    [SerializeField] private AudioCue messageReceivedSfx;
+    [SerializeField] private AudioClip messageReceivedSfx;
     [Tooltip("Toca quando chega mensagem de outro player com o chat fechado (mensagem não lida).")]
-    [SerializeField] private AudioCue unreadMessageSfx;
+    [SerializeField] private AudioClip unreadMessageSfx;
 
     [Header("Chat Toggle Animation")]
     [SerializeField] private float toggleDuration = 0.35f;
@@ -216,6 +216,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
         {
             photonView.RPC(nameof(ReceiveChatMessage), RpcTarget.All, message);
             roomChat.chatInputField.text = string.Empty;
+            PlaySfx(messageReceivedSfx);
         }
     }
 
@@ -257,16 +258,18 @@ public class UI_Chat : MonoBehaviourPunCallbacks
         else
         {
             // Mensagem chegando com o chat fechado = não lida.
+            // O som só toca na primeira não lida, pra não repetir a cada mensagem.
+            bool isFirstUnread = _unreadCount == 0;
             SetUnreadCount(_unreadCount + 1);
-            PlaySfx(unreadMessageSfx);
+            if (isFirstUnread) PlaySfx(unreadMessageSfx);
         }
     }
 
-    private static void PlaySfx(AudioCue sfx)
+    private static void PlaySfx(AudioClip sfx)
     {
         // Enquanto os Sfx não forem atribuídos no Inspector, simplesmente não toca nada.
         if (sfx == null || GameManager.Instance == null) return;
-
+        
         GameManager.Instance.AudioManager.PlaySfx(sfx);
     }
 

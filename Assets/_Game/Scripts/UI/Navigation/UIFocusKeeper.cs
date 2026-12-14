@@ -120,6 +120,10 @@ public class UIFocusKeeper : MonoBehaviour
         var eventSystem = EventSystem.current;
         if (eventSystem == null) return;
 
+        // Digitando num campo de texto (ex.: chat): WASD/setas são texto, não navegação, e o foco
+        // não pode ser devolvido para a tela do topo (ex.: o botão Start Wave, que é modal).
+        if (UINavigationUtility.IsEditingText()) return;
+
         SetNavigationMode(ComputeNavigationMode());
 
         GameObject selected = eventSystem.currentSelectedGameObject;
