@@ -12,7 +12,12 @@ public class AutoHostARoom : MonoBehaviourPunCallbacks
     public int roomMaxPlayers = 0;
     
     public bool bDebugMode = false;
-    
+
+    // True só quando foi este componente que iniciou a conexão (Play direto na cena pelo Editor).
+    // Sem isso ele reagiria ao OnConnectedToMaster que o Photon dispara ao sair de uma sala
+    // vinda do menu, e entraria/criaria outra sala em vez de deixar o jogo voltar ao menu.
+    private bool _autoHosting;
+
     void Awake()
     {
         if (PhotonNetwork.IsConnected)
@@ -27,11 +32,14 @@ public class AutoHostARoom : MonoBehaviourPunCallbacks
         PhotonNetwork.NickName = "TestPlayer_" + Random.Range(1000, 9999);
         if(bDebugMode)
             Debug.Log("Connecting to Photon server as " + PhotonNetwork.NickName);
+        _autoHosting = true;
         PhotonNetwork.ConnectUsingSettings();
     }
 
     public override void OnConnectedToMaster()
     {
+        if (!_autoHosting) return;
+
         if (this.roomName != string.Empty)
         {
             if(bDebugMode)
@@ -66,6 +74,9 @@ public class AutoHostARoom : MonoBehaviourPunCallbacks
 
     public override void OnJoinedRoom()
     {
+        if (!_autoHosting) return;
+        _autoHosting = false; // auto-host concluído; daqui em diante não reage mais aos callbacks
+
         if(bDebugMode)
             Debug.Log("Joined room: " + PhotonNetwork.CurrentRoom.Name);
         
@@ -77,6 +88,8 @@ public class AutoHostARoom : MonoBehaviourPunCallbacks
 
     public override void OnJoinRoomFailed(short returnCode, string message)
     {
+        if (!_autoHosting) return;
+
         if(bDebugMode)
             Debug.LogWarning($"Failed to join room '{this.roomName}': {message}. Creating a new one.");
 
