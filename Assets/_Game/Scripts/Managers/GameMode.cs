@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using _Game.Scripts.Enemies;
-using _Game.Scripts.SpaceInvaders;
 using AYellowpaper.SerializedCollections;
 using Photon.Pun;
 using Photon.Realtime;
@@ -1032,7 +1031,7 @@ namespace _Game.Scripts
             if (!PhotonNetwork.IsMasterClient || playerID == -1) return;
 
             if (bDebugMode)
-                Debug.Log($"GameMode.MosquitoKilled: Player {playerID} killed an invader for {points} points");
+                Debug.Log($"GameMode.MosquitoKilled: Player {playerID} killed a mosquito for {points} points");
 
             if (PhotonHandlers.IsOffline)
             {
@@ -1279,7 +1278,7 @@ namespace _Game.Scripts
             if (!PhotonNetwork.IsMasterClient) return;
 
             if (bDebugMode)
-                Debug.Log("GameMode.OnInvadersReachedLimit");
+                Debug.Log("GameMode.OnMosquitosReachedLimit");
 
             // Every mosquito that touches the limit fires this; RequestGameOver only accepts the first one.
             RequestGameOver(GameOverReason.MosquitosReachedLimit);

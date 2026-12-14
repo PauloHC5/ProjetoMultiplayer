@@ -1581,7 +1581,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 511cd08b00a339c4eae1e48fcef0e9bd, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InvadersLimit
+  m_EditorClassIdentifier: Assembly-CSharp::MosquitosLimit
 --- !u!50 &602366389
 Rigidbody2D:
   serializedVersion: 5

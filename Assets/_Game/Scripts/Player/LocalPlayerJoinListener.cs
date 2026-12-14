@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
 
-namespace _Game.Scripts.SpaceInvaders
+namespace _Game.Scripts
 {
     /// <summary>
     /// Local multiplayer (offline only): detects free devices (without a player) and, when one of them presses

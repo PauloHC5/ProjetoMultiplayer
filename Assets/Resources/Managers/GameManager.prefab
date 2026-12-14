@@ -268,7 +268,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 380f69df57c6405e8c5592f3e15c487c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Game.Scripts.SpaceInvaders.InputDeviceTracker
+  m_EditorClassIdentifier: Assembly-CSharp::_Game.Scripts.InputDeviceTracker
 --- !u!114 &5262905333978173747
 MonoBehaviour:
   m_ObjectHideFlags: 0

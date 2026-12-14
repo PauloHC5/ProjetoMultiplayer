@@ -422,7 +422,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34d3c11a83b44f0eaad80b69a2d84582, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Game.Scripts.SpaceInvaders.PlayerController
+  m_EditorClassIdentifier: Assembly-CSharp::_Game.Scripts.PlayerController
   possessedPlayerCharacter: {fileID: 0}
 --- !u!114 &6794329756402564451
 MonoBehaviour:

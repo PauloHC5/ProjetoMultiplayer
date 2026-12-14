@@ -16,18 +16,6 @@ PrefabInstance:
       propertyPath: deadPrefab
       value: 
       objectReference: {fileID: 4142170118600857328, guid: 7b9067c7d3256704e963c44220686fdb, type: 3}
-    - target: {fileID: -2141858161189176034, guid: 9e2412c119f379d47bb0ec19dd06c263, type: 3}
-      propertyPath: animationSprites.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: -2141858161189176034, guid: 9e2412c119f379d47bb0ec19dd06c263, type: 3}
-      propertyPath: 'animationSprites.Array.data[0]'
-      value: 
-      objectReference: {fileID: 21300000, guid: c8e61345d3987184b973a87b6d24e87a, type: 3}
-    - target: {fileID: -2141858161189176034, guid: 9e2412c119f379d47bb0ec19dd06c263, type: 3}
-      propertyPath: 'animationSprites.Array.data[1]'
-      value: 
-      objectReference: {fileID: 21300000, guid: 62bd310435a5d0c468ae8052f0a3e83c, type: 3}
     - target: {fileID: 364302238411201926, guid: 9e2412c119f379d47bb0ec19dd06c263, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

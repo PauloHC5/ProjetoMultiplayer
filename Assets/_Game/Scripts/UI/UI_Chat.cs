@@ -75,16 +75,16 @@ public class UI_Chat : MonoBehaviourPunCallbacks
     {
         base.OnEnable();
         // Select on the gamepad opens/closes the chat (read-only: there's no virtual keyboard on PC).
-        _Game.Scripts.SpaceInvaders.PlayerController.OnChatPressed += OnChatPressed;
+        PlayerController.OnChatPressed += OnChatPressed;
     }
 
     public override void OnDisable()
     {
         base.OnDisable();
-        _Game.Scripts.SpaceInvaders.PlayerController.OnChatPressed -= OnChatPressed;
+        PlayerController.OnChatPressed -= OnChatPressed;
     }
 
-    private void OnChatPressed(_Game.Scripts.SpaceInvaders.PlayerController playerController)
+    private void OnChatPressed(PlayerController playerController)
     {
         ToogleChatUI();
     }

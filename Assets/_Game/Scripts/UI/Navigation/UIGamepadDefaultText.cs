@@ -1,4 +1,4 @@
-using _Game.Scripts.SpaceInvaders;
+using _Game.Scripts;
 using TMPro;
 using UnityEngine;
 

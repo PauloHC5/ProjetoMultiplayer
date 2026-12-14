@@ -104,26 +104,6 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: 2b8f3e2b7f0fa374ebda284e54ea73af, type: 2}
-    - target: {fileID: 7795914129631279361, guid: d309fc0006846c549aeb75c69f86a298, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: c80d3e0001f2de5489373f671415193f, type: 3}
-    - target: {fileID: 7795914129631279361, guid: d309fc0006846c549aeb75c69f86a298, type: 3}
-      propertyPath: m_Color.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7795914129631279361, guid: d309fc0006846c549aeb75c69f86a298, type: 3}
-      propertyPath: m_Color.g
-      value: 0.539783
-      objectReference: {fileID: 0}
-    - target: {fileID: 7795914129631279361, guid: d309fc0006846c549aeb75c69f86a298, type: 3}
-      propertyPath: m_Color.r
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7795914129631279361, guid: d309fc0006846c549aeb75c69f86a298, type: 3}
-      propertyPath: m_WasSpriteAssigned
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8158743021063156602, guid: d309fc0006846c549aeb75c69f86a298, type: 3}
       propertyPath: m_fontColor.g
       value: 0.3803922

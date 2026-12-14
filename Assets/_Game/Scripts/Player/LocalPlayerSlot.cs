@@ -1,4 +1,3 @@
-using _Game.Scripts.SpaceInvaders;
 using Photon.Pun;
 
 namespace _Game.Scripts

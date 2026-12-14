@@ -1,5 +1,4 @@
 using _Game.Scripts;
-using _Game.Scripts.SpaceInvaders;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;

@@ -45,7 +45,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 83b1db522b8b5f04a958ae6fc49632a3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Invaders
+  m_EditorClassIdentifier: Assembly-CSharp::MosquitosHorde
   rows: 6
   columns: 11
   missileAttackRate: 5

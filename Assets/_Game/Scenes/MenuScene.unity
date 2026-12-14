@@ -2221,7 +2221,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  mainMenuMusic: {fileID: 8300000, guid: 9651514508e5ec84b8c5b3f3557fa61e, type: 3}
+  mainMenuMusic: {fileID: 8300000, guid: 32faf9d867b6a41488aba417e2961daf, type: 3}
 --- !u!4 &355315494
 Transform:
   m_ObjectHideFlags: 0

@@ -1,5 +1,5 @@
 using System;
-using _Game.Scripts.SpaceInvaders;
+using _Game.Scripts;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;

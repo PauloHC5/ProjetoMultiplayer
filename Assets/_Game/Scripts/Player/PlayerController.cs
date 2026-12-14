@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Users;
 using UnityEngine.InputSystem.Utilities;
 
-namespace _Game.Scripts.SpaceInvaders
+namespace _Game.Scripts
 {
     /// <summary>
     /// Controls the character of ONE local player. Online there is only one; in local multiplayer (offline)

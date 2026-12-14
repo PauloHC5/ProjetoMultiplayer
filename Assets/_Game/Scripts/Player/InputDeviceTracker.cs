@@ -5,7 +5,7 @@ using UnityEngine.InputSystem.DualShock;
 using UnityEngine.InputSystem.EnhancedTouch;
 using UnityEngine.InputSystem.Utilities;
 
-namespace _Game.Scripts.SpaceInvaders
+namespace _Game.Scripts
 {
     public enum InputDeviceType
     {
