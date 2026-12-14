@@ -322,7 +322,12 @@ public class PlayerCharacter : MonoBehaviourPun
     {
         yield return new WaitUntil(() => PhotonNetwork.InRoom);
 
-        photonView.RPC(nameof(RpcStartInvincible), RpcTarget.AllBuffered);
+        // Só o dono anuncia a invencibilidade de spawn. Este Start roda também nas cópias remotas
+        // (ex.: quando um jogador novo entra, ele instancia os personagens de quem já estava na
+        // sala) e, sem essa checagem, cada cópia mandaria o RPC para todos, fazendo os jogadores
+        // antigos piscarem de novo. Quem entra depois recebe o estado pelo RPC bufferizado.
+        if (photonView.IsMine)
+            photonView.RPC(nameof(RpcStartInvincible), RpcTarget.AllBuffered);
 
         photonView.RPC(nameof(RpcSetNickname), RpcTarget.All, GameMode.GetNickname(photonView.Owner, PlayerType));
 
@@ -544,11 +549,12 @@ public class PlayerCharacter : MonoBehaviourPun
     {
         if (photonView.IsMine)
         {
-            photonView.RPC(nameof(RessurectPlayer), RpcTarget.Others);            
+            photonView.RPC(nameof(RessurectPlayer), RpcTarget.Others);
             playerCollider.enabled = true;
+
+            // Só o dono envia; as cópias remotas recebem por este mesmo RPC.
+            photonView.RPC(nameof(RpcStartInvincible), RpcTarget.AllBuffered);
         }
-        
-        photonView.RPC(nameof(RpcStartInvincible), RpcTarget.AllBuffered);
         foreach (var animator in characterAnimators)
         {
             animator.SetBool(IsDeadHash, false);
