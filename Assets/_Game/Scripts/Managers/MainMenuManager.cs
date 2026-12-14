@@ -241,8 +241,6 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
 
     public override void OnJoinedRoom()
     {
-        Debug.Log("MainMenuManager: Joined room " + PhotonNetwork.CurrentRoom.Name);
-        
         string roomSceneName = PhotonNetwork.CurrentRoom.CustomProperties.TryGetValue(PhotonHandlers.RoomSceneNameKey, out object value) ? value.ToString() : null;
 
         LoadRoomScene(roomSceneName);
@@ -262,10 +260,6 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
         {
             GameManager.Instance.LoadScene(GameManager.Instance.gameSceneName);
         }
-        else
-        {
-            Debug.LogWarning("Only the master client can load the room scene.");
-        }
     }
 
     public override void OnRoomListUpdate(List<RoomInfo> roomList)
@@ -279,8 +273,6 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
             else // If the room is added or updated, add or update it in the available rooms dictionary
                 _availableRooms[info.Name] = info;
         }
-        
-        Debug.Log($"Updated room list. Total available rooms: {_availableRooms.Count}");
     }
 
     public static void CreateRoom(string roomName)

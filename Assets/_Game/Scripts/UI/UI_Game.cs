@@ -142,7 +142,9 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     
     public void OnMasterClientSwitched(Player newMasterClient)
     {
+#if UNITY_EDITOR
         Debug.Log($"Master client switched to: {newMasterClient.NickName} (ActorNumber: {newMasterClient.ActorNumber})");
+#endif
         
         if(GameMode.Instance.CurrentGameState != GameMode.GameState.WaitingForPlayers) return;
         

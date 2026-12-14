@@ -10,6 +10,9 @@ public static class BootStrapper
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void BeforeSceneLoad()
     {
+        // Na build final (não-Development) nenhum log é emitido; no Editor e em Development Builds continua tudo.
+        Debug.unityLogger.logEnabled = Debug.isDebugBuild;
+
         // Permite que os prefabs de rede fiquem em subpastas de Resources (Pickups/, Enemies/...).
         PhotonNetwork.PrefabPool = new ResourcesPrefabPool();
 

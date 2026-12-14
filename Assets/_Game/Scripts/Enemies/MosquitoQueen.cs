@@ -190,11 +190,6 @@ namespace _Game.Scripts.Enemies
                 else
                     TakeDamage();
             }
-
-            if(Keyboard.current.lKey.wasPressedThisFrame && Keyboard.current.leftShiftKey.isPressed)
-            {
-                
-            }
 #endif
         }
 
