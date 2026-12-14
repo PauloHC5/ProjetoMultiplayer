@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using _Game.Scripts;
 using PixeLadder.EasyTransition;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -61,6 +62,8 @@ public class CursorManager : MonoBehaviour
     private CursorType? _override;
     private CursorType? _current;
     private SceneTransitioner _transitioner;
+    private bool _hiddenDuringGameplay;
+    private bool? _visible;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
@@ -70,6 +73,15 @@ public class CursorManager : MonoBehaviour
         var go = new GameObject("[CursorManager]");
         DontDestroyOnLoad(go);
         go.AddComponent<CursorManager>();
+    }
+
+    /// <summary>
+    /// True while a wave is being played: the cursor hides, but still shows up whenever a menu
+    /// (any UIScreen), the pause or the chat is open. Reset automatically when a scene loads.
+    /// </summary>
+    public static void SetHiddenDuringGameplay(bool hidden)
+    {
+        if (Instance != null) Instance._hiddenDuringGameplay = hidden;
     }
 
     /// <summary>Forces a cursor until <see cref="ClearOverride"/> is called.</summary>
@@ -118,18 +130,47 @@ public class CursorManager : MonoBehaviour
     private void OnApplicationFocus(bool hasFocus)
     {
         // Some platforms (WebGL, alt-tab on Windows) reset the cursor when focus comes back.
-        if (hasFocus) _current = null;
+        if (!hasFocus) return;
+
+        _current = null;
+        _visible = null;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         _transitioner = null;
         _pointerData = null;
+        _hiddenDuringGameplay = false;
     }
 
     private void Update()
     {
+        ApplyVisibility(ResolveVisibility());
         Apply(ResolveCursor());
+    }
+
+    /// <summary>
+    /// The cursor is hidden while:
+    /// - a physical gamepad is in use; or
+    /// - a wave is being played (<see cref="SetHiddenDuringGameplay"/>) and no menu is open
+    ///   (pause, options, tutorial, game over, continue, Start Wave button... = any UIScreen) nor the chat.
+    /// </summary>
+    private bool ResolveVisibility()
+    {
+        InputDeviceTracker tracker = InputDeviceTracker.Local;
+        if (tracker != null && tracker.CurrentDevice == InputDeviceType.Gamepad) return false;
+
+        if (!_hiddenDuringGameplay) return true;
+
+        return UIScreenStack.Count > 0 || UI_PauseMenu.IsOpen || UI_Chat.IsOpen;
+    }
+
+    private void ApplyVisibility(bool visible)
+    {
+        if (_visible == visible) return;
+
+        Cursor.visible = visible;
+        _visible = visible;
     }
 
     private CursorType ResolveCursor()

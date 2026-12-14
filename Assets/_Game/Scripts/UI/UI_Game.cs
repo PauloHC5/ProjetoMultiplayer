@@ -175,6 +175,10 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         if(PhotonHandlers.CanUseNetwork && !PhotonNetwork.IsMasterClient)
             _matchPreparationUI.AwaitingHostText.GetComponent<UIPanelScaleAnimator>().Hide();
 
+        // The wave is starting (for the host and for the clients): hide the mouse cursor until it ends.
+        if (countdown >= 0)
+            CursorManager.SetHiddenDuringGameplay(true);
+
         gameCountdownText.enabled = countdown >= 0;
         gameCountDownOverlay.SetActive(countdown >= 0);
         gameCountdownText.text = countdown.ToString();
@@ -208,6 +212,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     {
         waveCompleted.GetComponent<UIPanelScaleAnimator>().Hide();
         matchPreparationUIScreen.SetActive(true);
+        CursorManager.SetHiddenDuringGameplay(false);
     }
 
     private void UpdateScore()
@@ -418,6 +423,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         outOfLives.SetActive(false);
         matchPreparationUIScreen.SetActive(false);
         waveOverlay.SetActive(false);
+        CursorManager.SetHiddenDuringGameplay(false);
         waveCounterText.gameObject.SetActive(false);
         waveProgressBarObj.SetActive(false);
         
@@ -650,6 +656,8 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
 
     private void OnDestroy()
     {
+        CursorManager.SetHiddenDuringGameplay(false);
+
         if (_matchPreparationUI.StartGameButton != null)
         {
             _matchPreparationUI.StartGameButton.onClick.RemoveListener(StartWave);

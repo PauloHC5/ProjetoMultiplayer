@@ -122,7 +122,19 @@ namespace _Game.Scripts
             {
                 SetDevice(InputDeviceType.Touch);
             }
+
+            // Moving the mouse (not only clicking) brings back keyboard/mouse mode after using a gamepad,
+            // so the hidden cursor reappears as soon as the player reaches for the mouse.
+            var mouse = Mouse.current;
+            if (CurrentDevice == InputDeviceType.Gamepad && mouse != null && !IsTouchSimulationActive() &&
+                mouse.delta.ReadValue().sqrMagnitude > MouseMoveThresholdSqr)
+            {
+                SetDevice(InputDeviceType.KeyboardMouse);
+            }
         }
+
+        /// <summary>Minimum mouse movement in one frame (pixels², ~3px) to count as "using the mouse"; ignores jitter.</summary>
+        private const float MouseMoveThresholdSqr = 9f;
 
         private void OnAnyButtonPressed(InputControl control)
         {

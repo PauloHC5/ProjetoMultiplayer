@@ -56,6 +56,10 @@ public class UI_Chat : MonoBehaviourPunCallbacks
     private Coroutine _scrollToBottomRoutine;
     private Coroutine _toggleRoutine;
     private bool _isChatOpen;
+
+    /// <summary>True while the chat window is open (used by the CursorManager to show the cursor).</summary>
+    public static bool IsOpen { get; private set; }
+
     private Vector2 _chatShownPosition;
     private int _unreadCount;
 
@@ -66,6 +70,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
         // The position set in the prefab is the "open" position (center of the screen).
         _chatShownPosition = ChatRect.anchoredPosition;
         _isChatOpen = roomChat.chatObj.activeSelf;
+        IsOpen = _isChatOpen;
 
         // Typed messages are limited here too (the receiver also cuts, see ReceiveChatMessage).
         roomChat.chatInputField.characterLimit = TextSanitizer.MaxChatMessageLength;
@@ -84,8 +89,18 @@ public class UI_Chat : MonoBehaviourPunCallbacks
         PlayerController.OnChatPressed -= OnChatPressed;
     }
 
+    private void OnDestroy()
+    {
+        IsOpen = false;
+    }
+
     private void OnChatPressed(PlayerController playerController)
     {
+        // The C key also toggles the chat: ignore it while the player is typing a message.
+        Keyboard keyboard = Keyboard.current;
+        if (roomChat.chatInputField.isFocused && keyboard != null && keyboard.cKey.wasPressedThisFrame)
+            return;
+
         ToogleChatUI();
     }
 
@@ -119,6 +134,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
     {
         if (open == _isChatOpen) return;
         _isChatOpen = open;
+        IsOpen = open;
 
         if (_toggleRoutine != null)
             StopCoroutine(_toggleRoutine);
