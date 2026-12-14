@@ -64,8 +64,8 @@ public class AudioManager
     }
 
 
-    // Fade/delay da música em andamento. Roda no GameManager (persistente), então sobrevive à troca de cena:
-    // precisa ser cancelado sempre que outra música começa, senão um fade-out antigo zera a música nova.
+    // Music fade/delay in progress. Runs on the GameManager (persistent), so it survives scene changes:
+    // it must be cancelled whenever another track starts, otherwise an old fade-out silences the new music.
     private Coroutine _musicRoutine;
 
     private void StopMusicRoutine()
@@ -119,8 +119,8 @@ public class AudioManager
     }    
 
     /// <summary>
-    /// Silencia a música sem parar a reprodução (usado pelo menu de pause).
-    /// Não mexe no volume do mixer, então não conflita com as configurações de volume.
+    /// Mutes the music without stopping playback (used by the pause menu).
+    /// Doesn't touch the mixer volume, so it doesn't conflict with the volume settings.
     /// </summary>
     public void SetMusicMuted(bool bMuted)
     {
@@ -161,7 +161,7 @@ public class AudioManager
         _audioMixer.SetFloat("MusicVolume", dbVolume);
     }
 
-    // ---------- Volumes da tela de Options (salvos em PlayerPrefs) ----------
+    // ---------- Options screen volumes (saved in PlayerPrefs) ----------
 
     public enum VolumeChannel
     {
@@ -181,13 +181,13 @@ public class AudioManager
 
     private static string PrefsKey(VolumeChannel channel) => $"Options.{MixerParam(channel)}";
 
-    /// <summary>Volume linear salvo (0..1).</summary>
+    /// <summary>Saved linear volume (0..1).</summary>
     public float GetVolume(VolumeChannel channel)
     {
         return PlayerPrefs.GetFloat(PrefsKey(channel), DefaultVolume);
     }
 
-    /// <summary>Aplica no AudioMixer e salva o volume linear (0..1).</summary>
+    /// <summary>Applies it to the AudioMixer and saves the linear volume (0..1).</summary>
     public void SetVolume(VolumeChannel channel, float volume)
     {
         volume = Mathf.Clamp01(volume);
@@ -195,7 +195,7 @@ public class AudioManager
         ApplyVolume(channel, volume);
     }
 
-    /// <summary>Reaplica os volumes salvos no mixer (chamado ao iniciar o jogo).</summary>
+    /// <summary>Reapplies the saved volumes to the mixer (called when the game starts).</summary>
     public void ApplySavedVolumes()
     {
         if (_audioMixer == null) return;
@@ -280,15 +280,15 @@ public class AudioManager
             _sfxSource.UnPause();
     }
     
-    // Fontes pausadas por PauseSfx(AudioCue). Um AudioSource pausado retorna isPlaying == false,
-    // então sem isso o pool reaproveitaria a fonte para outro SFX e o som pausado se perderia.
+    // Sources paused by PauseSfx(AudioCue). A paused AudioSource returns isPlaying == false,
+    // so without this the pool would reuse the source for another SFX and the paused sound would be lost.
     private readonly HashSet<AudioSource> _pausedSfxSources = new HashSet<AudioSource>();
 
     private bool IsSourceBusy(AudioSource source) =>
         source != null && (source.isPlaying || _pausedSfxSources.Contains(source));
 
     /// <summary>
-    /// Pausa/retoma o SFX (normalmente um loop) que está tocando com o clip deste cue.
+    /// Pauses/resumes the SFX (usually a loop) currently playing with this cue's clip.
     /// </summary>
     public void PauseSfx(AudioCue sfx, bool bIsPause)
     {
@@ -411,7 +411,7 @@ public class AudioManager
             }
             if (index == -1)
             {
-                // Preciso expandir o pool
+                // Need to grow the pool
                 index = CreateAudioSource();
 
             }

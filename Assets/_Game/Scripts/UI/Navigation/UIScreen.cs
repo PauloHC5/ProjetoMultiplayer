@@ -4,16 +4,16 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// Marca um painel/janela como uma "tela" navegável por gamepad/teclado.
+/// Marks a panel/window as a "screen" navigable by gamepad/keyboard.
 ///
-/// Não precisa chamar nada por código: a tela entra na pilha (UIScreenStack) quando o
-/// GameObject é ativado e sai quando é desativado. Funciona com SetActive, com eventos do
-/// Inspector e com o UIPanelScaleAnimator (se houver um no mesmo objeto, a tela já sai
-/// da pilha no começo da animação de esconder).
+/// No need to call anything from code: the screen enters the stack (UIScreenStack) when the
+/// GameObject is activated and leaves when it's deactivated. Works with SetActive, with Inspector
+/// events and with the UIPanelScaleAnimator (if there's one on the same object, the screen leaves
+/// the stack at the start of the hide animation).
 ///
-/// O foco em si é aplicado pelo UIFocusKeeper: com gamepad a tela já abre com o botão
-/// selecionado; com mouse/toque nada fica destacado, e no teclado o primeiro
-/// direcional seleciona o botão.
+/// The focus itself is applied by the UIFocusKeeper: with a gamepad the screen opens with the button
+/// already selected; with mouse/touch nothing is highlighted, and on keyboard the first
+/// directional input selects the button.
 /// </summary>
 [DisallowMultipleComponent]
 public class UIScreen : MonoBehaviour
@@ -46,10 +46,10 @@ public class UIScreen : MonoBehaviour
 
     public int Priority => priority;
 
-    /// <summary>True se esta é a tela do topo (a que tem o foco e recebe o Voltar).</summary>
+    /// <summary>True if this is the top screen (the one with focus that receives Back).</summary>
     public bool IsTop => UIScreenStack.Top == this;
 
-    /// <summary>True quando a tela acabou de virar topo e ainda não recebeu o foco.</summary>
+    /// <summary>True when the screen just became the top one and hasn't received focus yet.</summary>
     internal bool FocusRequested { get; set; }
 
     private GameObject _lastSelected;
@@ -83,20 +83,20 @@ public class UIScreen : MonoBehaviour
         }
     }
 
-    // Saindo da tela: não faz sentido continuar navegando nela durante a animação.
+    // Leaving the screen: no point in continuing to navigate it during the animation.
     private void OnPanelBeginHide() => UIScreenStack.Remove(this);
 
-    // Show() chamado no meio de um Hide (o objeto continua ativo, então OnEnable não roda).
+    // Show() called in the middle of a Hide (the object stays active, so OnEnable doesn't run).
     private void OnPanelBeginShow() => UIScreenStack.Push(this);
 
-    /// <summary>Ação de voltar: aperta o Back Button (se houver) ou dispara o onBack.</summary>
+    /// <summary>Back action: presses the Back Button (if any) or fires onBack.</summary>
     public void Back()
     {
         if (backButton != null)
         {
             if (backButton.IsActive() && backButton.IsInteractable() && EventSystem.current != null)
             {
-                // Submit em vez de onClick.Invoke(): também toca a animação do UIButtonScaleAnimator.
+                // Submit instead of onClick.Invoke(): also plays the UIButtonScaleAnimator animation.
                 ExecuteEvents.Execute(backButton.gameObject, new BaseEventData(EventSystem.current),
                     ExecuteEvents.submitHandler);
             }
@@ -106,7 +106,7 @@ public class UIScreen : MonoBehaviour
         onBack?.Invoke();
     }
 
-    /// <summary>Pede para o UIFocusKeeper aplicar o foco desta tela de novo.</summary>
+    /// <summary>Asks the UIFocusKeeper to apply this screen's focus again.</summary>
     public void RequestFocus() => FocusRequested = true;
 
     public bool Contains(GameObject go) => go != null && go.transform.IsChildOf(transform);
@@ -118,7 +118,7 @@ public class UIScreen : MonoBehaviour
 
     internal void ResetMemory() => _lastSelected = null;
 
-    /// <summary>Qual objeto deve receber o foco agora.</summary>
+    /// <summary>Which object should receive the focus now.</summary>
     public GameObject GetFocusTarget()
     {
         if (rememberSelection && UINavigationUtility.IsSelectable(_lastSelected) && Contains(_lastSelected))
@@ -142,7 +142,7 @@ public class UIScreen : MonoBehaviour
 
         foreach (var selectable in root.GetComponentsInChildren<Selectable>())
         {
-            if (selectable is Scrollbar) continue; // barra de rolagem não é um bom foco inicial
+            if (selectable is Scrollbar) continue; // a scrollbar isn't a good initial focus
             if (UINavigationUtility.IsSelectable(selectable.gameObject)) return selectable.gameObject;
         }
 

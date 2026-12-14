@@ -7,9 +7,9 @@ using UnityEngine.Events;
 using UnityEngine.UI;
 
 /// <summary>
-/// Animação de escala dos botões. Reage ao mouse/toque (hover e clique) e também à
-/// navegação por gamepad/teclado: cresce quando o botão é selecionado (só no modo
-/// navegação do UIFocusKeeper) e toca a animação de clique no Submit (A / Enter).
+/// Button scale animation. Reacts to mouse/touch (hover and click) and also to
+/// gamepad/keyboard navigation: grows when the button is selected (only in the UIFocusKeeper's
+/// navigation mode) and plays the click animation on Submit (A / Enter).
 /// </summary>
 [RequireComponent(typeof(RectTransform))]
 public class UIButtonScaleAnimator : MonoBehaviour,
@@ -75,10 +75,10 @@ public class UIButtonScaleAnimator : MonoBehaviour,
 
     private bool Interactable => _selectable == null || _selectable.IsInteractable();
 
-    // Destacado = mouse em cima OU selecionado pela navegação (gamepad/teclado).
+    // Highlighted = mouse over it OR selected by navigation (gamepad/keyboard).
     private bool Highlighted => _hovered || (_selected && UIFocusKeeper.NavigationMode);
 
-    // Pressionado e com o ponteiro ainda em cima (arrastar pra fora "solta" visualmente).
+    // Pressed with the pointer still over it (dragging out visually "releases" it).
     private bool Pressed => usePressedScale && _pressed && _hovered;
 
     private Vector3 RestingScale
@@ -129,7 +129,7 @@ public class UIButtonScaleAnimator : MonoBehaviour,
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
         _pressed = true;
-        // Em touch não existe hover antes do toque, então garante o estado aqui.
+        // On touch there's no hover before the touch, so make sure of the state here.
         _hovered = true;
         if (_clicked || !Interactable || !usePressedScale) return;
         ScaleTo(pressedScale, pressDuration);
@@ -140,7 +140,7 @@ public class UIButtonScaleAnimator : MonoBehaviour,
         if (eventData.button != PointerEventData.InputButton.Left) return;
         _pressed = false;
         if (_clicked) return;
-        // Se soltou em cima do botão, o OnPointerClick vem logo depois e toca o Pulse/Shrink.
+        // If released over the button, OnPointerClick comes right after and plays the Pulse/Shrink.
         RefreshHighlight();
     }
 
@@ -157,7 +157,7 @@ public class UIButtonScaleAnimator : MonoBehaviour,
         if (_clicked || !Interactable || !UIFocusKeeper.NavigationMode) return;
         ScaleTo(hoverScale, hoverDuration);
 
-        // Não repete o sfx quando o foco só "quicou" de volta para este mesmo botão.
+        // Don't repeat the sfx when the focus just "bounced" back to this same button.
         if (UIFocusKeeper.ShouldPlaySelectFeedback(gameObject))
             onPointerEnter?.Invoke();
     }
@@ -175,7 +175,7 @@ public class UIButtonScaleAnimator : MonoBehaviour,
         PlayClickAnimation();
     }
 
-    // A (gamepad) / Enter (teclado) no botão selecionado = clique.
+    // A (gamepad) / Enter (keyboard) on the selected button = click.
     public void OnSubmit(BaseEventData eventData)
     {
         PlayClickAnimation();
@@ -197,7 +197,7 @@ public class UIButtonScaleAnimator : MonoBehaviour,
                 break;
             case ButtonOnClickAction.Pulse:
                 if(!Interactable) return;
-                // Para a animação de press/hover que ainda possa estar rodando.
+                // Stop any press/hover animation that may still be running.
                 if (_currentRoutine != null) StopCoroutine(_currentRoutine);
                 _currentRoutine = StartCoroutine(PulseAnimation());
                 break;
@@ -248,17 +248,17 @@ public class UIButtonScaleAnimator : MonoBehaviour,
         _clicked = true;
         float halfDuration = clickDuration / 2f;
 
-        // Scale up (parte da escala atual, ex.: pressed)
+        // Scale up (starting from the current scale, e.g. pressed)
         yield return ScaleRoutine(pulseScale, halfDuration, null);
 
-        // Volta para a escala de repouso (hover se ainda destacado, senão normal).
-        // Não usa a escala inicial porque ela poderia ser a de pressed.
+        // Return to the resting scale (hover if still highlighted, otherwise normal).
+        // Doesn't use the initial scale because it could be the pressed one.
         yield return ScaleRoutine(RestingScale, halfDuration, null);
 
         _clicked = false;
         _currentRoutine = null;
 
-        // O estado pode ter mudado durante o pulse (ex.: mouse saiu ou pressionou de novo).
+        // The state may have changed during the pulse (e.g. mouse left or pressed again).
         if (_rectTransform.localScale != RestingScale) RefreshHighlight();
     }
 }

@@ -3,8 +3,8 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// Coloque no mesmo objeto de um ScrollRect: quando o foco (gamepad/teclado) vai para um
-/// item da lista que está fora da área visível, a lista rola até ele.
+/// Put it on the same object as a ScrollRect: when the focus (gamepad/keyboard) moves to a
+/// list item outside the visible area, the list scrolls to it.
 /// </summary>
 [RequireComponent(typeof(ScrollRect))]
 public class UIScrollToSelected : MonoBehaviour

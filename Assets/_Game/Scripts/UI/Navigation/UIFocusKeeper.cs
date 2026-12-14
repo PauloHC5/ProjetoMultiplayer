@@ -5,24 +5,24 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Guarda o foco da UI (EventSystem.currentSelectedGameObject) para a navegação nunca "travar".
+/// Keeps track of the UI focus (EventSystem.currentSelectedGameObject) so navigation never "gets stuck".
 ///
-/// Modo navegação (gamepad, ou teclado depois de usar um direcional):
-///  - sempre há um item selecionado na tela do topo; se o foco se perder (clique no vazio,
-///    botão desativado/destruído, sala sumiu da lista...), ele volta para a tela;
-///  - em telas modais o foco não sai da tela.
-/// Modo ponteiro (mouse ou toque):
-///  - nada fica selecionado (só campos de texto), para não ficar botão destacado "preso"
-///    e para Espaço/Enter não apertarem um botão clicado antes.
-/// Sem nenhuma tela aberta (gameplay), a seleção é limpa e o componente fica desligado
-/// (enabled = false, sem custo por frame). Quem liga/desliga é o UIScreenStack.
+/// Navigation mode (gamepad, or keyboard after using a directional key):
+///  - there's always an item selected on the top screen; if the focus is lost (click on empty space,
+///    button disabled/destroyed, room disappeared from the list...), it goes back to the screen;
+///  - on modal screens the focus never leaves the screen.
+/// Pointer mode (mouse or touch):
+///  - nothing stays selected (only text fields), so no button stays highlighted "stuck"
+///    and Space/Enter don't press a previously clicked button.
+/// With no screen open (gameplay), the selection is cleared and the component is disabled
+/// (enabled = false, no per-frame cost). The UIScreenStack is what turns it on/off.
 ///
-/// Fica no prefab do GameManager (persistente) e vale para todas as cenas.
+/// Lives on the GameManager prefab (persistent) and applies to every scene.
 /// </summary>
 [DefaultExecutionOrder(100)]
 public class UIFocusKeeper : MonoBehaviour
 {
-    /// <summary>True quando o jogador está navegando por gamepad/teclado (o foco fica visível).</summary>
+    /// <summary>True when the player is navigating with gamepad/keyboard (the focus is visible).</summary>
     public static bool NavigationMode { get; private set; }
 
     public static event Action<bool> OnNavigationModeChanged;
@@ -32,22 +32,22 @@ public class UIFocusKeeper : MonoBehaviour
 
     private static UIFocusKeeper _instance;
 
-    // Último objeto que recebeu o feedback de seleção (sfx de hover etc.).
+    // Last object that received the selection feedback (hover sfx etc.).
     private static GameObject _lastFeedbackTarget;
 
     /// <summary>
-    /// Diz se um objeto que acabou de ser selecionado pela navegação deve tocar o feedback (sfx).
-    /// Evita repetir o som quando o foco "escapa" de uma tela modal (ex.: tela com um único botão)
-    /// e o LateUpdate o devolve para o mesmo botão no mesmo frame.
+    /// Tells whether an object just selected through navigation should play the feedback (sfx).
+    /// Avoids repeating the sound when the focus "escapes" a modal screen (e.g. a screen with a single button)
+    /// and LateUpdate returns it to the same button in the same frame.
     /// </summary>
     public static bool ShouldPlaySelectFeedback(GameObject go)
     {
         UIScreen top = UIScreenStack.Top;
 
-        // Foco saiu da tela modal: vai ser devolvido neste frame, então não conta como seleção.
+        // Focus left the modal screen: it will be returned this frame, so it doesn't count as a selection.
         if (top != null && top.IsModal && !top.Contains(go)) return false;
 
-        // Voltou para o mesmo item que já estava destacado.
+        // Came back to the same item that was already highlighted.
         if (go == _lastFeedbackTarget) return false;
 
         _lastFeedbackTarget = go;
@@ -56,7 +56,7 @@ public class UIFocusKeeper : MonoBehaviour
 
     private void Awake()
     {
-        // Só uma instância roda (o GameManager é persistente; cópias duplicadas são destruídas).
+        // Only one instance runs (the GameManager is persistent; duplicate copies are destroyed).
         if (_instance != null && _instance != this)
         {
             enabled = false;
@@ -67,7 +67,7 @@ public class UIFocusKeeper : MonoBehaviour
         enabled = UIScreenStack.Count > 0;
     }
 
-    /// <summary>Chamado pelo UIScreenStack: liga quando a primeira tela abre, desliga quando a última fecha.</summary>
+    /// <summary>Called by the UIScreenStack: enabled when the first screen opens, disabled when the last one closes.</summary>
     internal static void SetRunning(bool running)
     {
         if (_instance == null || _instance.enabled == running) return;
@@ -76,13 +76,13 @@ public class UIFocusKeeper : MonoBehaviour
 
         if (running)
         {
-            // Gamepad já abre a tela com o foco visível; teclado espera o primeiro direcional.
+            // Gamepad opens the screen with the focus already visible; keyboard waits for the first directional input.
             var tracker = InputDeviceTracker.Local;
             SetNavigationMode(tracker != null && tracker.CurrentDevice == InputDeviceType.Gamepad);
         }
         else
         {
-            // Voltando ao gameplay: nada selecionado (senão A/Espaço apertariam um botão do menu).
+            // Back to gameplay: nothing selected (otherwise A/Space would press a menu button).
             ClearSelection();
         }
     }
@@ -113,15 +113,15 @@ public class UIFocusKeeper : MonoBehaviour
         OnNavigationModeChanged = null;
     }
 
-    // LateUpdate: roda depois do EventSystem processar o input do frame, então um
-    // direcional que "acorda" a navegação não move o foco duas vezes.
+    // LateUpdate: runs after the EventSystem processes the frame's input, so a
+    // directional input that "wakes up" navigation doesn't move the focus twice.
     private void LateUpdate()
     {
         var eventSystem = EventSystem.current;
         if (eventSystem == null) return;
 
-        // Digitando num campo de texto (ex.: chat): WASD/setas são texto, não navegação, e o foco
-        // não pode ser devolvido para a tela do topo (ex.: o botão Start Wave, que é modal).
+        // Typing in a text field (e.g. chat): WASD/arrows are text, not navigation, and the focus
+        // must not be returned to the top screen (e.g. the Start Wave button, which is modal).
         if (UINavigationUtility.IsEditingText()) return;
 
         SetNavigationMode(ComputeNavigationMode());
@@ -129,7 +129,7 @@ public class UIFocusKeeper : MonoBehaviour
         GameObject selected = eventSystem.currentSelectedGameObject;
         UIScreen top = UIScreenStack.Top;
 
-        // Mouse/toque: nada selecionado além de campos de texto.
+        // Mouse/touch: nothing selected other than text fields.
         if (top == null || !NavigationMode)
         {
             ClearSelection();

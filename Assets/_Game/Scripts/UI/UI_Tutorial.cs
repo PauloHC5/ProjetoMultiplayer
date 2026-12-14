@@ -3,13 +3,13 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Janela de tutorial. Troca a animação (e os ícones de controle) conforme o input
-/// que o jogador está usando: Teclado/Mouse, Xbox, PlayStation ou Touch.
-/// O tipo de input vem do InputDeviceTracker do jogador local.
+/// Tutorial window. Switches the animation (and the controller icons) according to the input
+/// the player is using: Keyboard/Mouse, Xbox, PlayStation or Touch.
+/// The input type comes from the local player's InputDeviceTracker.
 /// </summary>
 public class UI_Tutorial : MonoBehaviour
 {
-    // Os valores batem com o parâmetro int "InputType" do Movement Tutorial Animator.
+    // The values match the Movement Tutorial Animator's "InputType" int parameter.
     private enum TutorialInput
     {
         KeyboardMouse = 0,
@@ -66,14 +66,14 @@ public class UI_Tutorial : MonoBehaviour
         if (tutorialAnimator == null && tutorialWindow != null)
             tutorialAnimator = tutorialWindow.GetComponentInChildren<Animator>(true);
 
-        // O Animator fica no painel do tutorial, que é desativado ao fechar. Um Animator
-        // reativado volta os parâmetros ao padrão (InputType = 0 = teclado), então o input
-        // precisa ser reaplicado toda vez que o painel abre (inclusive reabrindo pelo pause).
+        // The Animator lives on the tutorial panel, which is deactivated when closed. A reactivated
+        // Animator resets its parameters to default (InputType = 0 = keyboard), so the input
+        // must be reapplied every time the panel opens (including reopening from pause).
         if (tutorialAnimator != null && tutorialAnimator.TryGetComponent(out _tutorialPanel))
             _tutorialPanel.beginShow.AddListener(ReapplyInput);
 
-        // O InputDeviceTracker é global (GameManager); o evento cobre o caso de ele ainda não existir.
-        // (Evento em vez de Update: este componente fica desabilitado na cena.)
+        // The InputDeviceTracker is global (GameManager); the event covers the case where it doesn't exist yet.
+        // (Event instead of Update: this component stays disabled in the scene.)
         InputDeviceTracker.OnLocalTrackerReady += BindTracker;
         if (InputDeviceTracker.Local != null) BindTracker(InputDeviceTracker.Local);
 
@@ -100,12 +100,12 @@ public class UI_Tutorial : MonoBehaviour
         ApplyInput(_tracker != null ? FromTracker(_tracker) : _currentInput, force: true);
     }
 
-    // O tutorial é reaberto pelo menu de pause (UI_PauseMenu).
+    // The tutorial is reopened by the pause menu (UI_PauseMenu).
     public void ShowTutorial()
     {
         tutorialWindow.gameObject.SetActive(true);
 
-        // Reaplica sempre ao abrir: o Animator volta para o estado padrão quando é reativado.
+        // Always reapply on open: the Animator returns to its default state when reactivated.
         ApplyInput(_currentInput, force: true);
     }
 
@@ -138,14 +138,14 @@ public class UI_Tutorial : MonoBehaviour
 
         ApplyTexts(input);
 
-        // Só dá pra trocar o estado com o Animator ativo. Se ainda não estiver (painel fechado),
-        // NÃO marca como aplicado: o painel reaplica ao abrir (beginShow -> ReapplyInput).
+        // The state can only be changed with the Animator active. If it isn't yet (panel closed),
+        // DON'T mark it as applied: the panel reapplies on open (beginShow -> ReapplyInput).
         if (tutorialWindow == null || !tutorialWindow.activeInHierarchy) return;
         if (tutorialAnimator == null || !tutorialAnimator.isActiveAndEnabled) return;
 
         _hasAppliedInput = true;
 
-        // As transições (Any State -> estado de cada input) ficam no Animator Controller.
+        // The transitions (Any State -> each input's state) live in the Animator Controller.
         tutorialAnimator.SetInteger(_inputTypeParameter, (int)input);
     }
 
@@ -191,8 +191,8 @@ public class UI_Tutorial : MonoBehaviour
     
     private static TutorialInput GuessInput()
     {
-        // Antes do jogador local existir: mesmo palpite do tracker (controle conectado,
-        // celular ou teclado), sem precisar esperar um botão ser apertado.
+        // Before the local player exists: same guess as the tracker (controller connected,
+        // phone or keyboard), without waiting for a button press.
         InputDeviceType device = InputDeviceTracker.GuessCurrentDevice(out GamepadStyle style);
         return device switch
         {

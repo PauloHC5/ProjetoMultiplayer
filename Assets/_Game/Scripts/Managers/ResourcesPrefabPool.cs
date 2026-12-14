@@ -3,16 +3,16 @@ using Photon.Pun;
 using UnityEngine;
 
 /// <summary>
-/// Prefab pool do PUN que permite organizar os prefabs de rede em subpastas de Resources.
-/// O PhotonNetwork.Instantiate recebe só o nome do prefab (ex.: "Medkit"); o DefaultPool faria
-/// Resources.Load("Medkit"), que só acha arquivos na raiz de Resources. Aqui o nome é procurado
-/// na raiz e depois em cada pasta de <see cref="SearchFolders"/>, e o caminho encontrado é passado
-/// para o DefaultPool (que continua cuidando do cache e de instanciar o objeto inativo).
-/// Registrado no <see cref="BootStrapper"/>.
+/// PUN prefab pool that lets network prefabs be organized in Resources subfolders.
+/// PhotonNetwork.Instantiate only receives the prefab name (e.g. "Medkit"); the DefaultPool would do
+/// Resources.Load("Medkit"), which only finds files at the Resources root. Here the name is looked up
+/// at the root and then in each folder of <see cref="SearchFolders"/>, and the path found is passed
+/// to the DefaultPool (which still takes care of caching and instantiating the inactive object).
+/// Registered in <see cref="BootStrapper"/>.
 /// </summary>
 public class ResourcesPrefabPool : IPunPrefabPool
 {
-    /// <summary>Subpastas de Resources onde ficam prefabs instanciados pela rede.</summary>
+    /// <summary>Subfolders of Resources holding prefabs instantiated over the network.</summary>
     public static readonly string[] SearchFolders =
     {
         "Players",
@@ -56,7 +56,7 @@ public class ResourcesPrefabPool : IPunPrefabPool
             }
         }
 
-        // Se não achar, devolve o próprio id e o DefaultPool loga o erro de sempre.
+        // If not found, return the id itself and the DefaultPool logs the usual error.
         _resolvedPaths[prefabId] = path;
         return path;
     }

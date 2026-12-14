@@ -10,10 +10,10 @@ public static class BootStrapper
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void BeforeSceneLoad()
     {
-        // Na build final (não-Development) nenhum log é emitido; no Editor e em Development Builds continua tudo.
+        // In the final build (non-Development) no log is emitted; in the Editor and Development Builds everything stays.
         Debug.unityLogger.logEnabled = Debug.isDebugBuild;
 
-        // Permite que os prefabs de rede fiquem em subpastas de Resources (Pickups/, Enemies/...).
+        // Lets network prefabs live in Resources subfolders (Pickups/, Enemies/...).
         PhotonNetwork.PrefabPool = new ResourcesPrefabPool();
 
         GameManager gameManager = GameManager.Instance;
@@ -64,18 +64,18 @@ public static class PhotonTypes
 
 public static class PhotonHandlers
 {
-    /// <summary>Chave da custom property da sala que guarda o nome da cena do jogo.</summary>
+    /// <summary>Room custom property key that stores the game scene name.</summary>
     public const string RoomSceneNameKey = "sceneName";
 
-    /// <summary>Nome da sala "falsa" criada localmente pelo Offline Mode do PUN.</summary>
+    /// <summary>Name of the "fake" room created locally by PUN's Offline Mode.</summary>
     public const string OfflineRoomName = "OfflineRoom";
     
     public static event System.Action EndSessionEvent;
 
     /// <summary>
-    /// Relógio do jogo. Online usa o PhotonNetwork.Time (sincronizado entre os clients).
-    /// Offline (ou sem conexão) usa o Time.timeAsDouble do Unity, que respeita o Time.timeScale:
-    /// no Offline Mode o PhotonNetwork.Time vem de um relógio do sistema e continuaria andando com o jogo pausado.
+    /// Game clock. Online it uses PhotonNetwork.Time (synchronized between clients).
+    /// Offline (or without a connection) it uses Unity's Time.timeAsDouble, which respects Time.timeScale:
+    /// in Offline Mode PhotonNetwork.Time comes from a system clock and would keep running while the game is paused.
     /// </summary>
     public static double Now()
     {
@@ -83,34 +83,34 @@ public static class PhotonHandlers
     }
 
     /// <summary>
-    /// True quando dá pra usar RPC / PhotonNetwork.Instantiate / Custom Properties, ou seja, quando estamos
-    /// numa sala, seja ela online ou a sala local do Offline Mode (onde o PUN executa tudo localmente).
-    /// Assim o offline segue exatamente o mesmo caminho do online com 1 jogador (MasterClient).
-    /// Só é false sem sala nenhuma (ex.: rodando uma cena de teste direto, sem Photon).
+    /// True when RPC / PhotonNetwork.Instantiate / Custom Properties can be used, i.e. when we are
+    /// in a room, whether online or the local Offline Mode room (where PUN runs everything locally).
+    /// This way offline follows exactly the same path as online with 1 player (MasterClient).
+    /// Only false with no room at all (e.g. running a test scene directly, without Photon).
     /// </summary>
     public static bool CanUseNetwork => PhotonNetwork.InRoom;
 
-    /// <summary>Quem decide. Sem sala, o próprio client é a autoridade.</summary>
+    /// <summary>Who decides. Without a room, the client itself is the authority.</summary>
     public static bool IsAuthority => !PhotonNetwork.InRoom || PhotonNetwork.IsMasterClient;
 
     #region Offline Mode
 
-    /// <summary>True enquanto o Offline Mode do PUN estiver ligado (sem nenhuma conexão com servidor).</summary>
+    /// <summary>True while PUN's Offline Mode is on (no connection to any server).</summary>
     public static bool IsOffline => PhotonNetwork.OfflineMode;
 
-    /// <summary>True quando estamos dentro da sala local do Offline Mode.</summary>
+    /// <summary>True when we are inside the local Offline Mode room.</summary>
     public static bool IsInOfflineRoom => PhotonNetwork.OfflineMode && PhotonNetwork.InRoom;
 
-    /// <summary>True enquanto aguardamos a desconexão do servidor para poder entrar no Offline Mode.</summary>
+    /// <summary>True while we wait for the server disconnection before entering Offline Mode.</summary>
     public static bool IsStartingOfflineSession => _pendingOfflineStart != null;
 
     private static OfflineSessionStarter _pendingOfflineStart;
 
     /// <summary>
-    /// Inicia uma sessão offline: desconecta do Photon (se necessário), liga o Offline Mode e cria a sala local.
-    /// A criação da sala dispara OnCreatedRoom/OnJoinedRoom normalmente, então quem já trata o OnJoinedRoom
-    /// (ex.: MainMenuManager) carrega a cena do jogo como no fluxo online.
-    /// Não precisa de internet: o Offline Mode não abre nenhuma conexão.
+    /// Starts an offline session: disconnects from Photon (if needed), turns Offline Mode on and creates the local room.
+    /// Creating the room fires OnCreatedRoom/OnJoinedRoom as usual, so whoever already handles OnJoinedRoom
+    /// (e.g. MainMenuManager) loads the game scene just like in the online flow.
+    /// No internet needed: Offline Mode doesn't open any connection.
     /// </summary>
     public static void StartOfflineSession(string gameSceneName)
     {
@@ -126,8 +126,8 @@ public static class PhotonHandlers
             return;
         }
 
-        // O PUN não deixa ligar o Offline Mode com uma conexão aberta, então desconectamos antes
-        // e só seguimos quando o OnDisconnected chegar.
+        // PUN doesn't allow turning Offline Mode on with an open connection, so we disconnect first
+        // and only continue once OnDisconnected arrives.
         if (!PhotonNetwork.OfflineMode && PhotonNetwork.NetworkingClient != null && PhotonNetwork.NetworkingClient.IsConnected)
         {
             _pendingOfflineStart = new OfflineSessionStarter(gameSceneName);
@@ -140,8 +140,8 @@ public static class PhotonHandlers
     }
 
     /// <summary>
-    /// Encerra a sessão offline. Se ainda estiver na sala local, o PUN faz o cleanup dos objetos de rede
-    /// e chama OnLeftRoom. Seguro de chamar mesmo fora do Offline Mode (não faz nada).
+    /// Ends the offline session. If still in the local room, PUN cleans up the network objects
+    /// and calls OnLeftRoom. Safe to call even outside Offline Mode (does nothing).
     /// </summary>
     public static void EndOfflineSession()
     {
@@ -154,10 +154,10 @@ public static class PhotonHandlers
 
     private static void EnterOfflineRoom(string gameSceneName)
     {
-        // Ligar o Offline Mode dispara OnConnectedToMaster imediatamente.
+        // Turning Offline Mode on fires OnConnectedToMaster immediately.
         PhotonNetwork.OfflineMode = true;
 
-        // Por enquanto, no offline o nick do jogador é o próprio PlayerType.
+        // For now, offline the player's nickname is the PlayerType itself.
         PhotonNetwork.NickName = PlayerType.Player1.ToString();
 
         RoomOptions options = new RoomOptions
@@ -173,7 +173,7 @@ public static class PhotonHandlers
         PhotonNetwork.CreateRoom(OfflineRoomName, options);
     }
 
-    /// <summary>Espera o OnDisconnected para então entrar no Offline Mode.</summary>
+    /// <summary>Waits for OnDisconnected and then enters Offline Mode.</summary>
     private class OfflineSessionStarter : IConnectionCallbacks
     {
         private readonly string _gameSceneName;

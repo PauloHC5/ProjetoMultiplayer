@@ -66,7 +66,7 @@ namespace _Game.Scripts.Enemies
             AnchorPos = transform.localPosition;
             MoveStartPos = AnchorPos;
 
-            // Cada mosquito começa num ponto diferente do ciclo, pra horda não bater as asas em sincronia.
+            // Each mosquito starts at a different point of the cycle, so the horde doesn't flap its wings in sync.
             _flyingFrameTimeOffset = UnityEngine.Random.value;
         }
 
@@ -104,7 +104,7 @@ namespace _Game.Scripts.Enemies
             arrivedCallback?.Invoke();
         }
         
-        // Time.time respeita o Time.timeScale, então a animação congela junto com o jogo pausado (igual ao Animator).
+        // Time.time respects Time.timeScale, so the animation freezes along with the paused game (same as the Animator).
         private void UpdateFlyingAnimation()
         {
             if (flyingFrames == null || flyingFrames.Length == 0 || spriteRenderer == null) return;

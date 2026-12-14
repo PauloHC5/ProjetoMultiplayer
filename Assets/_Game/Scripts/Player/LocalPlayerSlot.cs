@@ -4,29 +4,29 @@ using Photon.Pun;
 namespace _Game.Scripts
 {
     /// <summary>
-    /// Um jogador que joga NESTA máquina. Online sempre existe só um (o dono do client);
-    /// no offline podem existir vários (multiplayer local), todos sob o mesmo Photon Player.
+    /// A player playing on THIS machine. Online there is always only one (the client's owner);
+    /// offline there can be several (local multiplayer), all under the same Photon Player.
     ///
-    /// Por isso vidas e score ficam aqui, e não nas Custom Properties do Photon Player:
-    /// no offline as Custom Properties seriam compartilhadas por todos os jogadores locais.
-    /// Online, o GameMode continua espelhando esses dados nas Custom Properties para os outros clients.
+    /// That's why lives and score live here, and not in the Photon Player's Custom Properties:
+    /// offline the Custom Properties would be shared by all local players.
+    /// Online, the GameMode keeps mirroring this data to the Custom Properties for the other clients.
     /// </summary>
     public class LocalPlayerSlot
     {
-        /// <summary>None até o master atribuir um PlayerType (online isso chega por RPC).</summary>
+        /// <summary>None until the master assigns a PlayerType (online this arrives via RPC).</summary>
         public PlayerType PlayerType { get; internal set; }
 
         public int Lives { get; internal set; }
 
         /// <summary>
-        /// Offline: o GameMode soma direto aqui.
-        /// Online: o master grava nas Custom Properties e o GameMode copia para cá quando elas chegam.
+        /// Offline: the GameMode adds directly here.
+        /// Online: the master writes to the Custom Properties and the GameMode copies them here when they arrive.
         /// </summary>
         public int Score { get; internal set; }
 
         public PlayerController Controller { get; internal set; }
 
-        /// <summary>Último personagem spawnado para este jogador (pode estar morto, esperando o medkit).</summary>
+        /// <summary>Last character spawned for this player (may be dead, waiting for the medkit).</summary>
         public PlayerCharacter Character { get; internal set; }
 
         public bool IsOutOfLives => Lives <= 0;
@@ -42,19 +42,19 @@ namespace _Game.Scripts
     }
 
     /// <summary>
-    /// Identificador de um jogador dentro da partida, usado nos tiros, nas mortes de mosquito e no score.
-    /// Antes era só o ActorNumber do Photon, mas no multiplayer local vários personagens têm o mesmo dono,
-    /// então o id combina o ActorNumber com o PlayerType (que é único na sala, online e offline).
-    /// Todos os clients conseguem calcular o mesmo id: o PlayerType do personagem vai junto no
-    /// InstantiationData do PhotonNetwork.Instantiate.
+    /// Identifier of a player within the match, used for shots, mosquito kills and score.
+    /// It used to be just the Photon ActorNumber, but in local multiplayer several characters share the same owner,
+    /// so the id combines the ActorNumber with the PlayerType (which is unique in the room, online and offline).
+    /// Every client can compute the same id: the character's PlayerType is sent along in the
+    /// InstantiationData of PhotonNetwork.Instantiate.
     /// </summary>
     public static class PlayerIds
     {
-        /// <summary>Sem jogador (ex.: mosquito morto por ter saído da tela).</summary>
+        /// <summary>No player (e.g. mosquito killed for leaving the screen).</summary>
         public const int None = -1;
 
-        // Maior que qualquer PlayerType, então ids "especiais" (ex.: MosquitosInstigatorId = 451)
-        // nunca coincidem com um jogador de verdade.
+        // Greater than any PlayerType, so "special" ids (e.g. MosquitosInstigatorId = 451)
+        // never collide with a real player.
         private const int Stride = 100;
 
         public static int Make(int actorNumber, PlayerType playerType) => actorNumber * Stride + (int)playerType;

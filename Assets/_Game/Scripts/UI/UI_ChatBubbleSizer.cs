@@ -4,10 +4,10 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// Faz o balão do chat ter a largura do texto (mais o padding), entre um mínimo e um máximo.
-/// Acima do máximo o texto quebra linha e o balão cresce na altura.
-/// O cálculo roda dentro do sistema de layout do Unity, então funciona mesmo se a mensagem
-/// for criada com o chat fechado, e é refeito sempre que o texto muda.
+/// Makes the chat bubble as wide as the text (plus padding), between a minimum and a maximum.
+/// Above the maximum the text wraps and the bubble grows in height.
+/// The calculation runs inside Unity's layout system, so it works even if the message
+/// is created with the chat closed, and it's redone whenever the text changes.
 /// </summary>
 [RequireComponent(typeof(RectTransform))]
 public class UI_ChatBubbleSizer : UIBehaviour, ILayoutElement
@@ -34,7 +34,7 @@ public class UI_ChatBubbleSizer : UIBehaviour, ILayoutElement
 
     public void CalculateLayoutInputHorizontal()
     {
-        // preferredWidth do TMP = largura do texto numa linha só (sem quebra).
+        // TMP's preferredWidth = width of the text on a single line (no wrapping).
         float textWidth = 0f;
         if (texts != null)
         {
@@ -54,13 +54,13 @@ public class UI_ChatBubbleSizer : UIBehaviour, ILayoutElement
 
     public float minWidth => -1f;
     public float preferredWidth => _preferredWidth;
-    // 0 (e não -1) para sobrescrever o flexibleWidth do VerticalLayoutGroup do Bubble, que com
-    // "Child Force Expand Width" ligado vira 1 e faz o balão ocupar todo o espaço livre da linha.
+    // 0 (not -1) to override the Bubble's VerticalLayoutGroup flexibleWidth, which with
+    // "Child Force Expand Width" on becomes 1 and makes the bubble take all the free space on the row.
     public float flexibleWidth => 0f;
     public float minHeight => minBubbleHeight;
-    public float preferredHeight => -1f;   // altura vem do VerticalLayoutGroup (texto + padding)
+    public float preferredHeight => -1f;   // height comes from the VerticalLayoutGroup (text + padding)
     public float flexibleHeight => 0f;
-    public int layoutPriority => 2;        // acima do VerticalLayoutGroup (0)
+    public int layoutPriority => 2;        // above the VerticalLayoutGroup (0)
 
     public void SetDirty()
     {

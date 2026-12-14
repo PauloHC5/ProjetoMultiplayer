@@ -80,7 +80,7 @@ public class InterpolationDemo : MonoBehaviour
     {
         if (!_playing) return;
 
-        // Espera parado no alvo antes de reiniciar o Loop
+        // Wait at the target before restarting the Loop
         if (_delayTimer > 0f)
         {
             _delayTimer -= Time.deltaTime;
@@ -90,7 +90,7 @@ public class InterpolationDemo : MonoBehaviour
         _elapsed += Time.deltaTime;
         float t = Mathf.Clamp01(_elapsed / _duration);
 
-        // No PingPong, quando está voltando, inverte o t linear antes de aplicar a curva
+        // In PingPong, when going back, invert the linear t before applying the curve
         float linearT = _forward ? t : 1f - t;
         Apply(linearT);
 
@@ -135,14 +135,14 @@ public class InterpolationDemo : MonoBehaviour
         switch (_target)
         {
             case InterpolationTarget.Position:
-                // LerpUnclamped permite overshoot (Back/Elastic passam de 0..1)
+                // LerpUnclamped allows overshoot (Back/Elastic go beyond 0..1)
                 transform.localPosition = Vector3.LerpUnclamped(_positionA, _positionB, t);
                 break;
             case InterpolationTarget.Scale:
                 transform.localScale = Vector3.LerpUnclamped(_scaleA, _scaleB, t);
                 break;
             case InterpolationTarget.Color:
-                // Color.Lerp faz clamp; para cor, clampamos t para evitar valores estranhos
+                // Color.Lerp clamps; for color, we clamp t to avoid weird values
                 _spriteRenderer.color = Color.LerpUnclamped(_colorA, _colorB, Mathf.Clamp01(t));
                 break;
         }
@@ -165,7 +165,7 @@ public class InterpolationDemo : MonoBehaviour
         }
     }
 
-    // Atualiza a pré-visualização no Editor ao mexer nos valores com o jogo parado
+    // Updates the preview in the Editor when tweaking values with the game stopped
     private void OnValidate()
     {
         if (!Application.isPlaying) return;

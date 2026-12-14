@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Slot de status de um pickup: ícone + barra de duração embaixo.
-// Não tem métodos de ciclo de vida (Update etc.) e fica com enabled = false no prefab:
-// quem atualiza o slot é o PickupIconRoutine do PlayerCharacter, chamando os métodos abaixo.
+// Status slot for a pickup: icon + duration bar underneath.
+// Has no lifecycle methods (Update etc.) and stays with enabled = false on the prefab:
+// the slot is updated by PlayerCharacter's PickupIconRoutine, calling the methods below.
 public class PickupStatusSlotUI : MonoBehaviour
 {
     [SerializeField] private Image icon;
@@ -17,7 +17,7 @@ public class PickupStatusSlotUI : MonoBehaviour
         icon.sprite = sprite;
     }
 
-    // progress: 1 = duração cheia (verde), 0 = acabou (vermelho).
+    // progress: 1 = full duration (green), 0 = finished (red).
     public void SetProgress(float progress)
     {
         progress = Mathf.Clamp01(progress);

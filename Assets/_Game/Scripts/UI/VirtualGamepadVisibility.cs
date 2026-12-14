@@ -2,8 +2,8 @@ using _Game.Scripts.SpaceInvaders;
 using UnityEngine;
 
 /// <summary>
-/// Mostra o virtual gamepad (On-Screen Stick/Buttons) só quando o input é Touch.
-/// Fica no PlayerController; o InputDeviceTracker agora é global (prefab do GameManager).
+/// Shows the virtual gamepad (On-Screen Stick/Buttons) only when the input is Touch.
+/// Lives on the PlayerController; the InputDeviceTracker is now global (GameManager prefab).
 /// </summary>
 public class VirtualGamepadVisibility : MonoBehaviour
 {

@@ -3,10 +3,10 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.OnScreen;
 
 /// <summary>
-/// Analógico flutuante: ao tocar em qualquer ponto desta área (ex.: metade esquerda da tela),
-/// o "Stick Background" é movido para o ponto do toque e o toque é repassado ao OnScreenStick,
-/// que continua alimentando as Input Actions normalmente (&lt;Gamepad&gt;/leftStick).
-/// Ao soltar, o analógico permanece visível na última posição.
+/// Floating analog stick: when touching anywhere in this area (e.g. the left half of the screen),
+/// the "Stick Background" is moved to the touch point and the touch is forwarded to the OnScreenStick,
+/// which keeps feeding the Input Actions as usual (&lt;Gamepad&gt;/leftStick).
+/// When released, the stick stays visible at its last position.
 /// </summary>
 [RequireComponent(typeof(RectTransform))]
 public class FloatingStickArea : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
@@ -32,13 +32,13 @@ public class FloatingStickArea : MonoBehaviour, IPointerDownHandler, IDragHandle
 
     private void OnDisable()
     {
-        // O OnScreenControl já zera o valor do stick quando é desativado; só esquecemos o dedo ativo.
+        // OnScreenControl already resets the stick value when it's disabled; we just forget the active finger.
         _activePointerId = NoPointer;
     }
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        // Ignora um segundo dedo na mesma área enquanto o primeiro está controlando o analógico.
+        // Ignore a second finger in the same area while the first one is controlling the stick.
         if (_activePointerId != NoPointer || stick == null || stickBackground == null) return;
         _activePointerId = eventData.pointerId;
 
@@ -59,7 +59,7 @@ public class FloatingStickArea : MonoBehaviour, IPointerDownHandler, IDragHandle
 
         if (stick != null)
             ExecuteEvents.Execute(stick.gameObject, eventData, ExecuteEvents.pointerUpHandler);
-        // A base não volta para a posição original: fica onde o jogador tocou por último.
+        // The base doesn't return to its original position: it stays where the player last touched.
     }
 
     private void MoveBackgroundTo(Vector2 screenPosition, Camera eventCamera)
@@ -79,7 +79,7 @@ public class FloatingStickArea : MonoBehaviour, IPointerDownHandler, IDragHandle
             local.y = ClampCentered(local.y, areaRect.yMin + half.y, areaRect.yMax - half.y);
         }
 
-        // A base tem pivot no centro, então posicioná-la pelo mundo funciona independentemente dos anchors.
+        // The base has its pivot at the center, so positioning it in world space works regardless of the anchors.
         stickBackground.position = _area.TransformPoint(local);
     }
 

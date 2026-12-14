@@ -98,7 +98,7 @@ public class DengueSource : MonoBehaviour
         PhotonNetwork.Destroy(gameObject);
     }
     
-    /// <summary>Só o master. Continue: remove o foco sem pontos (quem chama já se desinscreveu do OnDengueSourceDestroyed).</summary>
+    /// <summary>Master only. Continue: removes the breeding site without awarding points (the caller has already unsubscribed from OnDengueSourceDestroyed).</summary>
     public void Discard()
     {
         if (!PhotonNetwork.IsMasterClient) return;

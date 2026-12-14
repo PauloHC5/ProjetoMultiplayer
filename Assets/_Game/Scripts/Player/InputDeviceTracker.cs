@@ -14,7 +14,7 @@ namespace _Game.Scripts.SpaceInvaders
         Touch
     }
 
-    /// <summary>Estilo do controle físico, para mostrar os ícones certos (A/B/X/Y ou ✕/○/□/△).</summary>
+    /// <summary>Physical controller style, to show the right icons (A/B/X/Y or ✕/○/□/△).</summary>
     public enum GamepadStyle
     {
         Xbox,
@@ -22,31 +22,31 @@ namespace _Game.Scripts.SpaceInvaders
     }
 
     /// <summary>
-    /// Detecta qual tipo de dispositivo o jogador local está usando e avisa quem
-    /// quiser adaptar a interface (virtual gamepad, tutorial, navegação da UI...).
-    /// Fica no prefab do GameManager (persistente), então existe em todas as cenas.
+    /// Detects which kind of device the local player is using and notifies whoever
+    /// wants to adapt the interface (virtual gamepad, tutorial, UI navigation...).
+    /// Lives on the GameManager prefab (persistent), so it exists in every scene.
     ///
-    /// Por que não usar só o PlayerInput.currentControlScheme?
-    /// O On-Screen Stick/Button funcionam criando um Gamepad VIRTUAL. Quando o jogador
-    /// toca no stick da tela, o Auto-Switch do PlayerInput troca o scheme para "Gamepad",
-    /// e a UI de toque sumiria justamente na hora de usar. Aqui, gamepads virtuais
-    /// (device.native == false) são tratados como Touch, então o modo toque se mantém.
+    /// Why not just use PlayerInput.currentControlScheme?
+    /// The On-Screen Stick/Button work by creating a VIRTUAL Gamepad. When the player
+    /// touches the on-screen stick, PlayerInput's Auto-Switch changes the scheme to "Gamepad",
+    /// and the touch UI would disappear right when it's needed. Here, virtual gamepads
+    /// (device.native == false) are treated as Touch, so touch mode is kept.
     /// </summary>
     public class InputDeviceTracker : MonoBehaviour
     {
         public static InputDeviceTracker Local { get; private set; }
 
-        /// <summary>Disparado quando o tracker passa a existir (ele nasce com o GameManager, antes da primeira cena).</summary>
+        /// <summary>Fired when the tracker comes into existence (it's born with the GameManager, before the first scene).</summary>
         public static event Action<InputDeviceTracker> OnLocalTrackerReady;
 
         public InputDeviceType CurrentDevice { get; private set; }
 
-        /// <summary>Último estilo de gamepad físico usado (Xbox por padrão / controles genéricos).</summary>
+        /// <summary>Last physical gamepad style used (Xbox by default / generic controllers).</summary>
         public GamepadStyle CurrentGamepadStyle { get; private set; } = GamepadStyle.Xbox;
 
         /// <summary>
-        /// Disparado quando muda o tipo de dispositivo OU, com gamepad, quando troca
-        /// entre um controle de Xbox e um de PlayStation.
+        /// Fired when the device type changes OR, with a gamepad, when switching
+        /// between an Xbox and a PlayStation controller.
         /// </summary>
         public event Action<InputDeviceType> OnDeviceChanged;
 
@@ -54,7 +54,7 @@ namespace _Game.Scripts.SpaceInvaders
 
         private void Awake()
         {
-            // Cópia duplicada do GameManager (ex.: a instância colocada na MenuScene), que vai ser destruída.
+            // Duplicate copy of the GameManager (e.g. the instance placed in the MenuScene), which is going to be destroyed.
             if (Local != null && Local != this)
             {
                 enabled = false;
@@ -82,8 +82,8 @@ namespace _Game.Scripts.SpaceInvaders
         }
 
         /// <summary>
-        /// Controle conectado -> já passa a mostrar a UI de gamepad (sem esperar um botão).
-        /// Controle em uso desconectado -> volta para outro controle, toque ou teclado.
+        /// Controller connected -> immediately starts showing the gamepad UI (without waiting for a button).
+        /// Controller in use disconnected -> falls back to another controller, touch or keyboard.
         /// </summary>
         private void OnInputDeviceChange(InputDevice device, InputDeviceChange change)
         {
@@ -115,8 +115,8 @@ namespace _Game.Scripts.SpaceInvaders
 
         private void LateUpdate()
         {
-            // Redundância para o toque: garante a detecção mesmo que o evento
-            // de "any button" não chegue para o Touchscreen nesta plataforma.
+            // Redundancy for touch: guarantees detection even if the
+            // "any button" event doesn't arrive for the Touchscreen on this platform.
             var touchscreen = Touchscreen.current;
             if (touchscreen != null && touchscreen.primaryTouch.press.wasPressedThisFrame)
             {
@@ -135,7 +135,7 @@ namespace _Game.Scripts.SpaceInvaders
                     break;
 
                 case Gamepad:
-                    // Gamepad virtual = criado pelos On-Screen Controls -> continua sendo toque.
+                    // Virtual gamepad = created by the On-Screen Controls -> still counts as touch.
                     if (device.native)
                         SetDevice(InputDeviceType.Gamepad, GetGamepadStyle(device));
                     else
@@ -143,8 +143,8 @@ namespace _Game.Scripts.SpaceInvaders
                     break;
 
                 case Mouse:
-                    // Com "Simulate Touch Input From Mouse" ligado, o mouse vira toque;
-                    // ignorar o clique evita ficar alternando entre os dois modos.
+                    // With "Simulate Touch Input From Mouse" on, the mouse becomes touch;
+                    // ignoring the click avoids flip-flopping between the two modes.
                     if (IsTouchSimulationActive()) break;
                     SetDevice(InputDeviceType.KeyboardMouse);
                     break;
@@ -170,9 +170,9 @@ namespace _Game.Scripts.SpaceInvaders
         }
 
         /// <summary>
-        /// DualShock 4 / DualSense são reconhecidos pelo layout do Input System (DualShockGamepad).
-        /// Como reforço (ex.: WebGL, onde o controle chega como gamepad genérico), também olha
-        /// o nome/fabricante reportado pelo dispositivo. Todo o resto (XInput, Switch, genéricos) = Xbox.
+        /// DualShock 4 / DualSense are recognized by the Input System layout (DualShockGamepad).
+        /// As a fallback (e.g. WebGL, where the controller shows up as a generic gamepad), it also checks
+        /// the name/manufacturer reported by the device. Everything else (XInput, Switch, generic) = Xbox.
         /// </summary>
         public static GamepadStyle GetGamepadStyle(InputDevice device)
         {
@@ -189,9 +189,9 @@ namespace _Game.Scripts.SpaceInvaders
         }
 
         /// <summary>
-        /// Palpite do dispositivo SEM precisar de input: controle físico conectado -> Gamepad
-        /// (já com o estilo Xbox/PlayStation); celular/tablet -> Touch; senão Teclado/Mouse.
-        /// Usado ao iniciar e por quem precisa decidir a UI antes do jogador local existir.
+        /// Device guess WITHOUT needing input: physical controller connected -> Gamepad
+        /// (already with the Xbox/PlayStation style); phone/tablet -> Touch; otherwise Keyboard/Mouse.
+        /// Used on startup and by whoever needs to decide the UI before the local player exists.
         /// </summary>
         public static InputDeviceType GuessCurrentDevice(out GamepadStyle style, InputDevice ignore = null)
         {
@@ -204,7 +204,7 @@ namespace _Game.Scripts.SpaceInvaders
                 return InputDeviceType.Gamepad;
             }
 
-            // UnityEngine.Device.Application respeita o Device Simulator do Editor.
+            // UnityEngine.Device.Application respects the Editor's Device Simulator.
             if (UnityEngine.Device.Application.isMobilePlatform ||
                 (Touchscreen.current != null && Keyboard.current == null))
             {
@@ -216,7 +216,7 @@ namespace _Game.Scripts.SpaceInvaders
 
         private static Gamepad FindNativeGamepad(InputDevice ignore)
         {
-            // Prioriza o último gamepad usado; gamepads virtuais (On-Screen Controls) não contam.
+            // Prioritizes the last gamepad used; virtual gamepads (On-Screen Controls) don't count.
             var current = Gamepad.current;
             if (current != null && current.native && current != ignore && current.added) return current;
 

@@ -8,40 +8,40 @@ using UnityEngine.InputSystem.Utilities;
 namespace _Game.Scripts.SpaceInvaders
 {
     /// <summary>
-    /// Controla o personagem de UM jogador local. Online existe um só; no multiplayer local (offline)
-    /// existe um por jogador, cada um com seus próprios dispositivos pareados.
+    /// Controls the character of ONE local player. Online there is only one; in local multiplayer (offline)
+    /// there's one per player, each with its own paired devices.
     ///
-    /// Pareamento de dispositivos (feito aqui, e não pelo Auto-Switch do PlayerInput, porque o Input System
-    /// desliga o Auto-Switch quando existe mais de um PlayerInput, e porque o Auto-Switch "roubaria" o controle
-    /// de quem está tentando entrar na partida):
-    /// - Jogador principal (P1): teclado, mouse, touchscreen, gamepads virtuais (On-Screen Controls)
-    ///   e no máximo UM gamepad físico. Enquanto ele joga sozinho, o último gamepad físico usado passa a ser dele.
-    /// - Jogadores extras: só o gamepad com que entraram.
-    /// As bindings de todos os control schemes ficam ativas (sem binding mask): quem limita é o pareamento.
+    /// Device pairing (done here, and not by PlayerInput's Auto-Switch, because the Input System
+    /// disables Auto-Switch when there is more than one PlayerInput, and because Auto-Switch would "steal" the controller
+    /// of whoever is trying to join the match):
+    /// - Main player (P1): keyboard, mouse, touchscreen, virtual gamepads (On-Screen Controls)
+    ///   and at most ONE physical gamepad. While they play alone, the last physical gamepad used becomes theirs.
+    /// - Extra players: only the gamepad they joined with.
+    /// The bindings of all control schemes stay active (no binding mask): the pairing is what limits them.
     /// </summary>
     [RequireComponent(typeof(PlayerInput))]
     public class PlayerController : MonoBehaviour
     {
         /// <summary>
-        /// Disparado quando um jogador aperta Pause (Esc / Start / botão na tela). Quem escuta é o UI_PauseMenu.
+        /// Fired when a player presses Pause (Esc / Start / on-screen button). UI_PauseMenu listens to it.
         /// </summary>
         public static event Action<PlayerController> OnPausePressed;
 
         /// <summary>
-        /// Disparado quando um jogador aperta Chat (Select no gamepad). Quem escuta é o UI_Chat.
+        /// Fired when a player presses Chat (Select on the gamepad). UI_Chat listens to it.
         /// </summary>
         public static event Action<PlayerController> OnChatPressed;
 
         /// <summary>
-        /// Um jogador ficou sem NENHUM dispositivo utilizável (ex.: o gamepad de um jogador extra desconectou).
-        /// O UI_PauseMenu pausa o jogo em nome dele.
+        /// A player was left with NO usable device (e.g. an extra player's gamepad disconnected).
+        /// UI_PauseMenu pauses the game on their behalf.
         /// </summary>
         public static event Action<PlayerController> OnAllDevicesLost;
 
-        /// <summary>Um dispositivo perdido voltou (reconectou) para este jogador.</summary>
+        /// <summary>A lost device came back (reconnected) for this player.</summary>
         public static event Action<PlayerController> OnDevicesRegained;
 
-        /// <summary>Controllers ativos (um por jogador local).</summary>
+        /// <summary>Active controllers (one per local player).</summary>
         public static IReadOnlyList<PlayerController> All => AllControllers;
         private static readonly List<PlayerController> AllControllers = new List<PlayerController>();
 
@@ -50,15 +50,15 @@ namespace _Game.Scripts.SpaceInvaders
 
         public bool HasPossessedPlayer => possessedPlayerCharacter != null;
 
-        /// <summary>Jogador local controlado por este controller.</summary>
+        /// <summary>Local player controlled by this controller.</summary>
         public LocalPlayerSlot LocalPlayer { get; private set; }
 
-        /// <summary>O P1: fica com teclado/mouse/touch e com o virtual gamepad.</summary>
+        /// <summary>P1: keeps keyboard/mouse/touch and the virtual gamepad.</summary>
         public bool IsPrimary { get; private set; }
 
         public PlayerInput PlayerInput => _playerInput;
 
-        /// <summary>Gamepad físico deste jogador (null se não tiver).</summary>
+        /// <summary>This player's physical gamepad (null if none).</summary>
         public Gamepad PairedGamepad
         {
             get
@@ -110,20 +110,20 @@ namespace _Game.Scripts.SpaceInvaders
         }
 
         /// <summary>
-        /// Chamado pelo GameMode logo depois de criar o controller.
+        /// Called by the GameMode right after creating the controller.
         /// </summary>
-        /// <param name="localPlayer">Jogador local dono deste controller.</param>
-        /// <param name="isPrimary">True para o P1 (teclado/mouse/touch + um gamepad opcional).</param>
-        /// <param name="gamepad">Gamepad físico do jogador (opcional para o P1, obrigatório para os extras).</param>
+        /// <param name="localPlayer">Local player who owns this controller.</param>
+        /// <param name="isPrimary">True for P1 (keyboard/mouse/touch + an optional gamepad).</param>
+        /// <param name="gamepad">The player's physical gamepad (optional for P1, required for the extras).</param>
         public void Initialize(LocalPlayerSlot localPlayer, bool isPrimary, Gamepad gamepad)
         {
             LocalPlayer = localPlayer;
             IsPrimary = isPrimary;
 
-            // O pareamento é todo manual daqui pra frente.
+            // Pairing is entirely manual from here on.
             _playerInput.neverAutoSwitchControlSchemes = true;
 
-            // Só o P1 usa o virtual gamepad (toque).
+            // Only P1 uses the virtual gamepad (touch).
             if (!isPrimary && _virtualJoystickCanvas != null)
                 _virtualJoystickCanvas.gameObject.SetActive(false);
 
@@ -131,8 +131,8 @@ namespace _Game.Scripts.SpaceInvaders
 
             if (isPrimary)
             {
-                // Gamepads virtuais (On-Screen Controls) nascem/somem quando o virtual gamepad aparece/some,
-                // e controles físicos podem ser usados a qualquer momento: o P1 precisa acompanhar.
+                // Virtual gamepads (On-Screen Controls) appear/disappear when the virtual gamepad shows/hides,
+                // and physical controllers can be used at any time: P1 needs to keep up.
                 InputSystem.onDeviceChange += OnInputDeviceChange;
                 _anyButtonListener = InputSystem.onAnyButtonPress.Call(OnAnyButtonPressed);
             }
@@ -153,7 +153,7 @@ namespace _Game.Scripts.SpaceInvaders
 
         #region Device pairing
 
-        /// <summary>Dispositivos pareados e conectados deste jogador (cópia).</summary>
+        /// <summary>This player's paired and connected devices (copy).</summary>
         public InputDevice[] GetPairedDevices()
         {
             if (!_user.valid) return Array.Empty<InputDevice>();
@@ -161,7 +161,7 @@ namespace _Game.Scripts.SpaceInvaders
             var devices = new List<InputDevice>();
             foreach (var device in _user.pairedDevices)
             {
-                // Durante a notificação de DeviceLost o dispositivo removido ainda aparece na lista.
+                // During the DeviceLost notification the removed device still shows up in the list.
                 if (device != null && device.added)
                     devices.Add(device);
             }
@@ -169,11 +169,11 @@ namespace _Game.Scripts.SpaceInvaders
             return devices.ToArray();
         }
 
-        /// <summary>True se o jogador ainda tem algum dispositivo conectado para jogar.</summary>
+        /// <summary>True if the player still has some connected device to play with.</summary>
         public bool HasUsableDevice => GetPairedDevices().Length > 0;
 
-        // Mensagem do PlayerInput (Send Messages): um dispositivo pareado foi desconectado.
-        // O InputUser guarda o dispositivo como "perdido" e o devolve sozinho quando ele reconectar.
+        // PlayerInput message (Send Messages): a paired device was disconnected.
+        // The InputUser keeps the device as "lost" and gives it back on its own when it reconnects.
         private void OnDeviceLost(PlayerInput playerInput)
         {
             if (!_initialized || HasUsableDevice) return;
@@ -182,7 +182,7 @@ namespace _Game.Scripts.SpaceInvaders
             OnAllDevicesLost?.Invoke(this);
         }
 
-        // Mensagem do PlayerInput (Send Messages): um dispositivo perdido reconectou.
+        // PlayerInput message (Send Messages): a lost device reconnected.
         private void OnDeviceRegained(PlayerInput playerInput)
         {
             if (!_initialized) return;
@@ -191,8 +191,8 @@ namespace _Game.Scripts.SpaceInvaders
         }
 
         /// <summary>
-        /// Controller que responde por teclado/mouse/toque (o P1, ou quem entrou pelo teclado depois que ele saiu).
-        /// Se não houver, o primeiro controller ativo.
+        /// Controller that handles keyboard/mouse/touch (P1, or whoever joined with the keyboard after they left).
+        /// If there is none, the first active controller.
         /// </summary>
         public static PlayerController GetPointerOwner()
         {
@@ -205,7 +205,7 @@ namespace _Game.Scripts.SpaceInvaders
             return AllControllers.Count > 0 ? AllControllers[0] : null;
         }
 
-        /// <summary>True se o dispositivo está pareado com este jogador.</summary>
+        /// <summary>True if the device is paired with this player.</summary>
         public bool IsPairedWith(InputDevice device)
         {
             if (device == null || !_user.valid) return false;
@@ -213,18 +213,18 @@ namespace _Game.Scripts.SpaceInvaders
             return _user.pairedDevices.ContainsReference(device);
         }
 
-        /// <summary>Gamepad físico (não criado pelos On-Screen Controls).</summary>
+        /// <summary>Physical gamepad (not created by the On-Screen Controls).</summary>
         public static bool IsPhysicalGamepad(InputDevice device) => device is Gamepad && device.native;
 
-        /// <summary>True se nenhum jogador local tem esse dispositivo pareado.</summary>
+        /// <summary>True if no local player has this device paired.</summary>
         public static bool IsDeviceFree(InputDevice device)
         {
             return device != null && InputUser.FindUserPairedToDevice(device) == null;
         }
 
         /// <summary>
-        /// Refaz o pareamento do zero: o P1 fica com teclado/mouse/touch/gamepads virtuais + o gamepad dado;
-        /// um jogador extra fica só com o gamepad dado.
+        /// Redoes the pairing from scratch: P1 gets keyboard/mouse/touch/virtual gamepads + the given gamepad;
+        /// an extra player gets only the given gamepad.
         /// </summary>
         private void RepairDevices(Gamepad gamepad)
         {
@@ -257,14 +257,14 @@ namespace _Game.Scripts.SpaceInvaders
 
             _user = InputUser.PerformPairingWithDevice(device, _user);
 
-            // Se o PlayerInput não tinha user (nenhum dispositivo disponível ao nascer), liga as actions ao user novo.
+            // If the PlayerInput had no user (no device available at spawn), bind the actions to the new user.
             if (!wasValid && _user.valid && _playerInput.actions != null)
                 _user.AssociateActionsWithUser(_playerInput.actions);
         }
 
         /// <summary>
-        /// Sem control scheme ativo = sem binding mask: todas as bindings valem para os dispositivos pareados
-        /// (teclado E gamepad ao mesmo tempo para o P1).
+        /// No active control scheme = no binding mask: every binding applies to the paired devices
+        /// (keyboard AND gamepad at the same time for P1).
         /// </summary>
         private void ClearControlScheme()
         {
@@ -272,7 +272,7 @@ namespace _Game.Scripts.SpaceInvaders
                 _user.ActivateControlScheme(default(InputControlScheme));
         }
 
-        /// <summary>Dispositivos que, quando existem, são sempre do P1 (teclado, mouse, toque e gamepads virtuais).</summary>
+        /// <summary>Devices that, when present, always belong to P1 (keyboard, mouse, touch and virtual gamepads).</summary>
         private static bool IsPrimaryOnlyDevice(InputDevice device)
         {
             return device is Keyboard || device is Mouse || device is Touchscreen ||
@@ -280,7 +280,7 @@ namespace _Game.Scripts.SpaceInvaders
         }
 
         /// <summary>
-        /// O P1 passa a usar este gamepad físico (soltando o que tinha antes).
+        /// P1 switches to this physical gamepad (releasing the one it had before).
         /// </summary>
         public void AdoptGamepad(Gamepad gamepad)
         {
@@ -298,9 +298,9 @@ namespace _Game.Scripts.SpaceInvaders
         {
             if (!_initialized || !IsPrimary) return;
 
-            // Teclado/mouse/touch/virtual gamepad que aparecem depois (ex.: o virtual gamepad é criado quando
-            // a UI de toque aparece) são sempre do P1. Gamepads físicos reconectados voltam sozinhos para
-            // quem os tinha (o InputUser guarda os "lost devices").
+            // Keyboard/mouse/touch/virtual gamepad that show up later (e.g. the virtual gamepad is created when
+            // the touch UI appears) always belong to P1. Reconnected physical gamepads go back on their own to
+            // whoever had them (the InputUser keeps the "lost devices").
             if (change != InputDeviceChange.Added && change != InputDeviceChange.Reconnected) return;
 
             if (IsPrimaryOnlyDevice(device) && IsDeviceFree(device))
@@ -311,8 +311,8 @@ namespace _Game.Scripts.SpaceInvaders
         }
 
         /// <summary>
-        /// Enquanto o P1 joga sozinho, o último gamepad físico usado passa a ser dele.
-        /// Com mais jogadores locais, gamepads livres ficam livres (para outro jogador entrar).
+        /// While P1 plays alone, the last physical gamepad used becomes theirs.
+        /// With more local players, free gamepads stay free (for another player to join).
         /// </summary>
         private void OnAnyButtonPressed(InputControl control)
         {
@@ -321,9 +321,9 @@ namespace _Game.Scripts.SpaceInvaders
             InputDevice device = control.device;
             if (!IsPhysicalGamepad(device) || !IsDeviceFree(device)) return;
 
-            // Start num controle livre é o botão de ENTRAR na partida (LocalPlayerJoinListener), nunca de adotar,
-            // senão o P1 "roubaria" o controle de quem quer entrar (inclusive no meio da wave, quando o join
-            // ainda não é permitido). Para usar um controle novo, o P1 aperta qualquer outro botão nele.
+            // Start on a free controller is the JOIN button (LocalPlayerJoinListener), never an adopt one,
+            // otherwise P1 would "steal" the controller from whoever wants to join (even mid-wave, when joining
+            // isn't allowed yet). To use a new controller, P1 presses any other button on it.
             if (control == ((Gamepad)device).startButton) return;
 
             if (AllControllers.Count > 1) return;
@@ -335,8 +335,8 @@ namespace _Game.Scripts.SpaceInvaders
 
         private void Update()
         {
-            // Tiro contínuo: lido a cada frame enquanto o botão estiver pressionado
-            // (o cooldown fica a cargo do PlayerCharacter.TryShoot).
+            // Continuous fire: read every frame while the button is held
+            // (the cooldown is handled by PlayerCharacter.TryShoot).
             if (possessedPlayerCharacter != null && !UI_PauseMenu.IsOpen && _attackAction.IsPressed())
             {
                 possessedPlayerCharacter.TryShoot();
@@ -347,25 +347,25 @@ namespace _Game.Scripts.SpaceInvaders
         {
             if (possessedPlayerCharacter == null || possessedPlayerCharacter.bBotMode) return;
 
-            // Com o menu de pause aberto (online o jogo segue rodando) o personagem fica parado.
+            // With the pause menu open (online the game keeps running) the character stays still.
             Vector2 direction = UI_PauseMenu.IsOpen ? Vector2.zero : _moveAction.ReadValue<Vector2>();
 
             EightWayMovement(direction);
             //FourWayMovement(direction);
         }
 
-        // Mensagem enviada pelo PlayerInput (Behavior = Send Messages) para a action "Pause".
+        // Message sent by PlayerInput (Behavior = Send Messages) for the "Pause" action.
         private void OnPause()
         {
-            // Quem entra na partida aperta Start, e o controller nasce pareado com o controle no meio desse
-            // mesmo evento: a action "Pause" dele já veria o Start e pausaria o jogo junto com o join.
-            // (Margem de 1 frame por segurança; ninguém solta e aperta Start de novo tão rápido.)
+            // Whoever joins the match presses Start, and the controller is created paired with the gamepad in the middle of that
+            // same event: its "Pause" action would already see the Start and pause the game along with the join.
+            // (1-frame margin for safety; nobody releases and presses Start again that fast.)
             if (Time.frameCount - _initializedFrame <= 1) return;
 
             OnPausePressed?.Invoke(this);
         }
 
-        // Mensagem enviada pelo PlayerInput para a action "Chat". Com o pause aberto, não faz nada.
+        // Message sent by PlayerInput for the "Chat" action. Does nothing with the pause menu open.
         private void OnChat()
         {
             if (UI_PauseMenu.IsOpen) return;
@@ -374,8 +374,8 @@ namespace _Game.Scripts.SpaceInvaders
 
         private void EightWayMovement(Vector2 direction)
         {
-            // ClampMagnitude em vez de normalized: teclado continua com velocidade cheia
-            // (o composite já vem normalizado) e o analógico permite andar mais devagar.
+            // ClampMagnitude instead of normalized: keyboard keeps full speed
+            // (the composite is already normalized) and the analog stick allows moving slower.
             possessedPlayerCharacter.Move(Vector2.ClampMagnitude(direction, 1f));
         }
 

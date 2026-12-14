@@ -3,9 +3,9 @@ using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
 /// <summary>
-/// Botões do controle pela POSIÇÃO (padrão do Input System), não pela letra:
-/// "South" é o A no Xbox e o ✕ no PlayStation. Assim o mesmo valor funciona nos dois controles.
-/// Os valores numéricos são fixos para não bagunçar o que já foi salvo em cenas/prefabs.
+/// Controller buttons by POSITION (Input System convention), not by letter:
+/// "South" is A on Xbox and ✕ on PlayStation. That way the same value works on both controllers.
+/// The numeric values are fixed so as not to mess up what's already saved in scenes/prefabs.
 /// </summary>
 public enum GamepadIcon
 {
@@ -45,9 +45,9 @@ public enum GamepadIcon
 }
 
 /// <summary>
-/// Tabela "botão do controle -> sprite" para cada estilo de controle (Xbox e PlayStation).
-/// Configurada uma vez só; todos os UIGamepadButtonIcon usam o asset padrão
-/// (Resources/UI/Gamepad Icon Set) se nenhum outro for definido no componente.
+/// "Controller button -> sprite" table for each controller style (Xbox and PlayStation).
+/// Configured only once; every UIGamepadButtonIcon uses the default asset
+/// (Resources/UI/Gamepad Icon Set) if no other one is set on the component.
 /// </summary>
 [CreateAssetMenu(fileName = "Gamepad Icon Set", menuName = "UI/Gamepad Icon Set")]
 public class GamepadIconSet : ScriptableObject
@@ -59,7 +59,7 @@ public class GamepadIconSet : ScriptableObject
 
     private static GamepadIconSet _default;
 
-    /// <summary>Asset padrão em Resources/UI/Gamepad Icon Set.</summary>
+    /// <summary>Default asset at Resources/UI/Gamepad Icon Set.</summary>
     public static GamepadIconSet Default
     {
         get
@@ -69,7 +69,7 @@ public class GamepadIconSet : ScriptableObject
         }
     }
 
-    /// <summary>Sprite do botão no estilo pedido. Se faltar no PlayStation, usa o do Xbox.</summary>
+    /// <summary>Button sprite in the requested style. If missing for PlayStation, uses the Xbox one.</summary>
     public Sprite GetSprite(GamepadIcon icon, GamepadStyle style)
     {
         if (style == GamepadStyle.PlayStation && playStationIcons.TryGetValue(icon, out Sprite psSprite) && psSprite != null)

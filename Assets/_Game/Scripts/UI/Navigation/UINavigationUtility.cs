@@ -6,16 +6,16 @@ using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
 /// <summary>
-/// Funções de apoio usadas pelas peças de navegação (UIScreen, UIScreenStack, UIFocusKeeper).
-/// As actions de UI (Navigate, Cancel...) vêm do InputSystemUIInputModule do EventSystem da cena,
-/// então a navegação usa exatamente os mesmos bindings que o uGUI já usa.
+/// Helper functions used by the navigation pieces (UIScreen, UIScreenStack, UIFocusKeeper).
+/// The UI actions (Navigate, Cancel...) come from the scene EventSystem's InputSystemUIInputModule,
+/// so navigation uses exactly the same bindings uGUI already uses.
 /// </summary>
 public static class UINavigationUtility
 {
     public static InputSystemUIInputModule CurrentModule =>
         EventSystem.current != null ? EventSystem.current.currentInputModule as InputSystemUIInputModule : null;
 
-    /// <summary>Action "Cancel" do mapa de UI (B / Círculo no gamepad, Esc no teclado).</summary>
+    /// <summary>"Cancel" action of the UI map (B / Circle on gamepad, Esc on keyboard).</summary>
     public static InputAction CancelAction
     {
         get
@@ -25,7 +25,7 @@ public static class UINavigationUtility
         }
     }
 
-    /// <summary>Action "Navigate" do mapa de UI (analógico, D-pad, setas, WASD).</summary>
+    /// <summary>"Navigate" action of the UI map (analog stick, D-pad, arrows, WASD).</summary>
     public static InputAction NavigateAction
     {
         get
@@ -35,20 +35,20 @@ public static class UINavigationUtility
         }
     }
 
-    /// <summary>True se o objeto pode receber foco agora: ativo, com Selectable habilitado e interagível.</summary>
+    /// <summary>True if the object can receive focus now: active, with an enabled and interactable Selectable.</summary>
     public static bool IsSelectable(GameObject go)
     {
         if (go == null || !go.activeInHierarchy) return false;
         return go.TryGetComponent(out Selectable selectable) && selectable.IsActive() && selectable.IsInteractable();
     }
 
-    /// <summary>True para campos de texto (TMP ou legado).</summary>
+    /// <summary>True for text fields (TMP or legacy).</summary>
     public static bool IsTextInput(GameObject go)
     {
         return go != null && (go.TryGetComponent(out TMP_InputField _) || go.TryGetComponent(out InputField _));
     }
 
-    /// <summary>True enquanto o jogador está digitando em um campo de texto selecionado.</summary>
+    /// <summary>True while the player is typing in a selected text field.</summary>
     public static bool IsEditingText()
     {
         var selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;

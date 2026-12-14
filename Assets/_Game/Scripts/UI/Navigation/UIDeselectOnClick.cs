@@ -2,9 +2,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 /// <summary>
-/// Para botões usados durante o gameplay (ex.: abrir o chat): depois do clique com mouse/toque,
-/// o botão deixa de ficar selecionado. Sem isso o Espaço (tiro) também "apertaria" o botão,
-/// porque Espaço é o Submit da UI. Só reage ao clique, não roda nada por frame.
+/// For buttons used during gameplay (e.g. opening the chat): after a mouse/touch click,
+/// the button stops being selected. Without this, Space (shoot) would also "press" the button,
+/// because Space is the UI Submit. Only reacts to the click, doesn't run anything per frame.
 /// </summary>
 public class UIDeselectOnClick : MonoBehaviour, IPointerClickHandler
 {

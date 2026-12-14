@@ -8,13 +8,13 @@ public class MosquitosDeadBodiesManager : SceneSingleton<MosquitosDeadBodiesMana
     public GameObject infectedDeadMosquitoPrefab;
     public int deadBodiesPoolSize = 66;
 
-    // Um pool por tipo: assim não precisa comparar o nome do GameObject (cada .name aloca uma string nova).
+    // One pool per type: that way there's no need to compare the GameObject name (each .name allocates a new string).
     private readonly List<GameObject> _standardPool = new List<GameObject>();
     private readonly List<GameObject> _infectedPool = new List<GameObject>();
 
     private void Start()
     {
-        // Metade de cada tipo, como antes (alternava standard/infected).
+        // Half of each type, as before (it alternated standard/infected).
         for (int i = 0; i < deadBodiesPoolSize; i++)
         {
             if (i % 2 == 0)
@@ -39,7 +39,7 @@ public class MosquitosDeadBodiesManager : SceneSingleton<MosquitosDeadBodiesMana
             }
         }
 
-        // Pool esgotado: cria mais um e já usa (antes o corpo novo só era usado na próxima morte).
+        // Pool exhausted: create one more and use it right away (before, the new body was only used on the next death).
         if (deadBody == null)
             deadBody = CreateDeadBody(isInfected ? infectedDeadMosquitoPrefab : standardDeadMosquitoPrefab, pool);
 

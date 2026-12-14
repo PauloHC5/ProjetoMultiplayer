@@ -3,40 +3,40 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Pilha das telas (UIScreen) abertas. A última aberta é o "topo": é nela que fica o foco
-/// e é ela que recebe o Voltar (B / Círculo / Esc).
+/// Stack of open screens (UIScreen). The last one opened is the "top": it holds the focus
+/// and receives Back (B / Circle / Esc).
 ///
-/// As telas se registram sozinhas (OnEnable/OnDisable), então a pilha reflete o que está
-/// na tela sem nenhum código extra nos menus. Este componente fica no prefab do GameManager
-/// (persistente), só para ler o botão de Voltar a cada frame.
+/// Screens register themselves (OnEnable/OnDisable), so the stack reflects what's
+/// on screen without any extra code in the menus. This component lives on the GameManager prefab
+/// (persistent), just to read the Back button every frame.
 ///
-/// Performance: sem nenhuma tela aberta (gameplay) este componente e o UIFocusKeeper ficam
-/// desligados (enabled = false). Eles se ligam sozinhos quando uma tela abre.
+/// Performance: with no screen open (gameplay) this component and the UIFocusKeeper stay
+/// disabled (enabled = false). They turn themselves on when a screen opens.
 /// </summary>
 public class UIScreenStack : MonoBehaviour
 {
-    // Se uma tela abre logo depois de outra fechar, é uma troca entre telas (ex.: fechar
-    // Options e voltar para o Pause). Nesse caso a tela que volta lembra o último botão.
-    // Abrindo "do zero" (ex.: pausar de novo minutos depois) ela começa do primeiro botão.
+    // If a screen opens right after another one closes, it's a switch between screens (e.g. closing
+    // Options and going back to Pause). In that case the returning screen remembers the last button.
+    // Opening "from scratch" (e.g. pausing again minutes later) it starts from the first button.
     private const float ReturnWindow = 0.5f;
 
     private static readonly List<UIScreen> Screens = new List<UIScreen>();
     private static float _lastRemovalTime = float.NegativeInfinity;
     private static int _backConsumedFrame = -1;
 
-    /// <summary>Tela do topo (onde está o foco) ou null se nenhuma tela estiver aberta.</summary>
+    /// <summary>Top screen (where the focus is) or null if no screen is open.</summary>
     public static UIScreen Top => Screens.Count > 0 ? Screens[Screens.Count - 1] : null;
 
     public static int Count => Screens.Count;
 
-    /// <summary>Disparado quando a tela do topo muda (pode ser null).</summary>
+    /// <summary>Fired when the top screen changes (may be null).</summary>
     public static event Action<UIScreen> OnTopChanged;
 
     private static UIScreenStack _instance;
 
     private void Awake()
     {
-        // Só uma instância roda (o GameManager é persistente; cópias duplicadas são destruídas).
+        // Only one instance runs (the GameManager is persistent; duplicate copies are destroyed).
         if (_instance != null && _instance != this)
         {
             enabled = false;
@@ -71,14 +71,14 @@ public class UIScreenStack : MonoBehaviour
 
         Screens.Remove(screen);
 
-        // Entra acima de todas as telas com prioridade menor ou igual, mas abaixo das de prioridade maior.
+        // Goes above every screen with lower or equal priority, but below the higher-priority ones.
         int index = Screens.Count;
         while (index > 0 && Screens[index - 1].Priority > screen.Priority) index--;
         Screens.Insert(index, screen);
 
         RefreshRunning();
 
-        // Ficou embaixo de uma tela mais importante: o foco continua onde está.
+        // Ended up under a more important screen: the focus stays where it is.
         if (Top != screen) return;
 
         screen.RequestFocus();
@@ -101,7 +101,7 @@ public class UIScreenStack : MonoBehaviour
         OnTopChanged?.Invoke(Top);
     }
 
-    /// <summary>Liga a pilha e o UIFocusKeeper só enquanto houver alguma tela aberta.</summary>
+    /// <summary>Enables the stack and the UIFocusKeeper only while some screen is open.</summary>
     private static void RefreshRunning()
     {
         bool running = Screens.Count > 0;
@@ -113,13 +113,13 @@ public class UIScreenStack : MonoBehaviour
     }
 
     /// <summary>
-    /// Ignora o Voltar neste frame. Use quando o mesmo botão já foi tratado por outro sistema
-    /// (ex.: Esc é "Pause" no gameplay e "Cancel" na UI; o UI_PauseMenu chama isto para o
-    /// menu não fechar e reabrir no mesmo frame).
+    /// Ignores Back this frame. Use when the same button was already handled by another system
+    /// (e.g. Esc is "Pause" in gameplay and "Cancel" in the UI; UI_PauseMenu calls this so the
+    /// menu doesn't close and reopen in the same frame).
     /// </summary>
     public static void ConsumeBackThisFrame() => _backConsumedFrame = Time.frameCount;
 
-    /// <summary>Executa o Voltar da tela do topo (o mesmo que apertar B / Esc).</summary>
+    /// <summary>Runs Back on the top screen (same as pressing B / Esc).</summary>
     public static void Back() => Top?.Back();
 
     private void Update()
@@ -129,7 +129,7 @@ public class UIScreenStack : MonoBehaviour
         var cancel = UINavigationUtility.CancelAction;
         if (cancel == null || !cancel.WasPressedThisFrame()) return;
 
-        // Esc dentro de um campo de texto só sai do campo.
+        // Esc inside a text field only leaves the field.
         if (UINavigationUtility.IsEditingText()) return;
 
         Back();

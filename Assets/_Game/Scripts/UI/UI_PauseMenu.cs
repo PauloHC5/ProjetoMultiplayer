@@ -6,23 +6,23 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
 
 /// <summary>
-/// Menu de pause da GameScene.
-/// Abre/fecha com a action "Pause" (Esc / Start) via PlayerController.OnPausePressed
-/// ou pelo botão de pause na tela.
-/// No modo offline congela o jogo (timeScale = 0); online o jogo continua rodando
-/// (não dá pra pausar a sala para os outros jogadores), só o input do jogador local é bloqueado.
+/// GameScene pause menu.
+/// Opens/closes with the "Pause" action (Esc / Start) via PlayerController.OnPausePressed
+/// or through the on-screen pause button.
+/// In offline mode it freezes the game (timeScale = 0); online the game keeps running
+/// (the room can't be paused for the other players), only the local player's input is blocked.
 ///
-/// Navegação por gamepad/teclado: Pause Window, Options Window e o Tutorial têm um UIScreen,
-/// que cuida do foco (primeiro botão, voltar para o botão anterior) e do Voltar (B / Esc).
+/// Gamepad/keyboard navigation: Pause Window, Options Window and the Tutorial have a UIScreen,
+/// which handles the focus (first button, returning to the previous button) and Back (B / Esc).
 /// </summary>
 public class UI_PauseMenu : MonoBehaviour
 {
-    /// <summary>True enquanto o menu (ou o tutorial aberto a partir dele) estiver na tela.</summary>
+    /// <summary>True while the menu (or the tutorial opened from it) is on screen.</summary>
     public static bool IsOpen { get; private set; }
 
     /// <summary>
-    /// Disparado quando o jogo é realmente congelado (true) ou descongelado (false).
-    /// Só acontece no modo offline; online o jogo continua rodando com o menu aberto.
+    /// Fired when the game is actually frozen (true) or unfrozen (false).
+    /// Only happens in offline mode; online the game keeps running with the menu open.
     /// </summary>
     public static event System.Action<bool> GameFrozenChanged;
 
@@ -47,10 +47,10 @@ public class UI_PauseMenu : MonoBehaviour
     private bool _frozeTime;
     private float _previousTimeScale = 1f;
 
-    /// <summary>Jogador local que abriu o menu (multiplayer local: só ele mexe no menu e só ele sai com Leave Game).</summary>
+    /// <summary>Local player who opened the menu (local multiplayer: only they control the menu and only they leave with Leave Game).</summary>
     private PlayerController _pauseOwner;
 
-    /// <summary>Asset de actions da UI que está restrito aos dispositivos do dono do pause (null = sem restrição).</summary>
+    /// <summary>UI actions asset that is restricted to the pause owner's devices (null = no restriction).</summary>
     private InputActionAsset _restrictedUIActions;
 
     private void Awake()
@@ -79,20 +79,20 @@ public class UI_PauseMenu : MonoBehaviour
 
     private void OnPausePressed(PlayerController playerController)
     {
-        // Multiplayer local: com o menu aberto, só quem pausou mexe nele (o Start dos outros não faz nada)...
-        // ...a não ser que quem pausou esteja sem controle (desconectou): aí qualquer um pode fechar.
+        // Local multiplayer: with the menu open, only whoever paused controls it (the others' Start does nothing)...
+        // ...unless whoever paused has no controller (disconnected): then anyone can close it.
         if (IsOpen && PauseOwnerCanControlMenu && playerController != _pauseOwner) return;
 
         TogglePauseFor(playerController);
     }
 
-    /// <summary>True se o menu está restrito a quem pausou (ele existe e tem algum dispositivo conectado).</summary>
+    /// <summary>True if the menu is restricted to whoever paused (they exist and have some connected device).</summary>
     private bool PauseOwnerCanControlMenu => _pauseOwner != null && _pauseOwner.HasUsableDevice;
 
     /// <summary>
-    /// Multiplayer local: o controle de um jogador desconectou e ele ficou sem dispositivos.
-    /// Offline o jogo pausa em nome dele (para ele não morrer parado) e o menu fica liberado para todos:
-    /// dá pra esperar ele reconectar e dar Resume, ou escolher Leave Game para tirá-lo da partida.
+    /// Local multiplayer: a player's controller disconnected and they were left with no devices.
+    /// Offline the game pauses on their behalf (so they don't die standing still) and the menu is open to everyone:
+    /// you can wait for them to reconnect and hit Resume, or choose Leave Game to remove them from the match.
     /// </summary>
     private void OnPlayerLostAllDevices(PlayerController playerController)
     {
@@ -104,18 +104,18 @@ public class UI_PauseMenu : MonoBehaviour
         }
         else if (playerController == _pauseOwner)
         {
-            // Quem pausou desconectou: libera o menu para os outros.
+            // Whoever paused disconnected: open the menu up to the others.
             ReleaseUIToEveryone();
         }
 
-        // Com o menu aberto em nome de quem caiu, avisa quem foi.
+        // With the menu open on behalf of whoever dropped, show who it was.
         if (IsOpen && playerController == _pauseOwner)
             ShowDisconnectedWarning(playerController);
     }
 
     private void OnPlayerRegainedDevices(PlayerController playerController)
     {
-        // Quem pausou reconectou: o menu volta a ser só dele.
+        // Whoever paused reconnected: the menu belongs only to them again.
         if (IsOpen && playerController == _pauseOwner)
         {
             RestrictUIToPauseOwner();
@@ -152,7 +152,7 @@ public class UI_PauseMenu : MonoBehaviour
         IsOpen = false;
     }
 
-    /// <summary>Botão de pause na tela (toque/mouse): quem pausa é o dono do teclado/mouse/toque.</summary>
+    /// <summary>On-screen pause button (touch/mouse): the pause is made by the keyboard/mouse/touch owner.</summary>
     public void TogglePause()
     {
         TogglePauseFor(IsOpen && _pauseOwner != null ? _pauseOwner : PlayerController.GetPointerOwner());
@@ -160,15 +160,15 @@ public class UI_PauseMenu : MonoBehaviour
 
     private void Update()
     {
-        // Quem pausou saiu da partida por outro caminho (ex.: controller destruído): libera o menu.
+        // Whoever paused left the match some other way (e.g. controller destroyed): open the menu up.
         if (IsOpen && _restrictedUIActions != null && _pauseOwner == null)
             ReleaseUIToEveryone();
     }
 
     private void TogglePauseFor(PlayerController playerController)
     {
-        // Esc é "Pause" (gameplay) e também "Cancel" (UI). Este método já trata o Esc,
-        // então o UIScreenStack ignora o Cancel deste frame (senão fecharia e reabriria).
+        // Esc is "Pause" (gameplay) and also "Cancel" (UI). This method already handles Esc,
+        // so the UIScreenStack ignores this frame's Cancel (otherwise it would close and reopen).
         UIScreenStack.ConsumeBackThisFrame();
 
         if (!IsOpen)
@@ -177,12 +177,12 @@ public class UI_PauseMenu : MonoBehaviour
         }
         else if (_showingTutorial)
         {
-            // Esc com o tutorial aberto: fecha o tutorial e volta para o menu.
+            // Esc with the tutorial open: close the tutorial and go back to the menu.
             tutorialPanel.Hide();
         }
         else if (_showingOptions)
         {
-            // Esc com Options aberto: volta para o menu de pause.
+            // Esc with Options open: go back to the pause menu.
             CloseOptions();
         }
         else
@@ -247,7 +247,7 @@ public class UI_PauseMenu : MonoBehaviour
         pauseWindow.Hide();
         optionsWindow.Show();
 
-        // Música volta a tocar enquanto ajusta o volume, pra dar pra ouvir o resultado.
+        // Music plays again while adjusting the volume, so the result can be heard.
         SetMusicMuted(false);
     }
 
@@ -266,8 +266,8 @@ public class UI_PauseMenu : MonoBehaviour
 
     public void LeaveGame()
     {
-        // Multiplayer local: se ainda sobra outro jogador local, só quem pausou sai da partida
-        // (personagem e UI dele somem) e o jogo despausa para os outros continuarem.
+        // Local multiplayer: if another local player remains, only whoever paused leaves the match
+        // (their character and UI disappear) and the game unpauses for the others to keep going.
         LocalPlayerSlot leavingPlayer = _pauseOwner != null ? _pauseOwner.LocalPlayer : null;
         GameMode gameMode = GameMode.Instance;
 
@@ -279,15 +279,15 @@ public class UI_PauseMenu : MonoBehaviour
             return;
         }
 
-        // Último (ou único) jogador local, ou online: volta para o menu principal.
+        // Last (or only) local player, or online: go back to the main menu.
         IsOpen = false;
         ReleaseUIToEveryone();
         HideDisconnectedWarning();
         _pauseOwner = null;
         UnfreezeTime();
-        SetMusicMuted(false); // senão a música do menu principal começaria mutada
+        SetMusicMuted(false); // otherwise the main menu music would start muted
 
-        // Trata online (LeaveRoom) e offline (encerra o Offline Mode) no mesmo lugar.
+        // Handles online (LeaveRoom) and offline (ends Offline Mode) in the same place.
         GameManager.LoadMainMenu();
     }
 
@@ -299,9 +299,9 @@ public class UI_PauseMenu : MonoBehaviour
     }
 
     /// <summary>
-    /// Multiplayer local: a UI (navegação, Submit/Cancel, mouse/toque) passa a responder só aos dispositivos de
-    /// quem pausou. Toda a UI lê o input pelas actions do InputSystemUIInputModule, então basta limitar os
-    /// devices desse asset. Com um só jogador local não mexe em nada (comportamento de sempre).
+    /// Local multiplayer: the UI (navigation, Submit/Cancel, mouse/touch) only responds to the devices of
+    /// whoever paused. All UI reads input through the InputSystemUIInputModule actions, so limiting that
+    /// asset's devices is enough. With a single local player nothing is touched (usual behaviour).
     /// </summary>
     private void RestrictUIToPauseOwner()
     {
@@ -309,7 +309,7 @@ public class UI_PauseMenu : MonoBehaviour
 
         if (_pauseOwner == null || PlayerController.All.Count <= 1) return;
 
-        // Sem dispositivo conectado (controle desconectou) ninguém conseguiria mexer no menu: deixa livre.
+        // With no connected device (controller disconnected) nobody could use the menu: leave it unrestricted.
         InputDevice[] ownerDevices = _pauseOwner.GetPairedDevices();
         if (ownerDevices.Length == 0) return;
 
@@ -324,14 +324,14 @@ public class UI_PauseMenu : MonoBehaviour
     {
         if (_restrictedUIActions == null) return;
 
-        // O asset é compartilhado (é um asset do projeto): sempre devolver sem restrição.
+        // The asset is shared (it's a project asset): always give it back unrestricted.
         _restrictedUIActions.devices = null;
         _restrictedUIActions = null;
     }
 
     private bool CanPause()
     {
-        // Com a tela de Game Over aberta o menu de pause não faz sentido.
+        // With the Game Over screen open the pause menu makes no sense.
         return GameMode.Instance == null || GameMode.Instance.CurrentGameState != GameMode.GameState.GameOver;
     }
 
@@ -343,8 +343,8 @@ public class UI_PauseMenu : MonoBehaviour
 
     private void OnPauseWindowHidden()
     {
-        // Fechou o menu ou trocou para o tutorial: some com o fundo escuro também.
-        // (Indo para Options o fundo escuro continua.)
+        // Closed the menu or switched to the tutorial: hide the dark background too.
+        // (Going to Options the dark background stays.)
         if (!IsOpen || _showingTutorial) pauseOverlay.SetActive(false);
     }
 

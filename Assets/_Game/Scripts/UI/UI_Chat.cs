@@ -63,7 +63,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
 
     private void Awake()
     {
-        // A posição definida no prefab é a posição "aberta" (centro da tela).
+        // The position set in the prefab is the "open" position (center of the screen).
         _chatShownPosition = ChatRect.anchoredPosition;
         _isChatOpen = roomChat.chatObj.activeSelf;
     }
@@ -71,7 +71,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
     public override void OnEnable()
     {
         base.OnEnable();
-        // Select no gamepad abre/fecha o chat (só leitura: não há teclado virtual no PC).
+        // Select on the gamepad opens/closes the chat (read-only: there's no virtual keyboard on PC).
         _Game.Scripts.SpaceInvaders.PlayerController.OnChatPressed += OnChatPressed;
     }
 
@@ -111,7 +111,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
         SetChatOpen(!_isChatOpen);
     }
 
-    /// <summary>Abre/fecha o chat deslizando de fora da tela até a posição aberta (e vice-versa).</summary>
+    /// <summary>Opens/closes the chat sliding from off-screen to the open position (and vice versa).</summary>
     public void SetChatOpen(bool open)
     {
         if (open == _isChatOpen) return;
@@ -122,8 +122,8 @@ public class UI_Chat : MonoBehaviourPunCallbacks
 
         if (open)
         {
-            // Se estava totalmente fechado, começa fora da tela; se estava no meio da animação de
-            // fechar, volta a partir de onde está.
+            // If it was fully closed, start off-screen; if it was in the middle of the closing
+            // animation, come back from where it is.
             if (!roomChat.chatObj.activeSelf)
             {
                 ChatRect.anchoredPosition = GetHiddenPosition();
@@ -133,12 +133,12 @@ public class UI_Chat : MonoBehaviourPunCallbacks
             _toggleRoutine = StartCoroutine(SlideChat(_chatShownPosition, null));
             ScrollToBottom();
 
-            // Abriu o chat = viu as mensagens.
+            // Opened the chat = saw the messages.
             SetUnreadCount(0);
         }
         else
         {
-            // Desativa no fim pra não gastar renderização/layout com o chat fora da tela.
+            // Deactivate at the end so we don't spend rendering/layout on the off-screen chat.
             _toggleRoutine = StartCoroutine(SlideChat(GetHiddenPosition(),
                 () => roomChat.chatObj.SetActive(false)));
         }
@@ -151,7 +151,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
         Vector2 chatSize = Vector2.Scale(chatRect.rect.size, chatRect.localScale);
         Vector2 dir = offscreenDirection.sqrMagnitude > 0f ? offscreenDirection.normalized : Vector2.right;
 
-        // Meia tela + meio chat + margem = chat inteiro do lado de fora da borda.
+        // Half screen + half chat + margin = the whole chat outside the edge.
         Vector2 offset = new Vector2(
             dir.x * ((screenSize.x + chatSize.x) * 0.5f + offscreenMargin),
             dir.y * ((screenSize.y + chatSize.y) * 0.5f + offscreenMargin));
@@ -167,7 +167,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
 
         while (t < 1f)
         {
-            // unscaled: funciona mesmo se o jogo estiver pausado (timeScale = 0).
+            // unscaled: works even if the game is paused (timeScale = 0).
             t += toggleDuration > 0f ? Time.unscaledDeltaTime / toggleDuration : 1f;
             chatRect.anchoredPosition = Vector2.LerpUnclamped(start, target, toggleCurve.Evaluate(Mathf.Clamp01(t)));
             yield return null;
@@ -208,7 +208,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
         RefreshRoomChat();
     }
 
-    // Chamado também pelo OnClick do Send Message Button.
+    // Also called by the Send Message Button's OnClick.
     public void SendChatMessage()
     {
         string message = roomChat.chatInputField.text.Trim();
@@ -248,7 +248,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
 
         OnMessageAdded();
 
-        // As próprias mensagens não tocam som nem contam como não lidas.
+        // Your own messages don't play a sound or count as unread.
         if (sender.IsLocal) return;
 
         if (_isChatOpen)
@@ -257,8 +257,8 @@ public class UI_Chat : MonoBehaviourPunCallbacks
         }
         else
         {
-            // Mensagem chegando com o chat fechado = não lida.
-            // O som só toca na primeira não lida, pra não repetir a cada mensagem.
+            // Message arriving with the chat closed = unread.
+            // The sound only plays on the first unread one, so it doesn't repeat on every message.
             bool isFirstUnread = _unreadCount == 0;
             SetUnreadCount(_unreadCount + 1);
             if (isFirstUnread) PlaySfx(unreadMessageSfx);
@@ -267,7 +267,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
 
     private static void PlaySfx(AudioClip sfx)
     {
-        // Enquanto os Sfx não forem atribuídos no Inspector, simplesmente não toca nada.
+        // While the Sfx aren't assigned in the Inspector, simply play nothing.
         if (sfx == null || GameManager.Instance == null) return;
         
         GameManager.Instance.AudioManager.PlaySfx(sfx);
@@ -282,7 +282,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
 
         if (_unreadCount == 0)
         {
-            unreadBadge.Hide(); // anima pra escala 0 e desativa
+            unreadBadge.Hide(); // animates to scale 0 and deactivates
             return;
         }
 
@@ -291,7 +291,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
                 ? maxUnreadCountDisplayed + "+"
                 : _unreadCount.ToString();
 
-        // A cada mensagem nova o badge "pipoca" de novo, chamando atenção.
+        // On every new message the badge "pops" again, grabbing attention.
         if (_unreadCount > previous)
             unreadBadge.Show();
     }
@@ -312,7 +312,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
 
     private void OnMessageAdded()
     {
-        // Mantém o histórico limitado, removendo as mensagens mais antigas.
+        // Keep the history limited, removing the oldest messages.
         int excess = roomChat.chatContent.childCount - maxMessages;
         for (int i = 0; i < excess; i++)
             Destroy(roomChat.chatContent.GetChild(i).gameObject);
@@ -330,7 +330,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
 
     private IEnumerator ScrollToBottomNextFrame()
     {
-        // Espera o layout das mensagens novas ser recalculado antes de rolar.
+        // Wait for the new messages' layout to be recalculated before scrolling.
         yield return null;
 
         Canvas.ForceUpdateCanvases();
@@ -340,7 +340,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
 
     private float GetMaxBubbleWidth()
     {
-        // Largura do content menos o padding do layout e o avatar (aprox.).
+        // Content width minus the layout padding and the avatar (approx.).
         var layout = roomChat.chatContent.GetComponent<VerticalLayoutGroup>();
         float padding = layout != null ? layout.padding.horizontal : 0f;
         float avatarWidth = 48f;
@@ -350,7 +350,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
 
     private static Color GetPlayerColor(Player player)
     {
-        // Fora da GameScene (ex.: cena de teste do chat) não existe GameMode.
+        // Outside the GameScene (e.g. the chat test scene) there's no GameMode.
         return FindAnyObjectByType<GameMode>() != null
             ? GameMode.GetPlayerColorBasedOnPlayerType(player)
             : Color.white;

@@ -15,11 +15,11 @@ using Random = UnityEngine.Random;
 namespace _Game.Scripts.Enemies
 {
     /// <summary>
-    /// Arquitetura de rede:
-    ///  - DECIDE (só a autoridade: MasterClient, ou qualquer um se estiver offline): DirectorRoutine
-    ///  - ESPALHA (RPC RpcTarget.All para efeito ao vivo + Room Property para late-joiners): Broadcast
-    ///  - APLICA (todos os clients, inclusive a autoridade): ApplyState
-    /// Nenhum client além da autoridade sorteia duração/índice, então ninguém diverge.
+    /// Network architecture:
+    ///  - DECIDE (authority only: MasterClient, or anyone when offline): DirectorRoutine
+    ///  - SPREAD (RPC RpcTarget.All for the live effect + Room Property for late-joiners): Broadcast
+    ///  - APPLY (all clients, including the authority): ApplyState
+    /// No client other than the authority rolls duration/index, so nobody diverges.
     /// </summary>
     public class MosquitoQueen : MosquitoBase, IInRoomCallbacks
     {
@@ -71,16 +71,16 @@ namespace _Game.Scripts.Enemies
         [SerializeField] private float projectileSpreadAngle = 30f;
 
         // ---------------------------------------------------------------------------------
-        // Estado replicado
+        // Replicated state
         // ---------------------------------------------------------------------------------
 
         public enum QueenPhase : byte
         {
-            MovingToCenter = 0, // indo até o centro da cena
-            Standard = 1, // comportamento base (queenBehaviours[0])
-            Preparing = 2, // avisando que vai atacar (zigzag de preparação)
-            Attack = 3, // comportamento de ataque (queenBehaviours[1..])
-            Retreat = 4 // indo embora
+            MovingToCenter = 0, // moving to the center of the scene
+            Standard = 1, // base behaviour (queenBehaviours[0])
+            Preparing = 2, // warning that it's about to attack (preparation zigzag)
+            Attack = 3, // attack behaviour (queenBehaviours[1..])
+            Retreat = 4 // leaving
         }
 
         public readonly struct QueenState
@@ -104,7 +104,7 @@ namespace _Game.Scripts.Enemies
             {
                 if (raw is int[] data && data.Length == 4)
                 {
-                    // Se o valor chegou como 255 (byte conversion de -1), converter de volta para -1
+                    // If the value arrived as 255 (byte conversion of -1), convert it back to -1
                     int mosquitoPatrolIndex = data[3];
                     if (mosquitoPatrolIndex == 255)
                         mosquitoPatrolIndex = -1;
@@ -121,9 +121,9 @@ namespace _Game.Scripts.Enemies
         }
 
         private PhotonView _photonView;
-        private QueenState _state; // espelho local do último estado aplicado
+        private QueenState _state; // local mirror of the last applied state
         private QueenPhase _appliedPhase = QueenPhase.MovingToCenter;
-        private int _lastAttackIndex; // último comportamento de ataque usado (para o rodízio)
+        private int _lastAttackIndex; // last attack behaviour used (for the rotation)
         private Coroutine _directorCoroutine;
         private Coroutine _retreatCoroutine;
         private int _currentHealth;
@@ -145,7 +145,7 @@ namespace _Game.Scripts.Enemies
         public int CurrentHealthPercentage => Mathf.RoundToInt((float)_currentHealth / maxHealth * 100f);
 
         // ---------------------------------------------------------------------------------
-        // Helpers de rede (funcionam online, offline mode e sem Photon nenhum)
+        // Network helpers (work online, in offline mode and without Photon at all)
         // ---------------------------------------------------------------------------------
 
         private string RoomStateKey => $"Queen_{_photonView.ViewID}";
@@ -217,7 +217,7 @@ namespace _Game.Scripts.Enemies
 
             if(!GameManager.IsGameRunning) return;
             
-            // Limpa o estado da sala pra uma futura rainha não ler lixo.
+            // Clears the room state so a future queen doesn't read garbage.
             if (PhotonHandlers.CanUseNetwork && PhotonNetwork.IsMasterClient)
                 PhotonNetwork.CurrentRoom.SetCustomProperties(new Hashtable { { RoomStateKey, null } });
 
@@ -226,7 +226,7 @@ namespace _Game.Scripts.Enemies
 
             PhotonNetwork.RemoveCallbackTarget(this);
 
-            // Removida por um continue: não morreu, então sem som de morte e sem pontos.
+            // Removed by a continue: it didn't die, so no death sound and no points.
             if (_bDiscarded) return;
 
             GameManager.Instance.AudioManager.PlaySfx(queenKilledSfx);
@@ -234,14 +234,14 @@ namespace _Game.Scripts.Enemies
             GameMode.Instance.AddScoreToAllPlayers(points);
         }
 
-        /// <summary>Continue: tira a rainha da cena sem contar como derrotada (sem pontos, som ou corpo).</summary>
+        /// <summary>Continue: removes the queen from the scene without counting it as defeated (no points, sound or body).</summary>
         public void Discard()
         {
             if (PhotonHandlers.CanUseNetwork)
             {
                 if (!PhotonHandlers.IsAuthority) return;
 
-                // RPC antes do Destroy: chega antes em todos os clients (mesmo canal confiável).
+                // RPC before the Destroy: it reaches every client first (same reliable channel).
                 _photonView.RPC(nameof(RpcMarkAsDiscarded), RpcTarget.All);
                 PhotonNetwork.Destroy(gameObject);
             }
@@ -281,7 +281,7 @@ namespace _Game.Scripts.Enemies
 
         private IEnumerator BootstrapRoutine()
         {
-            // Entrou no meio da luta: pula a intro e assume o estado que já está na sala.
+            // Joined mid-fight: skip the intro and take on the state already stored in the room.
             if (TryReadRoomState(out QueenState saved) && saved.Phase != QueenPhase.MovingToCenter)
             {
                 ApplyState(saved);
@@ -294,8 +294,8 @@ namespace _Game.Scripts.Enemies
         }
 
         /// <summary>
-        /// Se o spawner passar PhotonNetwork.Time em InstantiationData[0], todos os clients começam a intro
-        /// do mesmo instante. Sem isso, cai no comportamento antigo (hora local do Start).
+        /// If the spawner passes PhotonNetwork.Time in InstantiationData[0], every client starts the intro
+        /// from the same instant. Without it, falls back to the old behaviour (local time at Start).
         /// </summary>
         private float GetIntroStartTime()
         {
@@ -307,8 +307,8 @@ namespace _Game.Scripts.Enemies
         }
 
         // ---------------------------------------------------------------------------------
-        // Autoridade: liga/desliga o "diretor" conforme quem é o MasterClient
-        // (cobre o início e a migração de master sem precisar de callbacks)
+        // Authority: turns the "director" on/off depending on who the MasterClient is
+        // (covers the start and master migration without needing callbacks)
         // ---------------------------------------------------------------------------------
 
         private void RefreshDirector()
@@ -325,8 +325,8 @@ namespace _Game.Scripts.Enemies
         }
 
         // ---------------------------------------------------------------------------------
-        // Diretor (só roda na autoridade): Standard -> Preparing -> Attack -> Standard ...
-        // Um novo master retoma da fase em que o anterior parou (_state é espelhado em todos).
+        // Director (runs on the authority only): Standard -> Preparing -> Attack -> Standard ...
+        // A new master resumes from the phase where the previous one stopped (_state is mirrored on everyone).
         // ---------------------------------------------------------------------------------
 
         private IEnumerator DirectorRoutine()
@@ -383,7 +383,7 @@ namespace _Game.Scripts.Enemies
             }
         }
 
-        /// <summary>Executa um comportamento por 'duration' segundos, trocando os movement settings quando configurado.</summary>
+        /// <summary>Runs a behaviour for 'duration' seconds, swapping the movement settings when configured.</summary>
         private IEnumerator RunBehaviour(int behaviourIndex, QueenPhase phase, float duration)
         {
             QueenBehaviour behaviour = queenBehaviours[behaviourIndex];
@@ -392,8 +392,8 @@ namespace _Game.Scripts.Enemies
 
             do
             {
-                // TODO: o argumento aqui é o índice do comportamento (como no script original). Se a intenção
-                // era "último movement index usado", troque por _state.MovementIndex.
+                // TODO: the argument here is the behaviour index (as in the original script). If the intent
+                // was "last movement index used", replace it with _state.MovementIndex.
                 int movementIndex = cycleMovements
                     ? behaviour.GetNextMovementSettingsIndex(behaviourIndex)
                     : behaviour.GetRandomMovementSettingsIndex();
@@ -430,11 +430,11 @@ namespace _Game.Scripts.Enemies
         private int NextAttackIndex()
         {
             int next = (_lastAttackIndex + 1) % queenBehaviours.Length;
-            return next == 0 ? 1 : next; // pula o comportamento base
+            return next == 0 ? 1 : next; // skip the base behaviour
         }
 
         // ---------------------------------------------------------------------------------
-        // Replicação: 1 RPC ao vivo (sem buffer) + Room Property como estado autoritativo
+        // Replication: 1 live RPC (unbuffered) + Room Property as the authoritative state
         // ---------------------------------------------------------------------------------
 
         private void Broadcast(QueenState state)
@@ -446,7 +446,7 @@ namespace _Game.Scripts.Enemies
 
             if (PhotonHandlers.CanUseNetwork)
             {
-                // Propriedade primeiro: quem entrar agora lê o estado novo mesmo que perca o RPC.
+                // Property first: anyone joining now reads the new state even if they miss the RPC.
                 PhotonNetwork.CurrentRoom.SetCustomProperties(new Hashtable { { RoomStateKey, state.ToArray() } });
                 _photonView.RPC(nameof(RpcApplyState), RpcTarget.All, state);
             }
@@ -472,7 +472,7 @@ namespace _Game.Scripts.Enemies
         }
 
         // ---------------------------------------------------------------------------------
-        // Aplicação (todos os clients): só mexe em movimento/visual, nunca decide nada
+        // Application (all clients): only touches movement/visuals, never decides anything
         // ---------------------------------------------------------------------------------
 
         private void ApplyState(QueenState state)
@@ -484,7 +484,7 @@ namespace _Game.Scripts.Enemies
             if (state.Phase == QueenPhase.Attack)
                 _lastAttackIndex = state.BehaviourIndex;
 
-            // O zigzag só troca quando a FASE muda (os ciclos de movement dentro da mesma fase não o reiniciam).
+            // The zigzag only changes when the PHASE changes (movement cycles within the same phase don't restart it).
             if (state.Phase != _appliedPhase)
             {
                 _appliedPhase = state.Phase;
@@ -534,7 +534,7 @@ namespace _Game.Scripts.Enemies
             if (state.Phase == QueenPhase.Retreat)
                 _retreatCoroutine = StartCoroutine(RetreatRoutine());
 
-            // Na preparação o movimento (Lissajous) continua o mesmo, como no script original.
+            // During preparation the movement (Lissajous) stays the same, as in the original script.
             if (state.Phase == QueenPhase.Preparing || state.Phase == QueenPhase.MovingToCenter ||
                 state.Phase == QueenPhase.Retreat) return;
 

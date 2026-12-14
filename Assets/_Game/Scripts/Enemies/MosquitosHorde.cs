@@ -212,8 +212,8 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
     {
         if (!PhotonNetwork.IsMasterClient || _bAlreadySpawnedMosquitos) return;
 
-        // O master sorteia os tipos e manda tudo numa RPC só (em vez de uma RPC por mosquito).
-        // O índice i corresponde à posição (row = i / columns, col = i % columns).
+        // The master rolls the types and sends everything in a single RPC (instead of one RPC per mosquito).
+        // Index i maps to the position (row = i / columns, col = i % columns).
         byte[] mosquitoTypes = new byte[TotalMosquitos];
         for (int i = 0; i < mosquitoTypes.Length; i++)
         {
@@ -232,7 +232,7 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
             SpawnMosquito((MosquitoType)mosquitoTypes[i], hordePositionKey, 0f, 0f, false);
         }
 
-        // Uma vez só, depois que a horda inteira existe. Chamar a cada spawn deixava o spawn O(n²).
+        // Only once, after the whole horde exists. Calling it on every spawn made spawning O(n²).
         UpdateMosquitosMovement();
     }
 
@@ -252,7 +252,7 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
         }
     }
 
-    // Spawn de um mosquito só (respawn vindo de um foco de dengue).
+    // Spawns a single mosquito (respawn coming from a dengue breeding site).
     [PunRPC]
     private void SpawnMosquitoAtHorde(MosquitoType mosquitoType, HordePositionKey hordePositionKey, float starPosX, float starPosY,
         bool isWorldPosition, bool bFromDengueSource = false)
@@ -835,8 +835,8 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
     }
 
     /// <summary>
-    /// Só o master. Continue: tira a horda da cena sem o som de "horda derrotada"
-    /// (não dispara AllMosquitosDestroyedEvent, então não conta como horda vencida).
+    /// Master only. Continue: removes the horde from the scene without the "horde defeated" sound
+    /// (doesn't fire AllMosquitosDestroyedEvent, so it doesn't count as a defeated horde).
     /// </summary>
     public void Discard()
     {
@@ -844,7 +844,7 @@ public class MosquitosHorde : MonoBehaviourPunCallbacks
 
         _bDestroyRequested = true;
 
-        // RPC antes do Destroy: chega antes em todos os clients (mesmo canal confiável).
+        // RPC before the Destroy: it reaches every client first (same reliable channel).
         _photonView.RPC(nameof(RpcMarkAsDiscarded), RpcTarget.All);
         PhotonNetwork.Destroy(gameObject);
     }

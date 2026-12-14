@@ -13,9 +13,9 @@ public class AutoHostARoom : MonoBehaviourPunCallbacks
     
     public bool bDebugMode = false;
 
-    // True só quando foi este componente que iniciou a conexão (Play direto na cena pelo Editor).
-    // Sem isso ele reagiria ao OnConnectedToMaster que o Photon dispara ao sair de uma sala
-    // vinda do menu, e entraria/criaria outra sala em vez de deixar o jogo voltar ao menu.
+    // True only when this component started the connection (Play directly in the scene from the Editor).
+    // Without it, it would react to the OnConnectedToMaster that Photon fires when leaving a room
+    // coming from the menu, and would join/create another room instead of letting the game return to the menu.
     private bool _autoHosting;
 
     void Awake()
@@ -75,7 +75,7 @@ public class AutoHostARoom : MonoBehaviourPunCallbacks
     public override void OnJoinedRoom()
     {
         if (!_autoHosting) return;
-        _autoHosting = false; // auto-host concluído; daqui em diante não reage mais aos callbacks
+        _autoHosting = false; // auto-host finished; from here on it no longer reacts to callbacks
 
         if(bDebugMode)
             Debug.Log("Joined room: " + PhotonNetwork.CurrentRoom.Name);

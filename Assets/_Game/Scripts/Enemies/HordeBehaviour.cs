@@ -62,7 +62,7 @@ public class HordeBehaviour : ScriptableObject
     public void ChoseMosquitoBehaviour(int hordeColumns, int hordeRows, Dictionary<MosquitosHorde.HordePositionKey, Mosquito> mosquitosDictionary,
         out int movementSettingsIndex, out MosquitosHorde.HordePositionKey[] hordeMosquitosChoosen)
     {
-        // Verificar se o dicionário de mosquitos está vazio
+        // Check whether the mosquito dictionary is empty
         if (mosquitosDictionary.Count == 0)
         {
             movementSettingsIndex = -1;
@@ -70,7 +70,7 @@ public class HordeBehaviour : ScriptableObject
             return;
         }
 
-        // Escolher aleatoriamente um índice de configuração de movimento
+        // Randomly pick a movement settings index
         movementSettingsIndex = UnityEngine.Random.Range(0, curveMovementSettings.Length);
         
         hordeMosquitosChoosen = null;

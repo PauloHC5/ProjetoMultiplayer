@@ -48,31 +48,31 @@ public class GameManager : IPersistentSinglenton<GameManager>
         _initialized = true;
     }
 
-    // Ponto único de entrada para trocar de cena
+    // Single entry point for changing scenes
     public void LoadScene(string name)
     {
-        // Dentro da sala só o MasterClient decide a cena; os demais seguem via
-        // AutomaticallySyncScene. Checado ANTES da transição, senão a tela
-        // ficaria coberta esperando uma cena que nunca vem.
+        // Inside a room only the MasterClient decides the scene; the others follow via
+        // AutomaticallySyncScene. Checked BEFORE the transition, otherwise the screen
+        // would stay covered waiting for a scene that never comes.
         if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient)
         {
             Debug.LogWarning("Apenas o MasterClient pode trocar de cena dentro da sala.");
             return;
         }
 
-        // O PlayTransition é ignorado se já houver uma transição em andamento;
-        // sai antes para não deixar o callback inscrito à toa.
+        // PlayTransition is ignored if a transition is already in progress;
+        // return early so the callback isn't left subscribed for nothing.
         if (SceneTransitioner.Instance.IsTransitioning) return;
 
         bool loaded = false;
         Action<string> onLoaded = null;
         
-        // Callback para quando a cena terminar de carregar (local ou via Photon)
+        // Callback for when the scene finishes loading (locally or via Photon)
         onLoaded = sceneName =>
         {
-            if (sceneName != name) return; // ignora cenas que não são a que estamos carregando
+            if (sceneName != name) return; // ignore scenes that aren't the one we're loading
             loaded = true;
-            UnregisterOnLoadedScene(onLoaded); // remove o callback depois de usado
+            UnregisterOnLoadedScene(onLoaded); // remove the callback after it's used
         };
         
         RegisterOnLoadedScene(onLoaded);
@@ -83,16 +83,16 @@ public class GameManager : IPersistentSinglenton<GameManager>
                 if (PhotonNetwork.InRoom)
                     PhotonNetwork.LoadLevel(name);
                 else
-                    // Offline / menu / lobby: carregamento local normal
+                    // Offline / menu / lobby: normal local load
                     SceneManager.LoadSceneAsync(name, LoadSceneMode.Single);
             },
             holdUntil: () => loaded);
     }
 
-    // Roda em TODOS os clients, não importa quem iniciou o load
+    // Runs on ALL clients, no matter who started the load
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (!_initialized) return; // ignora a cena inicial (o Start cuida dela)
+        if (!_initialized) return; // ignore the initial scene (Start handles it)
 
         _currentScene = scene.name;
         PlayMusicForScene(scene.name);
@@ -111,9 +111,9 @@ public class GameManager : IPersistentSinglenton<GameManager>
     {
         if (PhotonNetwork.InRoom)
         {
-            // Sai da sala primeiro; o load do menu acontece em OnLeftRoom.
-            // No offline, desligar o Offline Mode sai da sala local já com o cleanup
-            // dos objetos de rede (o LeaveRoom offline não faz esse cleanup).
+            // Leave the room first; the menu load happens in OnLeftRoom.
+            // Offline, turning Offline Mode off leaves the local room already cleaning up
+            // the network objects (the offline LeaveRoom doesn't do that cleanup).
             if (PhotonHandlers.IsOffline)
                 PhotonHandlers.EndOfflineSession();
             else

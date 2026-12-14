@@ -2,15 +2,15 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Organiza o Status Bar UI de acordo com a proporção da tela:
-/// - telas "normais" (16:10, 16:9...): Horizontal Layout Group (como está configurado na cena);
-/// - telas ultrawide (21:9): Vertical Layout Group, painéis empilhados numa coluna.
+/// Arranges the Status Bar UI according to the screen aspect ratio:
+/// - "normal" screens (16:10, 16:9...): Horizontal Layout Group (as configured in the scene);
+/// - ultrawide screens (21:9): Vertical Layout Group, panels stacked in a column.
 ///
-/// O Unity não deixa ter Horizontal e Vertical Layout Group no mesmo objeto ([DisallowMultipleComponent] no
-/// LayoutGroup), então este componente troca um pelo outro em runtime. O vertical copia as configurações do
-/// horizontal da cena (padding, alinhamento, controle dos filhos); só o espaçamento é próprio.
-/// A posição (RectTransform) não muda: a coluna cresce a partir do mesmo canto da barra horizontal.
-/// Se houver um ContentSizeFitter, no modo vertical ele também passa a ajustar a altura.
+/// Unity doesn't allow Horizontal and Vertical Layout Groups on the same object ([DisallowMultipleComponent] on
+/// LayoutGroup), so this component swaps one for the other at runtime. The vertical one copies the settings of the
+/// scene's horizontal one (padding, alignment, child control); only the spacing is its own.
+/// The position (RectTransform) doesn't change: the column grows from the same corner as the horizontal bar.
+/// If there's a ContentSizeFitter, in vertical mode it also starts fitting the height.
 /// </summary>
 [RequireComponent(typeof(RectTransform))]
 public class StatusBarLayoutSwitcher : MonoBehaviour
@@ -25,7 +25,7 @@ public class StatusBarLayoutSwitcher : MonoBehaviour
     private ContentSizeFitter _sizeFitter;
     private LayoutGroup _currentGroup;
 
-    // Configuração do horizontal, copiada da cena no Awake.
+    // Horizontal settings, copied from the scene in Awake.
     private RectOffset _padding;
     private TextAnchor _childAlignment;
     private float _horizontalSpacing;
@@ -39,8 +39,8 @@ public class StatusBarLayoutSwitcher : MonoBehaviour
 
     private RectDimensionsChangeNotifier _canvasNotifier;
 
-    // Awake roda mesmo com o componente desabilitado (basta o GameObject estar ativo), e este script não
-    // tem Update: pode ficar com o "enabled" desligado sem perder nada.
+    // Awake runs even with the component disabled (the GameObject just needs to be active), and this script has
+    // no Update: it can keep "enabled" off without losing anything.
     private void Awake()
     {
         _rectTransform = (RectTransform)transform;
@@ -59,8 +59,8 @@ public class StatusBarLayoutSwitcher : MonoBehaviour
     }
 
     /// <summary>
-    /// A tela pode mudar de tamanho com o jogo rodando (janela, Game view do editor, troca de monitor).
-    /// Em vez de checar todo frame, escuta o Canvas raiz, que só muda de tamanho quando a tela muda.
+    /// The screen can change size while the game is running (window, Editor Game view, monitor switch).
+    /// Instead of checking every frame, it listens to the root Canvas, which only changes size when the screen does.
     /// </summary>
     private void ListenToCanvasResize()
     {
@@ -113,7 +113,7 @@ public class StatusBarLayoutSwitcher : MonoBehaviour
             ApplyCommonSettings(group);
             group.spacing = verticalSpacing;
 
-            // A coluna precisa crescer para baixo conforme entram jogadores.
+            // The column must grow downwards as players join.
             if (_sizeFitter != null) _sizeFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         }
         else
@@ -141,7 +141,7 @@ public class StatusBarLayoutSwitcher : MonoBehaviour
         group.reverseArrangement = _reverse;
     }
 
-    /// <summary>Remove o layout group atual (se for do outro tipo) e devolve um do tipo pedido.</summary>
+    /// <summary>Removes the current layout group (if it's the other type) and returns one of the requested type.</summary>
     private T ReplaceGroup<T>() where T : LayoutGroup
     {
         if (_currentGroup is T same) return same;
@@ -149,7 +149,7 @@ public class StatusBarLayoutSwitcher : MonoBehaviour
         if (_currentGroup == null) _currentGroup = GetComponent<LayoutGroup>();
         if (_currentGroup != null && !(_currentGroup is T))
         {
-            // DestroyImmediate: o Destroy normal só remove no fim do frame e o AddComponent abaixo falharia.
+            // DestroyImmediate: regular Destroy only removes at the end of the frame and the AddComponent below would fail.
             DestroyImmediate(_currentGroup);
             _currentGroup = null;
         }

@@ -6,40 +6,40 @@ using UnityEngine.InputSystem.Utilities;
 namespace _Game.Scripts.SpaceInvaders
 {
     /// <summary>
-    /// Multiplayer local (só offline): detecta dispositivos livres (sem jogador) e, quando um deles aperta
-    /// "Start" (Start no gamepad, Enter no teclado), pede ao GameMode para criar um jogador local para ele.
+    /// Local multiplayer (offline only): detects free devices (without a player) and, when one of them presses
+    /// "Start" (Start on the gamepad, Enter on the keyboard), asks the GameMode to create a local player for it.
     ///
-    /// Fica separado dos PlayerControllers porque precisa continuar funcionando mesmo que o P1 saia da partida
-    /// (aí o teclado fica livre e pode entrar de novo). O GameMode adiciona este componente no offline.
+    /// Kept separate from the PlayerControllers because it must keep working even if P1 leaves the match
+    /// (then the keyboard becomes free and can join again). The GameMode adds this component when offline.
     ///
-    /// Só dá pra entrar no GameState.WaitingForPlayers: senão quem perdeu todas as vidas poderia sair e
-    /// entrar de novo no meio da wave com as vidas cheias.
+    /// Joining is only allowed in GameState.WaitingForPlayers: otherwise someone who lost all their lives could leave and
+    /// join again mid-wave with full lives.
     /// </summary>
     public class LocalPlayerJoinListener : MonoBehaviour
     {
         /// <summary>
-        /// Disparado quando o aviso "Press Start to join" deve aparecer/sumir.
-        /// O bool do teclado diz se o teclado também está livre para entrar (texto "Start / Enter").
+        /// Fired when the "Press Start to join" prompt should appear/disappear.
+        /// The keyboard bool tells whether the keyboard is also free to join ("Start / Enter" text).
         /// </summary>
         public static event Action<bool, bool> JoinPromptChanged;
 
-        /// <summary>Estado atual do aviso (para quem começar a escutar depois).</summary>
+        /// <summary>Current state of the prompt (for whoever starts listening later).</summary>
         public static bool IsJoinPromptVisible { get; private set; }
         public static bool IsKeyboardJoinable { get; private set; }
 
-        /// <summary>Frame em que o último jogador entrou (-1 = ninguém ainda).</summary>
+        /// <summary>Frame in which the last player joined (-1 = nobody yet).</summary>
         public static int LastJoinFrame { get; private set; } = -1;
 
         /// <summary>
-        /// True no frame em que alguém entrou e no seguinte. O mesmo Start/Enter que fez o jogador entrar
-        /// também chega na UI como "Submit" (e no PlayerInput como "Pause"); quem reage a eles usa isto para
-        /// ignorar esse aperto (ex.: o botão Start Wave).
+        /// True on the frame someone joined and on the next one. The same Start/Enter that made the player join
+        /// also reaches the UI as "Submit" (and the PlayerInput as "Pause"); whoever reacts to those uses this to
+        /// ignore that press (e.g. the Start Wave button).
         /// </summary>
         public static bool JoinedThisFrame => LastJoinFrame >= 0 && Time.frameCount - LastJoinFrame <= 1;
 
         private IDisposable _anyButtonListener;
 
-        // Submit da UI desligado enquanto o Start/Enter do join estiver pressionado (ver BlockUISubmitUntilReleased).
+        // UI Submit disabled while the join's Start/Enter is held down (see BlockUISubmitUntilReleased).
         private InputAction _blockedSubmitAction;
         private InputControl _joinControl;
 
@@ -59,15 +59,15 @@ namespace _Game.Scripts.SpaceInvaders
 
         private void Update()
         {
-            // Soltou o botão do join (ou o controle sumiu): a UI volta a aceitar Submit.
+            // Released the join button (or the controller disappeared): the UI accepts Submit again.
             if (_blockedSubmitAction != null &&
                 (_joinControl == null || !_joinControl.device.added || !_joinControl.IsPressed()))
             {
                 RestoreUISubmit();
             }
 
-            // Barato (no máximo alguns dispositivos) e cobre tudo o que muda a condição: estado do jogo,
-            // controles conectados/desconectados, jogadores entrando/saindo, pause...
+            // Cheap (a few devices at most) and covers everything that changes the condition: game state,
+            // controllers connected/disconnected, players joining/leaving, pause...
             bool canJoin = CanJoinNow();
             bool keyboardJoinable = canJoin && IsJoinableKeyboard(Keyboard.current);
             bool anyGamepadJoinable = canJoin && FindFreePhysicalGamepad() != null;
@@ -75,7 +75,7 @@ namespace _Game.Scripts.SpaceInvaders
             SetPrompt(keyboardJoinable || anyGamepadJoinable, keyboardJoinable);
         }
 
-        /// <summary>True se este controle é o "Start" de um dispositivo livre, ou seja, se apertá-lo agora faz alguém entrar.</summary>
+        /// <summary>True if this control is the "Start" of a free device, i.e. if pressing it now makes someone join.</summary>
         public static bool IsJoinButton(InputControl control)
         {
             if (control == null) return false;
@@ -107,9 +107,9 @@ namespace _Game.Scripts.SpaceInvaders
         }
 
         /// <summary>
-        /// O Start/Enter do join também é "Submit" para a UI: clicaria (e animaria) o botão selecionado,
-        /// ex.: o Start Wave. Este callback roda antes de o Input System aplicar o aperto, então desligar a
-        /// action Submit do InputSystemUIInputModule aqui faz a UI nem ver esse aperto. Volta ao soltar o botão.
+        /// The join's Start/Enter is also "Submit" for the UI: it would click (and animate) the selected button,
+        /// e.g. Start Wave. This callback runs before the Input System applies the press, so disabling the
+        /// InputSystemUIInputModule's Submit action here means the UI never sees that press. Re-enabled when the button is released.
         /// </summary>
         private void BlockUISubmitUntilReleased(InputControl joinControl)
         {
@@ -137,7 +137,7 @@ namespace _Game.Scripts.SpaceInvaders
         {
             GameMode gameMode = GameMode.Instance;
 
-            // Com o pause aberto o Start/Enter é do menu.
+            // With the pause menu open, Start/Enter belongs to the menu.
             return gameMode != null && gameMode.CanAddLocalPlayer && !UI_PauseMenu.IsOpen;
         }
 

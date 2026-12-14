@@ -48,7 +48,7 @@ namespace _Game.Scripts
             Countdown,
             InProgress,
             GameOver,
-            /// <summary>Seria Game Over, mas o time ainda tem continues: "Continue?" com contagem regressiva na tela.</summary>
+            /// <summary>Would be Game Over, but the team still has continues: "Continue?" with an on-screen countdown.</summary>
             ContinuePrompt
         }
 
@@ -128,10 +128,10 @@ namespace _Game.Scripts
         private GameOverReason _pendingGameOverReason;
         private Coroutine _continueCountdownRoutine;
 
-        /// <summary>Jogadores desta máquina. Online sempre 1; offline pode ter vários (multiplayer local).</summary>
+        /// <summary>Players on this machine. Always 1 online; offline there can be several (local multiplayer).</summary>
         private readonly List<LocalPlayerSlot> _localPlayers = new List<LocalPlayerSlot>();
 
-        /// <summary>O jogador que é registrado no master quando a sala fica pronta (o "dono" do client).</summary>
+        /// <summary>The player registered with the master when the room is ready (the client's "owner").</summary>
         private LocalPlayerSlot _primaryLocalPlayer;
 
         public IReadOnlyList<LocalPlayerSlot> LocalPlayers => _localPlayers;
@@ -156,24 +156,24 @@ namespace _Game.Scripts
         public float HordeProgressPercentage => (_hordesSpawnedInCurrentWave / (float)hordesPerWave) * 100f;
 
         public static Action<int> OnGameCooldownChanged;
-        /// <summary>As vidas de um jogador local mudaram (slot.Lives já tem o valor novo).</summary>
+        /// <summary>A local player's lives changed (slot.Lives already holds the new value).</summary>
         public static Action<LocalPlayerSlot> OnLivesChanged;
         public static Action OnScoreChanged;
         public static Action<int> WaveStartedEvent;
         public static Action<int> WaveCompletedEvent;
         public static Action<GameOverReason> GameOverEvent;
-        /// <summary>Um personagem de um jogador local nasceu ou foi ressuscitado (slot.Character).</summary>
+        /// <summary>A local player's character spawned or was revived (slot.Character).</summary>
         public static Action<LocalPlayerSlot> OnPlayerCharacterSpawned;
-        /// <summary>Um jogador local saiu da partida (multiplayer local, "Leave Game" no pause).</summary>
+        /// <summary>A local player left the match (local multiplayer, "Leave Game" in the pause menu).</summary>
         public static Action<LocalPlayerSlot> OnLocalPlayerRemoved;
         public static Action RoomReady;
         public static Action<float> OnHordeProgressChanged;
         public static Action<List<PlayerCharacter>> OnPlayerOutOfLives;
         public static Action<int, int> OnAddScoreToPlayer;
-        /// <summary>O "Continue?" abriu: (contagem inicial, continues restantes).</summary>
+        /// <summary>The "Continue?" opened: (initial countdown, remaining continues).</summary>
         public static Action<int, int> OnContinuePromptStarted;
         public static Action<int> OnContinueCountdownChanged;
-        /// <summary>O "Continue?" fechou sem Game Over (alguém continuou, ou a wave acabou enquanto ele estava aberto).</summary>
+        /// <summary>The "Continue?" closed without Game Over (someone continued, or the wave ended while it was open).</summary>
         public static Action OnContinuePromptClosed;
 
 
@@ -222,14 +222,14 @@ namespace _Game.Scripts
 
             RoomReady?.Invoke();
 
-            // O PlayerType só é conhecido quando o master responder (RpcSpawnPlayerCharacter).
+            // The PlayerType is only known once the master replies (RpcSpawnPlayerCharacter).
             _primaryLocalPlayer = CreateLocalPlayer(PlayerType.None);
             _primaryLocalPlayer.Controller = SpawnPlayerController(_primaryLocalPlayer, isPrimary: true, FindPrimaryGamepad());
 
             _photonView.RPC(nameof(RpcRegisterPlayer), RpcTarget.MasterClient,
                 PhotonNetwork.LocalPlayer.ActorNumber);
 
-            // Multiplayer local só existe no offline.
+            // Local multiplayer only exists offline.
             if (PhotonHandlers.IsOffline && GetComponent<LocalPlayerJoinListener>() == null)
                 gameObject.AddComponent<LocalPlayerJoinListener>();
         }
@@ -244,7 +244,7 @@ namespace _Game.Scripts
             return localPlayer;
         }
 
-        /// <summary>Jogador desta máquina com esse PlayerType (null se não houver).</summary>
+        /// <summary>Player on this machine with this PlayerType (null if there is none).</summary>
         public LocalPlayerSlot GetLocalPlayer(PlayerType playerType)
         {
             if (playerType == PlayerType.None) return null;
@@ -257,9 +257,9 @@ namespace _Game.Scripts
             localPlayer.Lives = lives;
             OnLivesChanged?.Invoke(localPlayer);
 
-            // Online os outros clients (e o master, que decide o game over) enxergam as vidas pela
-            // Custom Property. No offline ela seria compartilhada por todos os jogadores locais, então
-            // lá a checagem usa os LocalPlayerSlots direto.
+            // Online, the other clients (and the master, which decides game over) see the lives through the
+            // Custom Property. Offline it would be shared by all local players, so
+            // there the check uses the LocalPlayerSlots directly.
             if (PhotonNetwork.InRoom && !PhotonHandlers.IsOffline)
                 PhotonNetwork.LocalPlayer.SetCustomProperties(new Hashtable { { PlayerOutOfLivesKey, localPlayer.IsOutOfLives } });
         }
@@ -278,21 +278,21 @@ namespace _Game.Scripts
                 PhotonNetwork.LocalPlayer.CustomProperties.Remove(PlayerScoreKey);
             }
 
-            // Se alguém chamou PhotonNetwork.LeaveRoom() direto no offline, garante que o Offline Mode
-            // seja desligado antes de voltar ao menu (senão o menu acharia que ainda está "conectado").
+            // If someone called PhotonNetwork.LeaveRoom() directly while offline, make sure Offline Mode
+            // is turned off before returning to the menu (otherwise the menu would think it's still "connected").
             PhotonHandlers.EndOfflineSession();
 
             GameManager.LoadMainMenu();
         }
 
         /// <summary>
-        /// Cria o PlayerController de um jogador local já pareado com os dispositivos dele
-        /// (ver PlayerController.Initialize).
+        /// Creates the PlayerController of a local player already paired with their devices
+        /// (see PlayerController.Initialize).
         /// </summary>
         private PlayerController SpawnPlayerController(LocalPlayerSlot localPlayer, bool isPrimary, Gamepad gamepad)
         {
-            // PlayerInput.Instantiate já faz o PlayerInput nascer pareado com o gamepad (e não com
-            // qualquer dispositivo livre que ele encontrar).
+            // PlayerInput.Instantiate already makes the PlayerInput spawn paired with the gamepad (and not with
+            // whatever free device it finds).
             PlayerInput playerInput = PlayerInput.Instantiate(playerControllerPrefab.gameObject, pairWithDevice: gamepad);
             var playerController = playerInput.GetComponent<PlayerController>();
 
@@ -311,9 +311,9 @@ namespace _Game.Scripts
         }
 
         /// <summary>
-        /// Gamepad físico com que o P1 começa: só se ele ESTAVA jogando com gamepad (ex.: navegou o menu com ele).
-        /// Se estava no teclado/toque, começa sem gamepad e os controles conectados ficam livres para outros
-        /// jogadores entrarem (o P1 ainda pode passar a usar um deles apertando qualquer botão que não seja Start).
+        /// Physical gamepad P1 starts with: only if they WERE playing with a gamepad (e.g. navigated the menu with it).
+        /// If they were on keyboard/touch, they start without a gamepad and the connected controllers stay free for other
+        /// players to join (P1 can still switch to one of them by pressing any button other than Start).
         /// </summary>
         private static Gamepad FindPrimaryGamepad()
         {
@@ -337,28 +337,28 @@ namespace _Game.Scripts
         }
 
         /// <summary>
-        /// Se um novo jogador local pode entrar agora: só offline, só entre waves (WaitingForPlayers)
-        /// e se ainda houver PlayerType livre.
+        /// Whether a new local player can join now: offline only, only between waves (WaitingForPlayers)
+        /// and only if there is still a free PlayerType.
         /// </summary>
         public bool CanAddLocalPlayer =>
             PhotonHandlers.IsOffline &&
             _currentGameState == GameState.WaitingForPlayers &&
-            // O P1 ainda não recebeu o PlayerType dele: não dá pra saber qual está livre.
+            // P1 hasn't received their PlayerType yet: no way to know which one is free.
             _primaryLocalPlayer != null && _primaryLocalPlayer.PlayerType != PlayerType.None &&
             GetFreeLocalPlayerType() != PlayerType.None;
 
         /// <summary>
-        /// Multiplayer local (só offline): cria um novo jogador local controlado pelo dispositivo dado
-        /// (um gamepad físico, ou o teclado se ele estiver livre), com o primeiro PlayerType livre,
-        /// e já spawna o personagem dele. Chamado pelo LocalPlayerJoinListener.
-        /// Retorna null se não for possível (ver CanAddLocalPlayer).
+        /// Local multiplayer (offline only): creates a new local player controlled by the given device
+        /// (a physical gamepad, or the keyboard if it's free), with the first free PlayerType,
+        /// and spawns their character right away. Called by LocalPlayerJoinListener.
+        /// Returns null if not possible (see CanAddLocalPlayer).
         /// </summary>
         public LocalPlayerSlot AddLocalPlayer(InputDevice device)
         {
             if (!CanAddLocalPlayer) return null;
             if (device == null || !PlayerController.IsDeviceFree(device)) return null;
 
-            // Teclado livre = o "P1" saiu: quem entra com o teclado volta a ser o dono de teclado/mouse/touch.
+            // Free keyboard = "P1" left: whoever joins with the keyboard becomes the keyboard/mouse/touch owner again.
             bool isKeyboard = device is Keyboard;
             Gamepad gamepad = device as Gamepad;
             if (!isKeyboard && !PlayerController.IsPhysicalGamepad(gamepad)) return null;
@@ -377,15 +377,15 @@ namespace _Game.Scripts
         }
 
         /// <summary>
-        /// Multiplayer local: tira um jogador da partida (personagem, controller e slot). Ele perde o score e
-        /// some da tela de Game Over; os dispositivos dele ficam livres para alguém entrar de novo
-        /// (entre waves). Quem chama garante que não é o último jogador local (aí é voltar ao menu).
+        /// Local multiplayer: removes a player from the match (character, controller and slot). They lose their score and
+        /// disappear from the Game Over screen; their devices become free for someone to join again
+        /// (between waves). The caller ensures it isn't the last local player (in that case it's back to the menu).
         /// </summary>
         public void RemoveLocalPlayer(LocalPlayerSlot localPlayer)
         {
             if (localPlayer == null || !_localPlayers.Contains(localPlayer)) return;
 
-            // Vivo = está controlando um personagem (morto ou esperando o respawn já foi descontado na morte).
+            // Alive = controlling a character (dead or waiting for respawn was already subtracted on death).
             bool wasAlive = localPlayer.Controller != null && localPlayer.Controller.HasPossessedPlayer;
 
             _localPlayers.Remove(localPlayer);
@@ -399,7 +399,7 @@ namespace _Game.Scripts
                     PhotonNetwork.Destroy(character.gameObject);
             }
 
-            // Destruir o controller desliga o PlayerInput, que solta os dispositivos (teclado/gamepad ficam livres).
+            // Destroying the controller disables the PlayerInput, which releases the devices (keyboard/gamepad become free).
             if (localPlayer.Controller != null)
                 Destroy(localPlayer.Controller.gameObject);
 
@@ -414,7 +414,7 @@ namespace _Game.Scripts
 
             OnLocalPlayerRemoved?.Invoke(localPlayer);
 
-            // Se quem ficou está todo sem vidas, agora é Game Over.
+            // If everyone left is out of lives, it's Game Over now.
             CheckIfAllPlayersAreOutOfLives();
         }
 
@@ -512,8 +512,8 @@ namespace _Game.Scripts
         }
 
         /// <summary>
-        /// Nome mostrado para um jogador. Online é o nick do Photon Player; offline todos os jogadores
-        /// locais têm o mesmo Photon Player, então o nome é o próprio PlayerType ("Player1", "Player2"...).
+        /// Name shown for a player. Online it's the Photon Player nickname; offline all local players
+        /// share the same Photon Player, so the name is the PlayerType itself ("Player1", "Player2"...).
         /// </summary>
         public static string GetNickname(Player owner, PlayerType playerType)
         {
@@ -537,8 +537,8 @@ namespace _Game.Scripts
         }
 
         /// <summary>
-        /// Personagem local: olha as vidas do jogador local dono dele.
-        /// Personagem remoto (online): olha a Custom Property do dono.
+        /// Local character: checks the lives of the local player who owns it.
+        /// Remote character (online): checks the owner's Custom Property.
         /// </summary>
         public bool IsOutOfLives(PlayerCharacter playerCharacter)
         {
@@ -570,7 +570,7 @@ namespace _Game.Scripts
             return outOfLivesPlayers;
         }
 
-        /// <summary>Resposta do master ao RpcRegisterPlayer: o jogador principal deste client recebe seu PlayerType.</summary>
+        /// <summary>Master's reply to RpcRegisterPlayer: this client's main player receives their PlayerType.</summary>
         [PunRPC]
         private void RpcSpawnPlayerCharacter(PlayerType playerType)
         {
@@ -589,14 +589,14 @@ namespace _Game.Scripts
 
             Vector3 playerSpawnPosition = playerSpawnLocations[playerType].position;
 
-            // Sem vidas o corpo fica na cena (esperando o medkit). Se ele ainda existir, ressuscita em vez de criar outro.
+            // With no lives the body stays in the scene (waiting for the medkit). If it still exists, revive it instead of creating another.
             PlayerCharacter playerCharacter = GameObject.FindObjectsByType<PlayerCharacter>(FindObjectsSortMode.None)
                 .FirstOrDefault(pc => pc.photonView.IsMine && pc.PlayerType == playerType);
 
             if (playerCharacter == null)
             {
-                // O PlayerType vai no InstantiationData para que todos os clients saibam de quem é o personagem
-                // (no multiplayer local vários personagens têm o mesmo dono no Photon).
+                // The PlayerType goes in InstantiationData so every client knows whose character it is
+                // (in local multiplayer several characters share the same Photon owner).
                 object[] instantiationData = { (int)playerType };
 
                 playerCharacter = PhotonNetwork
@@ -629,25 +629,25 @@ namespace _Game.Scripts
         }
 
         /// <summary>
-        /// Com um único client na sala (offline ou online sozinho), a horda para enquanto nenhum personagem
-        /// está vivo (esperando o respawn) e volta a andar quando alguém nasce. No multiplayer local, só para
-        /// quando TODOS os jogadores locais estão mortos.
+        /// With a single client in the room (offline or alone online), the horde stops while no character
+        /// is alive (waiting for respawn) and moves again when someone spawns. In local multiplayer, it only stops
+        /// when ALL local players are dead.
         /// </summary>
         private void UpdateHordePausedWhileNobodyAlive()
         {
             if (!_mosquitosHordeInTheScene || PhotonNetwork.CurrentRoom == null) return;
             if (PhotonNetwork.CurrentRoom.PlayerCount != 1) return;
 
-            // No Game Over quem para a horda é ela mesma (RpcReplicateGameOver); não pode voltar a andar.
-            // No "Continue?" ela fica parada até o continue (alguém pode renascer nesse meio-tempo).
+            // On Game Over the horde stops itself (RpcReplicateGameOver); it must not start moving again.
+            // During "Continue?" it stays stopped until the continue (someone may respawn in the meantime).
             if (_currentGameState == GameState.GameOver || _currentGameState == GameState.ContinuePrompt) return;
 
             _mosquitosHordeInTheScene.stopMovement = _playerCharactersAlive <= 0;
         }
 
         /// <summary>
-        /// Quantos jogadores participam da partida. Online: jogadores na sala.
-        /// Offline: jogadores locais (todos dividem o mesmo Photon Player).
+        /// How many players take part in the match. Online: players in the room.
+        /// Offline: local players (all share the same Photon Player).
         /// </summary>
         private int ParticipantCount
         {
@@ -677,11 +677,11 @@ namespace _Game.Scripts
 
         public override void OnPlayerLeftRoom(Player otherPlayer)
         {
-            // Quando o master sai, o novo master já é o MasterClient aqui.
+            // When the master leaves, the new master is already the MasterClient here.
             if (!PhotonNetwork.IsMasterClient || PhotonNetwork.CurrentRoom == null) return;
 
-            // Quem saiu não decrementa o próprio contador, então corrige aqui:
-            // não pode haver mais personagens vivos do que jogadores restantes com vidas.
+            // Whoever left doesn't decrement their own counter, so fix it here:
+            // there can't be more living characters than remaining players with lives.
             int playersWithLives = PhotonNetwork.CurrentRoom.Players.Values.Count(p => !IsPlayerOutOfLives(p));
             if (_playerCharactersAlive > playersWithLives)
                 SetPlayerCharactersAlive(playersWithLives);
@@ -693,20 +693,20 @@ namespace _Game.Scripts
         {
             base.OnMasterClientSwitched(newMasterClient);
 
-            // A contagem do "Continue?" roda no master: se ele saiu no meio dela, o novo master continua de onde parou.
+            // The "Continue?" countdown runs on the master: if it left in the middle of it, the new master continues from where it stopped.
             if (PhotonNetwork.IsMasterClient && _currentGameState == GameState.ContinuePrompt && _continueCountdownRoutine == null)
                 _continueCountdownRoutine = StartCoroutine(ContinueCountdownRoutine());
         }
 
         /// <summary>
-        /// Só o master decide. Dá game over se nenhum jogador que continua na sala tem vidas.
+        /// Only the master decides. Game over if no player still in the room has lives.
         /// </summary>
         private void CheckIfAllPlayersAreOutOfLives()
         {
             if (!PhotonNetwork.IsMasterClient || PhotonNetwork.CurrentRoom == null) return;
             if (_currentGameState != GameState.InProgress) return;
 
-            // Offline todos os jogadores são locais (e dividem o mesmo Photon Player), então olha os slots.
+            // Offline all players are local (and share the same Photon Player), so check the slots.
             bool anyPlayerWithLives = PhotonHandlers.IsOffline
                 ? _localPlayers.Any(localPlayer => !localPlayer.IsOutOfLives)
                 : PhotonNetwork.CurrentRoom.Players.Values.Any(p => !IsPlayerOutOfLives(p));
@@ -719,13 +719,13 @@ namespace _Game.Scripts
         }
 
         /// <summary>
-        /// Só o master. Toda situação de Game Over passa por aqui: se o time ainda tem continues,
-        /// abre o "Continue?" em vez de encerrar a partida.
+        /// Master only. Every Game Over situation goes through here: if the team still has continues,
+        /// it opens the "Continue?" instead of ending the match.
         /// </summary>
         private void RequestGameOver(GameOverReason reason)
         {
             if (!PhotonNetwork.IsMasterClient) return;
-            // Também evita um segundo pedido (outro mosquito encostando no limite, alguém morrendo no "Continue?"...).
+            // Also prevents a second request (another mosquito touching the limit, someone dying during "Continue?"...).
             if (_currentGameState != GameState.InProgress) return;
 
             if (_continuesLeft > 0)
@@ -744,7 +744,7 @@ namespace _Game.Scripts
             if (bDebugMode)
                 Debug.Log($"GameMode.RpcStartContinuePrompt: {reason} | continues left: {_continuesLeft}");
 
-            // A horda para de avançar (e de atirar: MosquitoFire ignora com stopMovement).
+            // The horde stops advancing (and shooting: MosquitoFire ignores it with stopMovement).
             SetAllHordesStopped();
 
             CancelInvoke(nameof(SpawnPickup));
@@ -756,7 +756,7 @@ namespace _Game.Scripts
                 _continueCountdownRoutine = StartCoroutine(ContinueCountdownRoutine());
         }
 
-        /// <summary>Só o master: conta até 0 e, se ninguém continuar, é Game Over.</summary>
+        /// <summary>Master only: counts down to 0 and, if nobody continues, it's Game Over.</summary>
         private IEnumerator ContinueCountdownRoutine()
         {
             while (_continueCountdown > 0)
@@ -778,7 +778,7 @@ namespace _Game.Scripts
             OnContinueCountdownChanged?.Invoke(_continueCountdown);
         }
 
-        /// <summary>Botão "Continue" (qualquer jogador, de qualquer client). Quem decide é o master.</summary>
+        /// <summary>"Continue" button (any player, from any client). The master decides.</summary>
         public void RequestContinue()
         {
             if (!CanContinue) return;
@@ -789,7 +789,7 @@ namespace _Game.Scripts
         [PunRPC]
         private void RpcRequestContinue()
         {
-            // Dois jogadores apertando juntos, ou o pedido chegando depois do 0: só o primeiro vale.
+            // Two players pressing at the same time, or the request arriving after 0: only the first one counts.
             if (!PhotonNetwork.IsMasterClient || !CanContinue) return;
 
             StopContinueCountdown();
@@ -802,7 +802,7 @@ namespace _Game.Scripts
         {
             _continuesLeft = continuesLeft;
 
-            // Já sai do ContinuePrompt aqui (bloqueia outro continue); o StartWaveCountdown confirma o Countdown em todos.
+            // Leave ContinuePrompt right here (blocks another continue); StartWaveCountdown confirms Countdown on everyone.
             _currentGameState = GameState.Countdown;
 
             if (bDebugMode)
@@ -810,7 +810,7 @@ namespace _Game.Scripts
 
             OnContinuePromptClosed?.Invoke();
 
-            // A wave recomeça do zero na contagem: nada pendente da tentativa anterior pode disparar.
+            // The wave restarts from zero on the countdown: nothing pending from the previous attempt may fire.
             CancelInvoke(nameof(SpawnHorde));
             CancelInvoke(nameof(SpawnMosquitoQueen));
             CancelInvoke(nameof(SpawnPickup));
@@ -821,18 +821,18 @@ namespace _Game.Scripts
             if (PhotonNetwork.IsMasterClient)
                 DiscardEnemiesAndDengueSources();
 
-            // Todos voltam com as vidas iniciais; o score fica como está.
+            // Everyone comes back with the starting lives; the score stays as it is.
             foreach (var localPlayer in _localPlayers.ToList())
             {
                 if (localPlayer.PlayerType == PlayerType.None) continue;
 
                 if (localPlayer.IsOutOfLives)
-                    RespawnOutOfLivesPlayer(localPlayer); // já volta com startingLives
+                    RespawnOutOfLivesPlayer(localPlayer); // already comes back with startingLives
                 else
-                    SetLives(localPlayer, startingLives); // vivo, ou esperando o respawn (o PlayerDeathCooldown dele continua)
+                    SetLives(localPlayer, startingLives); // alive, or waiting for respawn (their PlayerDeathCooldown keeps running)
             }
 
-            // Mesma wave, a partir da horda em que parou (ou da rainha), com a contagem 3-2-1 de sempre.
+            // Same wave, starting from the horde where it stopped (or the queen), with the usual 3-2-1 countdown.
             if (PhotonNetwork.IsMasterClient)
                 StartCoroutine(StartWaveCountdown());
         }
@@ -870,8 +870,8 @@ namespace _Game.Scripts
         }
 
         /// <summary>
-        /// Só o master. Continue: some com hordas, rainha e focos de dengue da tentativa anterior,
-        /// sem dar pontos nem tocar os sons de "morto".
+        /// Master only. Continue: gets rid of the hordes, queen and dengue breeding sites from the previous attempt,
+        /// without awarding points or playing the "dead" sounds.
         /// </summary>
         private void DiscardEnemiesAndDengueSources()
         {
@@ -881,7 +881,7 @@ namespace _Game.Scripts
             foreach (var queen in FindObjectsByType<MosquitoQueen>(FindObjectsSortMode.None))
                 queen.Discard();
 
-            // Os focos apontam para a horda antiga (spawnam mosquitos nela), então vão junto.
+            // The breeding sites point to the old horde (they spawn mosquitoes into it), so they go too.
             foreach (var dengueSource in FindObjectsByType<DengueSource>(FindObjectsSortMode.None))
             {
                 dengueSource.OnDengueSourceDestroyed -= OnDengueSourceDestroyed;
@@ -923,8 +923,8 @@ namespace _Game.Scripts
         }
 
         /// <summary>
-        /// Começo de wave: a primeira horda. Depois de um continue: a horda em que o time parou,
-        /// ou a rainha se todas as hordas da wave já tinham sido derrotadas.
+        /// Start of the wave: the first horde. After a continue: the horde where the team stopped,
+        /// or the queen if all the wave's hordes had already been defeated.
         /// </summary>
         private void SpawnWaveEnemies()
         {
@@ -969,7 +969,7 @@ namespace _Game.Scripts
         private void SpawnHorde()
         {
             if (!PhotonNetwork.IsMasterClient) return;
-            // Horda derrotada durante o "Continue?": a próxima só nasce depois do continue (SpawnWaveEnemies).
+            // Horde defeated during "Continue?": the next one only spawns after the continue (SpawnWaveEnemies).
             if (_currentGameState == GameState.ContinuePrompt) return;
 
             _mosquitosHordeInTheScene = PhotonNetwork
@@ -1000,11 +1000,11 @@ namespace _Game.Scripts
             _mosquitosHordeInTheScene.AllMosquitosDestroyedEvent += HordeKilled;
             _mosquitosHordeInTheScene.OnMosquitoKilled += MosquitoKilled;
 
-            // Horda da rainha nascendo durante o "Continue?": já nasce parada.
+            // Queen's horde spawning during "Continue?": it spawns already stopped.
             if (_currentGameState == GameState.ContinuePrompt)
                 _mosquitosHordeInTheScene.stopMovement = true;
 
-            // Horda nova nascendo enquanto todo mundo espera o respawn: já nasce parada.
+            // New horde spawning while everyone waits for respawn: it spawns already stopped.
             UpdateHordePausedWhileNobodyAlive();
         }
 
@@ -1089,7 +1089,7 @@ namespace _Game.Scripts
             }
         }
 
-        /// <summary>Todos os jogadores da partida com seus scores (sem ordenar). Usado na tela de Game Over.</summary>
+        /// <summary>All players in the match with their scores (unsorted). Used on the Game Over screen.</summary>
         public List<ScoreboardEntry> GetScoreboard()
         {
             var entries = new List<ScoreboardEntry>();
@@ -1184,7 +1184,7 @@ namespace _Game.Scripts
             _mosquitoQueenInTheScene.OnMosquitoKilled -= MosquitoKilled;
             _mosquitoQueenInTheScene = null;
 
-            // Um tiro que já estava no ar matou a rainha com o "Continue?" aberto: a wave foi vencida, nada de Game Over.
+            // A shot already in the air killed the queen with "Continue?" open: the wave was won, no Game Over.
             if (_currentGameState == GameState.ContinuePrompt)
             {
                 StopContinueCountdown();
@@ -1212,14 +1212,14 @@ namespace _Game.Scripts
             GameManager.Instance.AudioManager.PlayMusic(awaitingPlayersMusic, bLoop: true, 3f);
         }
 
-        /// <summary>Medkit: ressuscita o dono do personagem morto (sem vidas).</summary>
+        /// <summary>Medkit: revives the owner of the dead character (out of lives).</summary>
         public void RequestRespawnDeadPlayer(PlayerCharacter deadCharacter)
         {
             if (deadCharacter == null) return;
 
             if (deadCharacter.photonView.IsMine)
             {
-                // Jogador local (inclui o multiplayer local offline): ressuscita direto.
+                // Local player (includes offline local multiplayer): revive directly.
                 LocalPlayerSlot localPlayer = GetLocalPlayer(deadCharacter.PlayerType);
                 if (localPlayer != null)
                     RespawnOutOfLivesPlayer(localPlayer);
@@ -1230,11 +1230,11 @@ namespace _Game.Scripts
             }
         }
 
-        /// <summary>Ressuscita todos os jogadores deste client que estão sem vidas.</summary>
+        /// <summary>Revives every player on this client who is out of lives.</summary>
         [PunRPC]
         private void RpcRespawnDeadPlayer()
         {
-            // Cópia: o spawn dispara eventos que, no futuro, podem mexer na lista.
+            // Copy: the spawn fires events that may modify the list in the future.
             foreach (var localPlayer in _localPlayers.ToList())
                 RespawnOutOfLivesPlayer(localPlayer);
         }
@@ -1260,14 +1260,14 @@ namespace _Game.Scripts
             // if the changed property is the PlayerScoreKey, invoke the OnScoreChanged event
             if (changedProps.ContainsKey(PlayerScoreKey))
             {
-                // Online o score do jogador local é gravado pelo master na Custom Property; copia para o slot.
+                // Online, the local player's score is written by the master to the Custom Property; copy it to the slot.
                 if (targetPlayer.IsLocal && _primaryLocalPlayer != null && !PhotonHandlers.IsOffline)
                     _primaryLocalPlayer.Score = GetPlayerScore(targetPlayer);
 
                 OnScoreChanged?.Invoke();
             }
 
-            // Alguém ficou sem vidas: o master confere se ainda resta alguém com vidas.
+            // Someone ran out of lives: the master checks whether anyone still has lives left.
             if (changedProps.ContainsKey(PlayerOutOfLivesKey))
             {
                 CheckIfAllPlayersAreOutOfLives();
@@ -1281,7 +1281,7 @@ namespace _Game.Scripts
             if (bDebugMode)
                 Debug.Log("GameMode.OnInvadersReachedLimit");
 
-            // Cada mosquito que encosta no limite dispara isso; o RequestGameOver só aceita o primeiro.
+            // Every mosquito that touches the limit fires this; RequestGameOver only accepts the first one.
             RequestGameOver(GameOverReason.MosquitosReachedLimit);
         }
 
@@ -1300,8 +1300,8 @@ namespace _Game.Scripts
             if (localPlayer.Controller != null)
                 localPlayer.Controller.UnPossess();
 
-            // No Game Over todos os personagens morrem (PlayerCharacter.OnGameOver): não é uma morte "de verdade",
-            // não tira vida nem dispara respawn/avisos de medkit.
+            // On Game Over every character dies (PlayerCharacter.OnGameOver): it's not a "real" death,
+            // it doesn't take a life or trigger respawn/medkit notices.
             if (_currentGameState == GameState.GameOver) return;
 
             SetLives(localPlayer, localPlayer.Lives - 1);
@@ -1311,9 +1311,9 @@ namespace _Game.Scripts
             if(localPlayer.IsOutOfLives)
                 _photonView.RPC(nameof(RpcOnPlayerOutOfLives), RpcTarget.All);
 
-            // A decisão de game over é do master (também chamada em OnPlayerPropertiesUpdate/OnPlayerLeftRoom).
-            // SetLives já atualizou a propriedade PlayerOutOfLives do jogador local (online) ou o slot (offline),
-            // então se o local for o master a checagem já vê o valor novo.
+            // The game over decision belongs to the master (also called in OnPlayerPropertiesUpdate/OnPlayerLeftRoom).
+            // SetLives already updated the local player's PlayerOutOfLives property (online) or the slot (offline),
+            // so if the local player is the master the check already sees the new value.
             CheckIfAllPlayersAreOutOfLives();
 
             if (_currentGameState == GameState.GameOver) return;
@@ -1338,8 +1338,8 @@ namespace _Game.Scripts
         [PunRPC]
         private void RpcGameOver(GameOverReason reason)
         {
-            // Estado primeiro: zerar as vidas dispara OnPlayerPropertiesUpdate -> CheckIfAllPlayersAreOutOfLives,
-            // que não pode gerar um segundo game over.
+            // State first: zeroing the lives fires OnPlayerPropertiesUpdate -> CheckIfAllPlayersAreOutOfLives,
+            // which must not trigger a second game over.
             _currentGameState = GameState.GameOver;
 
             if (bDebugMode)
@@ -1378,13 +1378,13 @@ namespace _Game.Scripts
 
             yield return new WaitForSeconds(playerDeathCooldown);
 
-            // O jogador pode ter saído da partida durante o cooldown.
+            // The player may have left the match during the cooldown.
             if (!_localPlayers.Contains(localPlayer)) yield break;
 
             SpawnPlayerCharacter(localPlayer);
         }
 
-        /// <summary>1UP: +1 vida para o jogador local dono do personagem que pegou o pickup.</summary>
+        /// <summary>1UP: +1 life for the local player who owns the character that picked up the pickup.</summary>
         public void AddExtraLife(PlayerType playerType)
         {
             LocalPlayerSlot localPlayer = GetLocalPlayer(playerType);
@@ -1418,7 +1418,7 @@ namespace _Game.Scripts
 
         private void SpawnPickup()
         {
-            // Fora da wave (Continue?, Game Over) a corrente de spawns para; a próxima contagem religa.
+            // Outside the wave (Continue?, Game Over) the spawn chain stops; the next countdown turns it back on.
             if (_currentGameState != GameState.InProgress) return;
 
             PickupSpawnSettings spawnSettings = GetCurrentPickupSpawnSettings();
@@ -1472,7 +1472,7 @@ namespace _Game.Scripts
 
             if (pickupType == Pickup.PickupType.Medkit)
             {
-                // Medkit só faz sentido com mais de um jogador (online ou local) e com alguém morto.
+                // Medkit only makes sense with more than one player (online or local) and with someone dead.
                 int participants = ParticipantCount;
                 if (participants <= 1)
                     return false;

@@ -81,10 +81,10 @@ public class PlayerCharacter : MonoBehaviourPun
     private Coroutine _invincibleCoroutine;
     private TrailRenderer _trailRenderer;
     private Shield_VFX _shieldVFX;
-    // Um slot (ícone + barra de duração) por tipo de pickup, criado uma vez só e ligado/desligado conforme o pickup ativo.
+    // One slot (icon + duration bar) per pickup type, created only once and toggled on/off according to the active pickup.
     private readonly Dictionary<Pickup.PickupType, PickupStatusSlotUI> _pickupIcons = new Dictionary<Pickup.PickupType, PickupStatusSlotUI>();
     private Stack<TextMeshProUGUI> _plusScoreTextPool;
-    // Lista (e não Queue): dá pra indexar e remover sem LINQ, sem gerar lixo a cada morte.
+    // List (not Queue): can be indexed and removed from without LINQ, without generating garbage on every death.
     private readonly List<TextMeshProUGUI> _usedPlusScoreTexts = new List<TextMeshProUGUI>();
     private Dictionary<TextMeshProUGUI, Coroutine> _plusScoreTextAnimations = new Dictionary<TextMeshProUGUI, Coroutine>();
     private VerticalLayoutGroup _plusScoreContainerLayoutGroup;
@@ -116,12 +116,12 @@ public class PlayerCharacter : MonoBehaviourPun
     private bool _hasMedkit = false;
 
     /// <summary>
-    /// De qual jogador é este personagem. Vem do InstantiationData (GameMode.SpawnPlayerCharacter), então
-    /// todos os clients sabem, mesmo quando vários personagens têm o mesmo dono no Photon (multiplayer local).
+    /// Which player this character belongs to. Comes from InstantiationData (GameMode.SpawnPlayerCharacter), so
+    /// every client knows, even when several characters share the same Photon owner (local multiplayer).
     /// </summary>
     public PlayerType PlayerType { get; private set; } = PlayerType.None;
 
-    /// <summary>Id usado nos tiros e no score (ver PlayerIds).</summary>
+    /// <summary>Id used for shots and score (see PlayerIds).</summary>
     public int PlayerId => PlayerIds.Make(photonView.OwnerActorNr, PlayerType);
 
     public int GetPlayerId() => PlayerId;
@@ -133,7 +133,7 @@ public class PlayerCharacter : MonoBehaviourPun
         if (data != null && data.Length > 0 && data[0] is int playerTypeIndex)
             PlayerType = (PlayerType)playerTypeIndex;
         else if (photonView.Owner != null)
-            // Personagem criado sem InstantiationData (ex.: colocado direto na cena de teste).
+            // Character created without InstantiationData (e.g. placed directly in the test scene).
             PlayerType = GameMode.GetPlayerType(photonView.Owner);
         else
             PlayerType = PlayerType.Player1;
@@ -322,10 +322,10 @@ public class PlayerCharacter : MonoBehaviourPun
     {
         yield return new WaitUntil(() => PhotonNetwork.InRoom);
 
-        // Só o dono anuncia a invencibilidade de spawn. Este Start roda também nas cópias remotas
-        // (ex.: quando um jogador novo entra, ele instancia os personagens de quem já estava na
-        // sala) e, sem essa checagem, cada cópia mandaria o RPC para todos, fazendo os jogadores
-        // antigos piscarem de novo. Quem entra depois recebe o estado pelo RPC bufferizado.
+        // Only the owner announces the spawn invincibility. This Start also runs on remote copies
+        // (e.g. when a new player joins, they instantiate the characters of those who were already in the
+        // room) and, without this check, each copy would send the RPC to everyone, making the older players
+        // blink again. Whoever joins later gets the state through the buffered RPC.
         if (photonView.IsMine)
             photonView.RPC(nameof(RpcStartInvincible), RpcTarget.AllBuffered);
 
@@ -552,7 +552,7 @@ public class PlayerCharacter : MonoBehaviourPun
             photonView.RPC(nameof(RessurectPlayer), RpcTarget.Others);
             playerCollider.enabled = true;
 
-            // Só o dono envia; as cópias remotas recebem por este mesmo RPC.
+            // Only the owner sends; the remote copies receive it through this same RPC.
             photonView.RPC(nameof(RpcStartInvincible), RpcTarget.AllBuffered);
         }
         foreach (var animator in characterAnimators)
@@ -639,7 +639,7 @@ public class PlayerCharacter : MonoBehaviourPun
             playerSprites[i].enabled = true;
         }
 
-        // Sem vidas o corpo fica na cena, esperando o medkit de outro jogador.
+        // With no lives the body stays in the scene, waiting for another player's medkit.
         if (photonView.IsMine && GameMode.Instance != null && !GameMode.Instance.IsOutOfLives(this))
         {
             PhotonNetwork.Destroy(gameObject);
@@ -939,8 +939,8 @@ public class PlayerCharacter : MonoBehaviourPun
         }
     }
 
-    // Liga/desliga o slot já criado do pickup. Ao ligar, restaura o alpha do ícone (o piscar do fim
-    // da duração deixa ele alterado), enche a barra e manda o slot pro fim do painel, mantendo a ordem de coleta.
+    // Toggles the pickup's already-created slot. When enabling, restores the icon's alpha (the blinking at the end
+    // of the duration leaves it changed), fills the bar and moves the slot to the end of the panel, keeping the pickup order.
     private PickupStatusSlotUI SetPickupIconActive(Pickup.PickupType pickupType, bool active, bool showDurationBar = false)
     {
         if (!_pickupIcons.TryGetValue(pickupType, out var pickupSlot) || pickupSlot == null) return null;

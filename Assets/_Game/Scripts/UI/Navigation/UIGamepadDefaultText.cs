@@ -3,10 +3,10 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Campo de texto amigável para gamepad (não existe teclado virtual no PC).
-/// Com gamepad e o campo vazio, preenche um texto padrão ("Agente1234") e confirma o
-/// campo (dispara o OnEndEdit), assim o botão de confirmar já aparece e o jogador só aperta A.
-/// Com teclado/toque o campo continua vazio e funciona como antes.
+/// Gamepad-friendly text field (there's no virtual keyboard on PC).
+/// With a gamepad and an empty field, fills in a default text ("Agente1234") and confirms the
+/// field (fires OnEndEdit), so the confirm button shows up right away and the player just presses A.
+/// With keyboard/touch the field stays empty and works as before.
 /// </summary>
 [RequireComponent(typeof(TMP_InputField))]
 public class UIGamepadDefaultText : MonoBehaviour
@@ -42,9 +42,9 @@ public class UIGamepadDefaultText : MonoBehaviour
     private void OnDeviceChanged(InputDeviceType _) => FillIfGamepad();
 
     /// <summary>
-    /// Para usar no lugar de TMP_InputField.ActivateInputField em eventos do Inspector:
-    /// abre a digitação só com teclado/toque. Com gamepad, ativar o campo roubaria o foco
-    /// do botão de confirmar.
+    /// To use instead of TMP_InputField.ActivateInputField in Inspector events:
+    /// opens typing only with keyboard/touch. With a gamepad, activating the field would steal the focus
+    /// from the confirm button.
     /// </summary>
     public void ActivateIfNotGamepad()
     {
@@ -67,8 +67,8 @@ public class UIGamepadDefaultText : MonoBehaviour
 
         string text = start + digits;
 
-        // Sem notificar o OnValueChanged (que toca o som de digitação);
-        // o OnEndEdit é quem valida o texto nos scripts de Login/Lobby.
+        // Without notifying OnValueChanged (which plays the typing sound);
+        // OnEndEdit is what validates the text in the Login/Lobby scripts.
         _inputField.SetTextWithoutNotify(text);
         _inputField.onEndEdit.Invoke(text);
     }

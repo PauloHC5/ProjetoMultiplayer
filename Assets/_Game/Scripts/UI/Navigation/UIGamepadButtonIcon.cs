@@ -3,15 +3,15 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Ícone de um botão do controle (ex.: colocar um "B" no botão Voltar).
+/// Icon of a controller button (e.g. putting a "B" on the Back button).
 ///
-/// - Escolha o botão no enum (Icon); o sprite vem do GamepadIconSet.
-/// - Troca sozinho entre os sprites de Xbox e PlayStation conforme o controle usado.
-/// - Com teclado/mouse ou toque o ícone se esconde (a Image é desligada).
+/// - Pick the button in the enum (Icon); the sprite comes from the GamepadIconSet.
+/// - Switches automatically between the Xbox and PlayStation sprites depending on the controller used.
+/// - With keyboard/mouse or touch the icon hides (the Image is disabled).
 ///
-/// Não roda nada por frame: só reage às trocas de dispositivo do InputDeviceTracker.
-/// Para usar: arraste o prefab "Gamepad Button Icon" como filho do botão, ou adicione
-/// este componente em qualquer objeto com Image.
+/// Doesn't run anything per frame: only reacts to InputDeviceTracker device changes.
+/// To use it: drag the "Gamepad Button Icon" prefab as a child of the button, or add
+/// this component to any object with an Image.
 /// </summary>
 [RequireComponent(typeof(Image))]
 [ExecuteAlways]
@@ -43,8 +43,8 @@ public class UIGamepadButtonIcon : MonoBehaviour
 
     private Image Image => _image != null ? _image : _image = GetComponent<Image>();
 
-    // Inscrito no Awake (e não no OnEnable) para continuar recebendo as trocas de dispositivo
-    // mesmo que um pai seja desativado/reativado.
+    // Subscribed in Awake (and not in OnEnable) to keep receiving device changes
+    // even if a parent is deactivated/reactivated.
     private void Awake()
     {
         if (!Application.isPlaying) return;
@@ -65,10 +65,10 @@ public class UIGamepadButtonIcon : MonoBehaviour
     }
 
     /// <summary>
-    /// Ícone de UI não deve ter Z. Ao arrastar o prefab para dentro de um botão num Canvas
-    /// "Screen Space - Camera", o Unity mantém a posição no mundo e grava um Z local enorme;
-    /// quando o botão cresce (hover/select), esse Z cresce junto e o ícone passa do plano de
-    /// corte da câmera, sumindo. Zerar aqui evita o problema em qualquer lugar onde o ícone for usado.
+    /// A UI icon shouldn't have Z. When dragging the prefab into a button on a
+    /// "Screen Space - Camera" Canvas, Unity keeps the world position and stores a huge local Z;
+    /// when the button grows (hover/select), that Z grows with it and the icon goes past the camera's
+    /// clipping plane and disappears. Zeroing it here avoids the problem wherever the icon is used.
     /// </summary>
     private void ResetDepth()
     {
@@ -86,12 +86,12 @@ public class UIGamepadButtonIcon : MonoBehaviour
 
     private void OnDeviceChanged(InputDeviceType _) => Refresh();
 
-    /// <summary>Atualiza sprite e visibilidade conforme o controle atual.</summary>
+    /// <summary>Updates the sprite and visibility according to the current controller.</summary>
     public void Refresh()
     {
         if (Image == null) return;
 
-        // No Editor (fora do Play Mode) mostra sempre o ícone de Xbox, para dar pra montar a UI.
+        // In the Editor (outside Play Mode) always show the Xbox icon, so the UI can be built.
         if (!Application.isPlaying)
         {
             var preview = IconSet != null ? IconSet.GetSprite(icon, GamepadStyle.Xbox) : null;
@@ -120,7 +120,7 @@ public class UIGamepadButtonIcon : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    // Ao adicionar o componente, já liga o asset padrão e preserva a proporção do sprite.
+    // When the component is added, hook up the default asset and preserve the sprite's aspect ratio.
     private void Reset()
     {
         iconSet = GamepadIconSet.Default;
@@ -128,10 +128,10 @@ public class UIGamepadButtonIcon : MonoBehaviour
         Refresh();
     }
 
-    // Trocar o enum no Inspector já mostra o sprite novo.
+    // Changing the enum in the Inspector shows the new sprite right away.
     private void OnValidate()
     {
-        // delayCall: mexer na Image dentro do OnValidate gera avisos do Unity.
+        // delayCall: touching the Image inside OnValidate generates Unity warnings.
         UnityEditor.EditorApplication.delayCall += () =>
         {
             if (this != null && isActiveAndEnabled) Refresh();

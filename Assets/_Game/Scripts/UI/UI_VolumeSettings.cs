@@ -2,8 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Liga os sliders da janela de Options aos volumes do AudioManager (AudioMixer + PlayerPrefs).
-/// Sliders vão de 0 a 1 (volume linear).
+/// Connects the Options window sliders to the AudioManager volumes (AudioMixer + PlayerPrefs).
+/// Sliders go from 0 to 1 (linear volume).
 /// </summary>
 public class UI_VolumeSettings : MonoBehaviour
 {
@@ -20,7 +20,7 @@ public class UI_VolumeSettings : MonoBehaviour
 
     private void OnEnable()
     {
-        // Sempre mostra o valor salvo ao abrir a janela.
+        // Always show the saved value when opening the window.
         Refresh(gameVolumeSlider, AudioManager.VolumeChannel.Master);
         Refresh(musicVolumeSlider, AudioManager.VolumeChannel.Music);
         Refresh(sfxVolumeSlider, AudioManager.VolumeChannel.Sfx);

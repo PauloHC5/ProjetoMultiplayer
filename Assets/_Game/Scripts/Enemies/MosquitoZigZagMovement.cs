@@ -142,10 +142,10 @@ namespace _Game.Scripts.Enemies
         
         public void OnValidate()
         {
-            // Só faz sentido em Play Mode, depois do OnStart
+            // Only makes sense in Play Mode, after OnStart
             if (!Application.isPlaying || _mosquitoOwner == null || zigZagMovementSettings == null) return;
 
-            // O Inspector trocou o asset: dispara a interpolação para o novo
+            // The Inspector swapped the asset: trigger the interpolation to the new one
             if (zigZagMovementSettings != _targetSettings)
             {
                 SwitchMovementSettings(zigZagMovementSettings);

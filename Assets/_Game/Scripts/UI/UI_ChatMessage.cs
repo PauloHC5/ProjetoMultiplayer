@@ -3,9 +3,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Uma mensagem do chat: moldura com o ícone do player + balão com o texto.
-/// Moldura e balão são sprites brancos, pintados com a cor do PlayerType.
-/// Mensagens do player local ficam à direita (layout invertido e arte espelhada).
+/// A chat message: frame with the player's icon + bubble with the text.
+/// Frame and bubble are white sprites, tinted with the PlayerType's color.
+/// Messages from the local player go on the right (reversed layout and mirrored art).
 /// </summary>
 public class UI_ChatMessage : MonoBehaviour
 {
@@ -26,7 +26,7 @@ public class UI_ChatMessage : MonoBehaviour
     [SerializeField] private int tailSidePadding = 14;
     [SerializeField] private int otherSidePadding = 10;
 
-    /// <param name="maxWidth">Largura máxima disponível para o balão (≤ 0 usa só o maxBubbleWidth).</param>
+    /// <param name="maxWidth">Maximum width available for the bubble (≤ 0 uses only maxBubbleWidth).</param>
     public void Setup(string nickname, string message, Sprite icon, Color color, bool isLocalPlayer, float maxWidth = -1f)
     {
         avatarFrame.color = color;
@@ -35,7 +35,7 @@ public class UI_ChatMessage : MonoBehaviour
         playerIcon.sprite = icon;
         playerIcon.enabled = icon != null;
 
-        // Nickname em cima da mensagem, na cor do player (o fundo do balão é a mesma cor, só que escura).
+        // Nickname above the message, in the player's color (the bubble background is the same color, just darker).
         bool hasNickname = !string.IsNullOrWhiteSpace(nickname);
         nicknameText.gameObject.SetActive(hasNickname);
         nicknameText.text = nickname;
@@ -43,11 +43,11 @@ public class UI_ChatMessage : MonoBehaviour
 
         messageText.text = message;
 
-        // Player local: avatar à direita e arte espelhada (a ponta do balão aponta pra direita).
+        // Local player: avatar on the right and mirrored art (the bubble's tail points right).
         rootLayout.reverseArrangement = isLocalPlayer;
         rootLayout.childAlignment = isLocalPlayer ? TextAnchor.UpperRight : TextAnchor.UpperLeft;
 
-        // Pivot do balão no lado do avatar: a animação de "aparecer" (UIPanelScaleAnimator) cresce a partir dele.
+        // Bubble pivot on the avatar side: the "appear" animation (UIPanelScaleAnimator) grows from it.
         var bubbleRect = (RectTransform)bubbleLayout.transform;
         bubbleRect.pivot = new Vector2(isLocalPlayer ? 1f : 0f, 0.5f);
 
@@ -58,7 +58,7 @@ public class UI_ChatMessage : MonoBehaviour
         bubbleLayout.padding.left = isLocalPlayer ? otherSidePadding : tailSidePadding;
         bubbleLayout.padding.right = isLocalPlayer ? tailSidePadding : otherSidePadding;
 
-        // O balão cresce com o texto até o limite (UI_ChatBubbleSizer); acima disso o texto quebra linha.
+        // The bubble grows with the text up to the limit (UI_ChatBubbleSizer); beyond that the text wraps.
         bubbleSizer.MaxBubbleWidth = maxWidth > 0f ? Mathf.Min(maxWidth, maxBubbleWidth) : maxBubbleWidth;
 
         LayoutRebuilder.MarkLayoutForRebuild((RectTransform)transform);

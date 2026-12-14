@@ -8,16 +8,16 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// Ferramenta de setup do Modo Offline na MenuScene.
-/// Cria o "Canvas Mode Select" (estado entre "Press Any Key" e "Login") com dois botões placeholder,
-/// "Online" e "Offline", e liga tudo aos eventos de estado do MainMenuManager.
-/// Uso: abra a MenuScene e rode Tools > Offline Mode > Setup Mode Select Menu. Depois salve a cena.
+/// Setup tool for Offline Mode in the MenuScene.
+/// Creates the "Canvas Mode Select" (state between "Press Any Key" and "Login") with two placeholder buttons,
+/// "Online" and "Offline", and hooks everything up to the MainMenuManager state events.
+/// Usage: open the MenuScene and run Tools > Offline Mode > Setup Mode Select Menu. Then save the scene.
 /// </summary>
 public static class OfflineModeMenuSetup
 {
     private const string ModeSelectCanvasName = "Canvas Mode Select";
     private const string PressAnyKeyTextName = "Press Any Key Text (TMP)";
-    private const string LegacyOfflineButtonName = "Play Offline Button"; // criado pela versão anterior desta ferramenta
+    private const string LegacyOfflineButtonName = "Play Offline Button"; // created by the previous version of this tool
 
     [MenuItem("Tools/Offline Mode/Setup Mode Select Menu")]
     private static void SetupModeSelectMenu()
@@ -56,7 +56,7 @@ public static class OfflineModeMenuSetup
 
         RemoveLegacyOfflineButton(scene);
 
-        // --- Canvas (mesmas configurações do Canvas Login) ---
+        // --- Canvas (same settings as Canvas Login) ---
         GameObject canvasGO = new GameObject(ModeSelectCanvasName, typeof(RectTransform));
         Undo.RegisterCreatedObjectUndo(canvasGO, "Create Mode Select Canvas");
         SceneManager.MoveGameObjectToScene(canvasGO, scene);
@@ -74,7 +74,7 @@ public static class OfflineModeMenuSetup
 
         canvasGO.AddComponent<GraphicRaycaster>();
 
-        // --- Painel com layout vertical centralizado ---
+        // --- Panel with a centered vertical layout ---
         GameObject panel = new GameObject("Mode Select Panel", typeof(RectTransform));
         panel.layer = canvasGO.layer;
         panel.transform.SetParent(canvasGO.transform, false);
@@ -90,7 +90,7 @@ public static class OfflineModeMenuSetup
         layout.childControlWidth = layout.childControlHeight = true;
         layout.childForceExpandWidth = layout.childForceExpandHeight = true;
 
-        // Usa a mesma fonte do botão de Login, se houver
+        // Use the same font as the Login button, if there is one
         TMP_FontAsset font = uiLogin.GetComponentInChildren<Button>(true)?.GetComponentInChildren<TMP_Text>(true)?.font;
 
         Button onlineButton = CreatePlaceholderButton(panel.transform, "Online Button", "Online", font);
@@ -99,10 +99,10 @@ public static class OfflineModeMenuSetup
         UnityEventTools.AddVoidPersistentListener(onlineButton.onClick, mainMenuManager.PlayOnlineButton);
         UnityEventTools.AddVoidPersistentListener(offlineButton.onClick, mainMenuManager.PlayOfflineButton);
 
-        // Começa desligado; o MainMenuManager liga no estado ModeSelect
+        // Starts disabled; the MainMenuManager enables it in the ModeSelect state
         canvasGO.SetActive(false);
 
-        // --- Eventos de estado do MainMenuManager ---
+        // --- MainMenuManager state events ---
         Undo.RecordObject(mainMenuManager, "Wire Mode Select Events");
 
         UnityAction<bool> setModeSelectActive = canvasGO.SetActive;

@@ -81,7 +81,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     [Header("Events")]
     public UnityEvent onCountdownChanged;
 
-    /// <summary>Um Player Status UI por jogador local (online sempre 1; offline 1 por jogador no multiplayer local).</summary>
+    /// <summary>One Player Status UI per local player (always 1 online; offline 1 per player in local multiplayer).</summary>
     private readonly Dictionary<LocalPlayerSlot, PlayerUIStatus> _localPlayerStatuses = new Dictionary<LocalPlayerSlot, PlayerUIStatus>();
     private bool _bGameIsRunning = false;
     private WaveProgressBar _waveProgressBar;
@@ -162,10 +162,10 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
 
     private void StartWave()
     {
-        // Com outra tela por cima (tutorial, pause...) o botão não pode iniciar a wave.
+        // With another screen on top (tutorial, pause...) the button can't start the wave.
         if (_startWaveScreen != null && !_startWaveScreen.IsTop) return;
 
-        // O Start/Enter que fez alguém entrar na partida também chega aqui como "Submit": ignora esse aperto.
+        // The Start/Enter that made someone join the match also arrives here as "Submit": ignore that press.
         if (LocalPlayerJoinListener.JoinedThisFrame) return;
 
         GameMode.Instance.StartWave();
@@ -235,7 +235,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     [Tooltip("Transparência do Player Status UI de quem ficou sem vidas.")]
     [SerializeField, Range(0f, 1f)] private float outOfLivesStatusAlpha = 0.4f;
 
-    /// <summary>Jogador sem vidas fica com o Player Status UI apagado (os outros continuam jogando).</summary>
+    /// <summary>A player with no lives has their Player Status UI dimmed (the others keep playing).</summary>
     private void UpdateOutOfLivesLook(LocalPlayerSlot localPlayer, PlayerUIStatus playerStatus)
     {
         if (playerStatus.PlayerUIStatusObject == null) return;
@@ -246,7 +246,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         canvasGroup.alpha = localPlayer.IsOutOfLives ? outOfLivesStatusAlpha : 1f;
     }
 
-    /// <summary>Jogador local saiu da partida: some o Player Status UI dele.</summary>
+    /// <summary>Local player left the match: hide their Player Status UI.</summary>
     private void OnLocalPlayerRemoved(LocalPlayerSlot localPlayer)
     {
         if (_localPlayerStatuses.TryGetValue(localPlayer, out PlayerUIStatus playerStatus))
@@ -260,7 +260,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         UpdateOutOfLivesWarning();
     }
 
-    /// <summary>Mantém os Player Status UI na ordem Player1, Player2, Player3 (alguém pode sair e entrar de novo).</summary>
+    /// <summary>Keeps the Player Status UIs in the order Player1, Player2, Player3 (someone may leave and join again).</summary>
     private void SortPlayerStatuses()
     {
         var statuses = new List<KeyValuePair<LocalPlayerSlot, PlayerUIStatus>>(_localPlayerStatuses);
@@ -277,7 +277,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
             statuses[i].Value.PlayerUIStatusObject.transform.SetSiblingIndex(firstIndex + i);
     }
 
-    /// <summary>O aviso "Out of Lives" aparece quando nenhum jogador desta máquina tem vidas.</summary>
+    /// <summary>The "Out of Lives" notice appears when no player on this machine has lives.</summary>
     private void UpdateOutOfLivesWarning()
     {
         if (GameMode.Instance == null || GameMode.Instance.LocalPlayers.Count == 0) return;
@@ -285,7 +285,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         bool allOutOfLives = true;
         foreach (var localPlayer in GameMode.Instance.LocalPlayers)
         {
-            // Jogador ainda sem personagem (esperando o master) não conta.
+            // A player who doesn't have a character yet (waiting for the master) doesn't count.
             if (!_localPlayerStatuses.ContainsKey(localPlayer)) continue;
 
             if (!localPlayer.IsOutOfLives)
@@ -357,7 +357,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     {
         if (joinPromptText == null) return;
 
-        // Sem o P1 o teclado também pode entrar (Enter).
+        // Without P1 the keyboard can also join (Enter).
         joinPromptText.text = keyboardJoinable
             ? "Press Start / Enter to join the game"
             : "Press Start to join the game";
@@ -392,7 +392,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     {
         if (GameMode.Instance == null || !GameMode.Instance.CanContinue) return;
 
-        // Evita mandar vários pedidos enquanto a resposta do master não chega.
+        // Avoid sending several requests while the master's reply hasn't arrived.
         continueButton.interactable = false;
 
         GameMode.Instance.RequestContinue();
@@ -450,10 +450,10 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
 
     private void SetupScoreBoard()
     {
-        // Online: jogadores da sala; offline: jogadores locais (ver GameMode.GetScoreboard).
+        // Online: players in the room; offline: local players (see GameMode.GetScoreboard).
         List<GameMode.ScoreboardEntry> entries = GameMode.Instance.GetScoreboard();
 
-        // Maior score primeiro
+        // Highest score first
         entries.Sort((e1, e2) => e2.Score.CompareTo(e1.Score));
 
         for (int i = 0; i < entries.Count; i++)
@@ -491,7 +491,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
     
     public void ReturnToMainMenu()
     {
-        // Trata online (LeaveRoom) e offline (encerra o Offline Mode) no mesmo lugar.
+        // Handles online (LeaveRoom) and offline (ends Offline Mode) in the same place.
         GameManager.LoadMainMenu();
     }
     

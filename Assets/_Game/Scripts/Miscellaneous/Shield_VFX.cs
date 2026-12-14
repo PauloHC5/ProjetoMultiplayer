@@ -79,7 +79,7 @@ public class Shield_VFX : MonoBehaviour
     
     private HitSide GetHitSide(Vector2 hitterPos, Vector2 targetPos)
     {
-        // Direção de onde veio o hit (do alvo para o atacante)
+        // Direction the hit came from (from the target to the attacker)
         Vector2 dir = hitterPos - targetPos;
 
         if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))

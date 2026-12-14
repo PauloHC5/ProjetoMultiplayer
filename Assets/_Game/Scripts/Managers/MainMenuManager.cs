@@ -16,7 +16,7 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
     private enum MenuState
     {
         PressAnyKey,
-        ModeSelect, // Escolha entre jogar Online ou Offline
+        ModeSelect, // Choose between playing Online or Offline
         Login,
         Lobby,
         JoiningRoom
@@ -35,7 +35,7 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
 
     private MenuState _currentMenuState = MenuState.PressAnyKey;
 
-    // True entre o clique em Voltar/Disconnect e o OnDisconnected do Photon.
+    // True between clicking Back/Disconnect and Photon's OnDisconnected.
     private bool _returningToModeSelect;
     
     private Dictionary<string, RoomInfo> _availableRooms = new Dictionary<string, RoomInfo>();
@@ -49,8 +49,8 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
 
     private void Start()
     {
-        // Garante que uma sessão offline anterior não "vaze" para o menu
-        // (no Offline Mode o PUN reporta IsConnected = true).
+        // Ensures a previous offline session doesn't "leak" into the menu
+        // (in Offline Mode PUN reports IsConnected = true).
         PhotonHandlers.EndOfflineSession();
 
         if(PhotonNetwork.IsConnected && PhotonNetwork.NickName != null)
@@ -84,7 +84,7 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
     {
         foreach (var gamepad in Gamepad.all)
         {
-            // Gamepads virtuais (On-Screen Controls) não contam.
+            // Virtual gamepads (On-Screen Controls) don't count.
             if (!gamepad.native) continue;
 
             if (gamepad.buttonSouth.wasPressedThisFrame || gamepad.buttonEast.wasPressedThisFrame ||
@@ -158,7 +158,7 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
         SceneTransitioner.Instance.PlayTransition(() => PhotonNetwork.JoinRoom(roomName));
     }
 
-    /// <summary>Segue para o fluxo online que já existia (Login -> Lobby -> Sala).</summary>
+    /// <summary>Goes to the pre-existing online flow (Login -> Lobby -> Room).</summary>
     public static void PlayOnline()
     {
         if (Instance._currentMenuState != MenuState.ModeSelect) return;
@@ -166,18 +166,18 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
         Instance.ChangeMenuState(MenuState.Login);
     }
 
-    /// <summary>Wrapper não-estático para ligar no OnClick de um Button pelo Inspector.</summary>
+    /// <summary>Non-static wrapper to hook up to a Button's OnClick in the Inspector.</summary>
     public void PlayOnlineButton() => PlayOnline();
 
     /// <summary>
-    /// Botão Voltar/Disconnect (e B / Esc) do Login e do Lobby: volta para a escolha Online/Offline.
-    /// Se já estiver conectado ao Photon (Lobby, ou conectando depois de apertar Login), desconecta
-    /// primeiro e só troca de tela quando o OnDisconnected chegar.
+    /// Back/Disconnect button (and B / Esc) on Login and Lobby: returns to the Online/Offline choice.
+    /// If already connected to Photon (Lobby, or connecting after pressing Login), disconnects
+    /// first and only switches screens once OnDisconnected arrives.
     /// </summary>
     public void BackToModeSelect()
     {
         if (_currentMenuState != MenuState.Login && _currentMenuState != MenuState.Lobby) return;
-        if (_returningToModeSelect) return; // já está desconectando
+        if (_returningToModeSelect) return; // already disconnecting
 
         ClientState state = PhotonNetwork.NetworkClientState;
         bool hasConnection = state != ClientState.PeerCreated && state != ClientState.Disconnected;
@@ -201,8 +201,8 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
     }
 
     /// <summary>
-    /// Entra no modo offline (sem login, sem lobby e sem internet). Cria uma sala local e,
-    /// via OnJoinedRoom, carrega a cena do jogo como no fluxo online.
+    /// Enters offline mode (no login, no lobby and no internet). Creates a local room and,
+    /// via OnJoinedRoom, loads the game scene just like in the online flow.
     /// </summary>
     public static void PlayOffline()
     {
@@ -219,13 +219,13 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
         PhotonHandlers.StartOfflineSession(GameManager.Instance.gameSceneName);
     }
 
-    /// <summary>Wrapper não-estático para ligar no OnClick de um Button pelo Inspector.</summary>
+    /// <summary>Non-static wrapper to hook up to a Button's OnClick in the Inspector.</summary>
     public void PlayOfflineButton() => PlayOffline();
 
     public override void OnConnectedToMaster()
     {
-        // Ligar o Offline Mode (ou sair da sala offline) dispara OnConnectedToMaster,
-        // mas no offline não existe lobby.
+        // Turning Offline Mode on (or leaving the offline room) fires OnConnectedToMaster,
+        // but there's no lobby offline.
         if (PhotonHandlers.IsOffline) return;
 
         PhotonNetwork.JoinLobby();
@@ -233,7 +233,7 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
 
     public override void OnJoinedLobby()
     {
-        // Apertou Voltar enquanto conectava: a desconexão já está a caminho.
+        // Pressed Back while connecting: the disconnection is already on its way.
         if (_returningToModeSelect) return;
 
         ChangeMenuState(MenuState.Lobby);

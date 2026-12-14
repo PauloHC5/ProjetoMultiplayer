@@ -187,7 +187,7 @@ namespace PixeLadder.EasyTransition
                 UpdateVRCamera();
             }
 
-            // Mantém a tela coberta até a condição externa ser cumprida (ex.: cena nova carregada)
+            // Keeps the screen covered until the external condition is met (e.g. new scene loaded)
             if (holdUntil != null)
                 yield return new WaitUntil(holdUntil);
 

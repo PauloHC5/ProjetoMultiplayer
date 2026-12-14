@@ -18,8 +18,8 @@ namespace _Game.Scripts
 {
     public enum CurveTransitionMode
     {
-        Blend,          // mistura as posições das duas curvas
-        ZeroAmplitude   // amplitude da antiga -> 0, depois 0 -> amplitude da nova
+        Blend,          // blends the positions of both curves
+        ZeroAmplitude   // old amplitude -> 0, then 0 -> new amplitude
     }
 
     
@@ -46,7 +46,7 @@ namespace _Game.Scripts
         {
             public float A, B, C, D, delta, tMul, mult, xo, yo;
 
-            // só a oscilação (sem offset)
+            // just the oscillation (no offset)
             public Vector2 Osc(double time, float deltaAdd, float aScale, float bScale)
             {
                 double t = time * tMul;
@@ -64,8 +64,8 @@ namespace _Game.Scripts
         Params _from, _to;
         float _progress = 1f;
 
-        // Inscrição no OnChange do settings (só usado no Editor, quando o asset é editado no Inspector).
-        // O delegate é guardado num campo pra que o "-=" remova exatamente o mesmo que foi adicionado.
+        // Subscription to the settings' OnChange (only used in the Editor, when the asset is edited in the Inspector).
+        // The delegate is stored in a field so that "-=" removes exactly the same one that was added.
 #if UNITY_EDITOR
         LissajouCurveSettings _subscribedSettings;
         Action _onSettingsChanged;
@@ -124,14 +124,14 @@ namespace _Game.Scripts
             else
                 _progress = 1f;
             
-            // Também aplica o bDebugCurve quando ele é ligado/desligado no Inspector (via OnValidate do dono).
+            // Also applies bDebugCurve when it's toggled in the Inspector (via the owner's OnValidate).
             UpdateDebugTrail();
 
             if(bClearTrailOnNewSettings && debugTrailRenderer != null)
                 debugTrailRenderer.Clear();
         }
 
-        /// <summary>Chamar no OnDestroy do dono, pra o asset de settings não segurar referência pra esta curva.</summary>
+        /// <summary>Call in the owner's OnDestroy, so the settings asset doesn't hold a reference to this curve.</summary>
         public void OnDestroy()
         {
             SubscribeToSettingsChanges(null);
@@ -140,7 +140,7 @@ namespace _Game.Scripts
         private void SubscribeToSettingsChanges(LissajouCurveSettings newSettings)
         {
 #if UNITY_EDITOR
-            // OnChange só dispara pelo OnValidate do asset, que só existe no Editor.
+            // OnChange only fires through the asset's OnValidate, which only exists in the Editor.
             if (newSettings == _subscribedSettings) return;
 
             _onSettingsChanged ??= OnSettingsChanged;
@@ -182,21 +182,21 @@ namespace _Game.Scripts
                 float s = 0.5f + 0.5f * (float)Math.Sin(2.0 * Math.PI * settings.deltaFrequency * t);
                 return Mathf.Lerp(settings.deltaMin, settings.deltaMax, s);
             }
-            // Continuous: o seno é periódico, então o módulo não causa salto
+            // Continuous: sine is periodic, so the modulo doesn't cause a jump
             return (float)((2.0 * Math.PI * settings.deltaFrequency * t) % (2.0 * Math.PI));
         }
 
-        // time = PhotonNetwork.Time (ou Time.timeAsDouble offline)
+        // time = PhotonNetwork.Time (or Time.timeAsDouble offline)
         public Vector2 Calculate(Transform transform, double time)
         {
-            // Sem settings e sem transição em andamento a curva é nula: nada a calcular.
+            // With no settings and no transition in progress the curve is null: nothing to compute.
             if (settings == null && _progress >= 1f)
                 return Vector2.zero;
 
             double rawTime = time;
             time += timeOffset;
 
-            // Sem settings não há animação de delta/A/B (equivale aos defaults do LissajouCurveSettings).
+            // Without settings there's no delta/A/B animation (equivalent to the LissajouCurveSettings defaults).
             float dAdd = 0f, aS = 1f, bS = 1f;
             if (settings != null)
             {
@@ -234,12 +234,12 @@ namespace _Game.Scripts
             return osc + offset;
         }
 
-        // Material compartilhado por todos os trails de debug, criado só na primeira vez que for preciso.
+        // Material shared by all debug trails, created only the first time it's needed.
         static Material s_debugTrailMaterial;
 
         /// <summary>
-        /// Liga/desliga o trail de debug conforme o bDebugCurve.
-        /// Só cria o TrailRenderer quando o debug está ligado, pra não pesar no spawn da horda.
+        /// Turns the debug trail on/off according to bDebugCurve.
+        /// Only creates the TrailRenderer when debug is on, so it doesn't weigh on the horde spawn.
         /// </summary>
         private void UpdateDebugTrail()
         {
