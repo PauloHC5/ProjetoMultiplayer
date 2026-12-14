@@ -9,7 +9,6 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public class MainMenuManager : SceneSingleton<MainMenuManager>
 {
@@ -37,7 +36,10 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
 
     // True between clicking Back/Disconnect and Photon's OnDisconnected.
     private bool _returningToModeSelect;
-    
+
+    // True while trying to reconnect after losing the connection in the Lobby (only one attempt).
+    private bool _reconnectingToLobby;
+
     private Dictionary<string, RoomInfo> _availableRooms = new Dictionary<string, RoomInfo>();
 
     protected override void Awake()
@@ -68,17 +70,27 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
 
     private void Update()
     {
-        if(_currentMenuState == MenuState.PressAnyKey && (Keyboard.current.anyKey.wasPressedThisFrame || IsMouseButtonPressed() || TouchPressed() || IsGamepadButtonPressed()))
+        if(_currentMenuState == MenuState.PressAnyKey && (IsKeyboardKeyPressed() || IsMouseButtonPressed() || TouchPressed() || IsGamepadButtonPressed()))
         {
             ChangeMenuState(MenuState.ModeSelect);
         }
     }
 
-    private bool IsMouseButtonPressed() => 
-               Mouse.current.leftButton.wasPressedThisFrame ||
-               Mouse.current.rightButton.wasPressedThisFrame ||
-               Mouse.current.middleButton.wasPressedThisFrame;
-    
+    // Keyboard.current / Mouse.current / Touchscreen.current are null when the device isn't connected
+    // (e.g. a phone without keyboard/mouse, a PC without touchscreen).
+    private static bool IsKeyboardKeyPressed() =>
+        Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame;
+
+    private static bool IsMouseButtonPressed()
+    {
+        Mouse mouse = Mouse.current;
+
+        return mouse != null &&
+               (mouse.leftButton.wasPressedThisFrame ||
+                mouse.rightButton.wasPressedThisFrame ||
+                mouse.middleButton.wasPressedThisFrame);
+    }
+
 
     private static bool IsGamepadButtonPressed()
     {
@@ -98,10 +110,11 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
         return false;
     }
 
-    private bool TouchPressed() => 
-        Touch.activeTouches.Count > 0 && 
-        Touch.activeTouches[0].phase == 
-        UnityEngine.InputSystem.TouchPhase.Began;
+    // Touchscreen directly: EnhancedTouch's Touch.activeTouches throws if EnhancedTouchSupport isn't enabled
+    // (and it isn't enabled anywhere in the project).
+    private static bool TouchPressed() =>
+        Touchscreen.current != null &&
+        Touchscreen.current.primaryTouch.press.wasPressedThisFrame;
 
     private void ChangeMenuState(MenuState newState)
     {
@@ -129,6 +142,8 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
 
     public static void Login(string nickName)
     {
+        nickName = TextSanitizer.Clean(nickName, GameManager.MaxNickNameLength);
+
         if (string.IsNullOrEmpty(nickName))
         {
             Debug.LogError("Nickname cannot be empty to login.");
@@ -194,10 +209,78 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
 
     public override void OnDisconnected(DisconnectCause cause)
     {
-        if (!_returningToModeSelect) return;
+        if (_returningToModeSelect)
+        {
+            _returningToModeSelect = false;
+            ChangeMenuState(MenuState.ModeSelect);
+            return;
+        }
 
-        _returningToModeSelect = false;
-        ChangeMenuState(MenuState.ModeSelect);
+        // Intentional disconnections (Back button, entering Offline Mode) are handled elsewhere.
+        if (cause == DisconnectCause.DisconnectByClientLogic || cause == DisconnectCause.None) return;
+        if (PhotonHandlers.IsOffline || PhotonHandlers.IsStartingOfflineSession) return;
+        if (_currentMenuState != MenuState.Login && _currentMenuState != MenuState.Lobby &&
+            _currentMenuState != MenuState.JoiningRoom) return;
+
+        Debug.LogWarning($"MainMenuManager.OnDisconnected: connection lost ({cause}) in state {_currentMenuState}.");
+
+        // Lost the connection in the Lobby (or while joining a room): one attempt to reconnect,
+        // which goes back to the Lobby (OnConnectedToMaster -> JoinLobby -> OnJoinedLobby).
+        if (_currentMenuState != MenuState.Login && !_reconnectingToLobby && !string.IsNullOrEmpty(PhotonNetwork.NickName))
+        {
+            _reconnectingToLobby = true;
+            ChangeMenuState(MenuState.JoiningRoom); // hides the lobby while reconnecting
+
+            if (PhotonNetwork.ConnectUsingSettings()) return;
+        }
+
+        // Login failed (no internet, server unreachable...) or the reconnection failed:
+        // without a connection there's no Lobby, so back to the Login screen (nickname is kept).
+        _reconnectingToLobby = false;
+        ChangeMenuState(MenuState.Login);
+    }
+
+    public override void OnCreateRoomFailed(short returnCode, string message)
+    {
+        // E.g. a room with this name already exists.
+        Debug.LogWarning($"MainMenuManager.OnCreateRoomFailed ({returnCode}): {message}");
+
+        ReturnToLobbyAfterRoomFailure();
+    }
+
+    public override void OnJoinRoomFailed(short returnCode, string message)
+    {
+        // E.g. the room filled up, closed (wave started) or no longer exists, and the list was outdated.
+        Debug.LogWarning($"MainMenuManager.OnJoinRoomFailed ({returnCode}): {message}");
+
+        // JoinRoom plays the screen transition, which fades the music out: bring the menu music back.
+        if (mainMenuMusic != null && GameManager.Instance != null)
+            GameManager.Instance.AudioManager.PlayMusic(mainMenuMusic, bLoop: true);
+
+        ReturnToLobbyAfterRoomFailure();
+    }
+
+    private void ReturnToLobbyAfterRoomFailure()
+    {
+        // Offline the local room creation failed: leave Offline Mode and go back to the mode choice.
+        if (PhotonHandlers.IsOffline)
+        {
+            PhotonHandlers.EndOfflineSession();
+            ChangeMenuState(MenuState.ModeSelect);
+            return;
+        }
+
+        if (PhotonNetwork.InLobby)
+        {
+            ChangeMenuState(MenuState.Lobby);
+            return;
+        }
+
+        // Back on the Master Server but outside the lobby: OnJoinedLobby switches to the Lobby screen.
+        if (PhotonNetwork.NetworkClientState == ClientState.ConnectedToMasterServer)
+            PhotonNetwork.JoinLobby();
+
+        // Otherwise the client is still returning to the Master Server; OnConnectedToMaster calls JoinLobby.
     }
 
     /// <summary>
@@ -236,6 +319,7 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
         // Pressed Back while connecting: the disconnection is already on its way.
         if (_returningToModeSelect) return;
 
+        _reconnectingToLobby = false;
         ChangeMenuState(MenuState.Lobby);
     }
 
@@ -277,6 +361,8 @@ public class MainMenuManager : SceneSingleton<MainMenuManager>
 
     public static void CreateRoom(string roomName)
     {
+        roomName = TextSanitizer.Clean(roomName, GameManager.MaxRoomNameLength);
+
         if(string.IsNullOrEmpty(roomName))
         {
             Debug.LogError("Room name cannot be empty to create a room.");

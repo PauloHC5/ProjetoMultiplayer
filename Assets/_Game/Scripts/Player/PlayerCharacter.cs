@@ -411,7 +411,7 @@ public class PlayerCharacter : MonoBehaviourPun
     [PunRPC]
     private void RpcSetNickname(string nickname)
     {
-        playerNicknameText.text = nickname;
+        playerNicknameText.text = TextSanitizer.NicknameForDisplay(nickname);
         playerNicknameText.color = GameMode.GetPlayerColor(PlayerType);
     }
 

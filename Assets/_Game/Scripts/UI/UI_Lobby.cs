@@ -25,7 +25,11 @@ public class UI_Lobby : MonoBehaviour, ILobbyCallbacks
 
     private void LateUpdate()
     {
-        if(Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame)
+        // No keyboard connected (e.g. mobile): Keyboard.current is null.
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null) return;
+
+        if(keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)
         {
             CreateRoom();
         }
@@ -70,8 +74,8 @@ public class UI_Lobby : MonoBehaviour, ILobbyCallbacks
         {
             if(room.Value.RemovedFromList) continue;
             
-            Transform existingButton = scrollViewContent.Find(room.Key);
-            
+            Transform existingButton = FindRoomButton(room.Key);
+
             if (existingButton != null) continue;
             
             UI_RoomButtom newButton = Instantiate(roomButtonPrefab, scrollViewContent);
@@ -85,8 +89,8 @@ public class UI_Lobby : MonoBehaviour, ILobbyCallbacks
         {
             if(room.Value.RemovedFromList) continue;
             
-            Transform existingButton = scrollViewContent.Find(room.Key);
-            
+            Transform existingButton = FindRoomButton(room.Key);
+
             if (existingButton == null) continue;
             
             UI_RoomButtom button = existingButton.GetComponent<UI_RoomButtom>();
@@ -102,11 +106,25 @@ public class UI_Lobby : MonoBehaviour, ILobbyCallbacks
         onRoomListUpdate.Invoke(availableRooms.Values.All(room => room.RemovedFromList || !room.IsVisible));
     }
     
+    // Compares the names directly: Transform.Find treats "/" as a path, so a room named "a/b" would never
+    // be found and a new button would be created on every list update.
+    private Transform FindRoomButton(string roomName)
+    {
+        for (int i = 0; i < scrollViewContent.childCount; i++)
+        {
+            Transform child = scrollViewContent.GetChild(i);
+            if (child.name == roomName) return child;
+        }
+
+        return null;
+    }
+
     public void OnInsertedRoomName(string roomName)
     {
-        _customRoomName = roomName;
+        // Without line breaks/control characters and spaces at the ends.
+        _customRoomName = TextSanitizer.Clean(roomName, 0);
 
-        CheckRoomName(roomName);
+        CheckRoomName(_customRoomName);
     }
 
     private bool CheckRoomName(string roomName)

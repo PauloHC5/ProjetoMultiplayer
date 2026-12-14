@@ -346,7 +346,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         };
 
         playerIcon.sprite = playerIconSprites[localPlayer.PlayerType];
-        playerStatus.PlayerNicknameText.text = localPlayer.Nickname;
+        playerStatus.PlayerNicknameText.text = TextSanitizer.NicknameForDisplay(localPlayer.Nickname);
         playerStatus.ScoreCounterText.text = localPlayer.Score.ToString();
         playerStatus.LivesCounterText.text = localPlayer.Lives.ToString();
 
@@ -484,7 +484,7 @@ public class UI_Game : MonoBehaviour, IInRoomCallbacks, IMatchmakingCallbacks
         scoreRankIcon.sprite = playerRankIconSprites[rank];
         scoreRankIcon.color = playerColor;
         playerIcon.sprite = playerIconSprites[entry.PlayerType];
-        playerNicknameText.text = entry.Nickname;
+        playerNicknameText.text = TextSanitizer.NicknameForDisplay(entry.Nickname);
         playerNicknameText.color = playerColor;
         playerScoreCounterText.text = entry.Score.ToString();
     }

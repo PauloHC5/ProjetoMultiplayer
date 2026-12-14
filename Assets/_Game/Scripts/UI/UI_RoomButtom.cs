@@ -71,7 +71,7 @@ public class UI_RoomButtom : MonoBehaviour
 
     public void UpdateRoomState(string roomName, int playerCount, int maxPlayers)
     {
-        roomNameText.text = roomName;
+        roomNameText.text = TextSanitizer.RoomNameForDisplay(roomName);
         playerCountText.text = playerCount.ToString();
         maxPlayersText.text = maxPlayers.ToString();
     }

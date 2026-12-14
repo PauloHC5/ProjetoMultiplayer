@@ -66,6 +66,9 @@ public class UI_Chat : MonoBehaviourPunCallbacks
         // The position set in the prefab is the "open" position (center of the screen).
         _chatShownPosition = ChatRect.anchoredPosition;
         _isChatOpen = roomChat.chatObj.activeSelf;
+
+        // Typed messages are limited here too (the receiver also cuts, see ReceiveChatMessage).
+        roomChat.chatInputField.characterLimit = TextSanitizer.MaxChatMessageLength;
     }
 
     public override void OnEnable()
@@ -95,14 +98,14 @@ public class UI_Chat : MonoBehaviourPunCallbacks
 
     private void Update()
     {
-        if (Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame)
+        // No keyboard connected (e.g. mobile): Keyboard.current is null.
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null) return;
+
+        if (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)
         {
             if (roomChat.chatInputField.isFocused)
-            {
                 SendChatMessage();
-                return;
-            }
-
         }
     }
 
@@ -193,14 +196,14 @@ public class UI_Chat : MonoBehaviourPunCallbacks
     {
         RefreshRoomChat();
 
-        AddSystemMessage(newPlayer.NickName + " has joined the room.");
+        AddSystemMessage(TextSanitizer.NicknameForDisplay(newPlayer.NickName) + " has joined the room.");
     }
 
     public override void OnPlayerLeftRoom(Player otherPlayer)
     {
         RefreshRoomChat();
 
-        AddSystemMessage(otherPlayer.NickName + " has left the room.");
+        AddSystemMessage(TextSanitizer.NicknameForDisplay(otherPlayer.NickName) + " has left the room.");
     }
 
     private void InitChatUI()
@@ -211,7 +214,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
     // Also called by the Send Message Button's OnClick.
     public void SendChatMessage()
     {
-        string message = roomChat.chatInputField.text.Trim();
+        string message = TextSanitizer.Clean(roomChat.chatInputField.text, TextSanitizer.MaxChatMessageLength);
         if (!string.IsNullOrEmpty(message))
         {
             photonView.RPC(nameof(ReceiveChatMessage), RpcTarget.All, message);
@@ -225,11 +228,11 @@ public class UI_Chat : MonoBehaviourPunCallbacks
     {
         if (info.Sender == null) return;
 
-        string message = msg.Trim();
+        // Don't trust the sender: a modified client could send huge or multi-line messages.
+        if (string.IsNullOrWhiteSpace(TextSanitizer.Clean(msg, TextSanitizer.MaxChatMessageLength))) return;
 
-        if (string.IsNullOrEmpty(message)) return;
-
-        AddPlayerMessage(info.Sender, message);
+        // Rich text tags are shown literally (they can't change the chat layout).
+        AddPlayerMessage(info.Sender, TextSanitizer.ForDisplay(msg, TextSanitizer.MaxChatMessageLength));
     }
 
     private void AddPlayerMessage(Player sender, string message)
@@ -244,7 +247,7 @@ public class UI_Chat : MonoBehaviourPunCallbacks
         playerIconSprites.TryGetValue(playerType, out Sprite icon);
 
         UI_ChatMessage chatMessage = Instantiate(chatMessagePrefab, roomChat.chatContent);
-        chatMessage.Setup(sender.NickName, message, icon, GetPlayerColor(sender), sender.IsLocal, GetMaxBubbleWidth());
+        chatMessage.Setup(TextSanitizer.NicknameForDisplay(sender.NickName), message, icon, GetPlayerColor(sender), sender.IsLocal, GetMaxBubbleWidth());
 
         OnMessageAdded();
 

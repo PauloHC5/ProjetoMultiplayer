@@ -128,7 +128,7 @@ public class UI_PauseMenu : MonoBehaviour
         if (disconnectedWarningText == null) return;
 
         LocalPlayerSlot localPlayer = playerController != null ? playerController.LocalPlayer : null;
-        string playerName = localPlayer != null ? localPlayer.Nickname : "Player";
+        string playerName = localPlayer != null ? TextSanitizer.NicknameForDisplay(localPlayer.Nickname) : "Player";
 
         disconnectedWarningText.text = $"{playerName} controller disconnected";
         disconnectedWarningText.gameObject.SetActive(true);

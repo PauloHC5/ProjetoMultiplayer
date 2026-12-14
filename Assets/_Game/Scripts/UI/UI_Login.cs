@@ -17,7 +17,11 @@ public class UI_Login : MonoBehaviour
 
     private void LateUpdate()
     {
-        if(Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame)
+        // No keyboard connected (e.g. mobile): Keyboard.current is null.
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null) return;
+
+        if(keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)
         {
             Login();
         }
@@ -25,7 +29,8 @@ public class UI_Login : MonoBehaviour
 
     public void OnInsertedNickName(string nickName)
     {
-        _nickName = nickName;
+        // Without line breaks/control characters and spaces at the ends (" " alone is not a nickname).
+        _nickName = TextSanitizer.Clean(nickName, 0);
 
         CheckNickname();
     }
@@ -40,7 +45,7 @@ public class UI_Login : MonoBehaviour
     
     private bool CheckNickname()
     {
-        if (string.IsNullOrEmpty(_nickName))
+        if (string.IsNullOrWhiteSpace(_nickName))
         {
             onRoomNameEmpty?.Invoke();
             return false;
