@@ -2864,6 +2864,7 @@ GameObject:
   - component: {fileID: 484144197}
   - component: {fileID: 484144196}
   - component: {fileID: 484144198}
+  - component: {fileID: 484144199}
   m_Layer: 5
   m_Name: Press Any Key Text (TMP)
   m_TagString: Untagged
@@ -3048,6 +3049,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+--- !u!114 &484144199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 484144194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3c1741d13fe4854aea420b8f15df583, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PressAnyKeyText
+  defaultText: press any key to start
+  touchText: tap screen to start
 --- !u!1 &569721461
 GameObject:
   m_ObjectHideFlags: 0
